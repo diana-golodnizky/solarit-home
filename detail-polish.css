@@ -62,7 +62,7 @@
  cursor:pointer;vertical-align:middle;transition:border-color .2s,background-color .2s;
 }
 .newsletter-consent input[type=checkbox]:checked {
- border-color:var(--sky);background:#29343a url("data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%20fill%3D%22%23ffb943%22%3E%3Cpath%20d%3D%22M232%2C56V200a16%2C16%2C0%2C0%2C1-16%2C16H40a16%2C16%2C0%2C0%2C1-16-16V56A16%2C16%2C0%2C0%2C1%2C40%2C40H216A16%2C16%2C0%2C0%2C1%2C232%2C56Z%22%20opacity%3D%220.2%22%2F%3E%3Cpath%20d%3D%22M205.66%2C85.66l-96%2C96a8%2C8%2C0%2C0%2C1-11.32%2C0l-40-40a8%2C8%2C0%2C0%2C1%2C11.32-11.32L104%2C164.69l90.34-90.35a8%2C8%2C0%2C0%2C1%2C11.32%2C11.32Z%22%2F%3E%3C%2Fsvg%3E") center/14px 14px no-repeat;
+ border-color:var(--sky);background:#29343a url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20color%3D%22%23112638%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22m13%2024l-9-9l1.414-1.414L13%2021.171L26.586%207.586L28%209z%22%2F%3E%3C%2Fsvg%3E") center/14px 14px no-repeat;
 }
 .newsletter-consent:hover input[type=checkbox] { border-color:var(--sun); }
 .newsletter-consent input[type=checkbox]:focus-visible { outline:2px solid var(--sun);outline-offset:4px; }

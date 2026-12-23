@@ -251,6 +251,7 @@ body .footer.footer-clean{--footer-text:var(--ink-2);--footer-rule:1px solid var
 .footer-clean .newsletter-row .field-surface input{background:rgb(255 255 255 / .3)}
 .footer-clean .newsletter-row .field-surface input::placeholder{color:#becdd5}
 body .newsletter-consent input[type=checkbox]{border-color:var(--edge-soft);border-radius:3px;background-color:var(--surface)}
+body .newsletter-consent input[type=checkbox]:checked{background-color:#82caf2;border-color:#82caf2}
 .footer-clean .footer-social .ph-icon{color:var(--sun)}
 
 /* Smaller screens. The frame is desktop only: same language, the site's existing breakpoints. */

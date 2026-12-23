@@ -1,4 +1,4 @@
-/* The Phosphor sprite supplies its own directions, fills and translucent layers. */
+/* Sizes and placement for the interface icons (IBM Carbon, symbols ph-* and sl-* in index.html). */
 .ph-icon {
   display: block;
   flex-shrink: 0;

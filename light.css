@@ -139,11 +139,8 @@ body :is(.callback,#contact,.newsletter) .field-surface::after{border-radius:0!i
 body #services .conviction-intro{justify-self:start;max-width:450px;font-size:16px;line-height:26.4px;color:var(--ink-2)}
 .conviction-grid{border-top:1px solid var(--rule)}
 .conviction-card,.conviction-card:last-child{min-height:560px;border:0 solid var(--edge-soft);border-width:0 0 1px;border-inline-end-width:1px;padding:0 32px}
-.conviction-image{inset:0 0 auto;height:358px}
 .conviction-image img{object-position:center;mask-image:none}
-.conviction-image::after{background:linear-gradient(180deg,rgb(255 255 255 / 0) 60%,rgb(255 255 255 / .1) 70%,rgb(255 255 255 / .3) 78%,rgb(255 255 255 / .62) 86%,rgb(255 255 255 / .88) 93%,#fff 100%)}
 .conviction-content{bottom:44px;margin-bottom:44px}
-.conviction-content::before{opacity:.72;background:linear-gradient(180deg,rgb(255 255 255 / 0),#fff 18%,#fff 82%,rgb(255 255 255 / 0))}
 #services .conviction-title{font-size:20px;line-height:26px;font-weight:400;color:var(--ink)}
 #services .conviction-title{gap:12px}
 #services .conviction-icon{flex:0 0 28px;width:28px;height:28px}
@@ -336,3 +333,31 @@ body .cta .cta-circle .ph-icon,body .cta-circle .ph-icon,body #services .convict
 body #services .conviction-action .cta-circle .ph-icon,body .partners-pause .ph-icon,body .service-picker>.ph-icon{width:20px;height:20px}
 body #work .field-zoom .ph-icon,body .field-panel-plus .ph-icon{width:24px;height:24px}
 body .ph-icon.menu-lines{width:28px;height:28px}
+
+/* Services photos, as on flexis-mobility.com: the photo fills the whole card and one even
+   white veil lies over it, with no gradient. The active card shows the full photo with
+   white text; an even navy tint keeps that text readable on our bright roofs. */
+.conviction-content::before{content:none}
+.conviction-image{inset:0;height:auto}
+.conviction-image::after{background:rgb(17 38 56 / .5);opacity:0;transition:opacity .4s ease}
+.conviction-card .conviction-image,.conviction-card[data-show] .conviction-image{opacity:.2}
+#services :is(.conviction-title,.conviction-description){transition:color .3s ease}
+#services .conviction-title::after{transition:background-color .3s ease}
+@media(hover:hover) and (min-width:601px){
+ .conviction-grid:hover .conviction-card .conviction-image{opacity:.2}
+ .conviction-grid .conviction-card:hover .conviction-image{opacity:1}
+ .conviction-card:hover .conviction-image::after{opacity:1}
+ body #services .conviction-card:hover :is(.conviction-title,.conviction-description){color:#fff}
+ #services .conviction-card:hover .conviction-title::after{background:rgb(255 255 255 / .4)}
+ .conviction-card:hover .conviction-icon{color:var(--sun)}
+}
+.conviction-grid .conviction-card:has(:focus-visible) .conviction-image{opacity:1}
+.conviction-card:has(:focus-visible) .conviction-image::after{opacity:1}
+body #services .conviction-card:has(:focus-visible) :is(.conviction-title,.conviction-description){color:#fff}
+@media(max-width:600px){
+ .conviction-card[data-show] .conviction-image,.conviction-card[data-show] .conviction-image::after{opacity:1}
+ body #services .conviction-card[data-show] :is(.conviction-title,.conviction-description){color:#fff}
+ #services .conviction-card[data-show] .conviction-title::after{background:rgb(255 255 255 / .4)}
+ .conviction-card[data-show] .conviction-icon{color:var(--sun)}
+}
+.conviction-image img[src*="replacement-tanks"]{object-position:78% center}

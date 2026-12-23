@@ -410,3 +410,33 @@ body main>#contact.contact.section::before{content:'';position:absolute;inset:0;
 body main>.footer.section,body .footer.section{background:#eef3f7;border-top:3px solid var(--sun)}
 .footer-clean .newsletter-row .field-surface input{background:#fff}
 .footer-clean .newsletter-row .field-surface input::placeholder{color:#6b7f8d}
+
+/* Every small box shares the buttons' 6px corners; the large panels, photographs and grids stay square. */
+body :is(.hero-partner,.hero-strip figcaption,.skip-link){border-radius:6px}
+body #contact .audience-tabs button{border-radius:6px!important}
+body :is(.callback,#contact,.newsletter) :is(input:not([type=checkbox]),textarea,select,.field-surface),body :is(.callback,#contact,.newsletter) .field-surface::after{border-radius:6px!important}
+
+/* The call-back form is the page's main action: a sky-blue card with white fields and a sun button. */
+body .hero .callback{min-height:132px;background:var(--sky-line);border-color:transparent;border-radius:6px;box-shadow:0 8px 20px rgb(17 38 56 / .26)}
+body .hero .callback-intro h2{font-size:27px;line-height:34px;font-weight:500}
+body .hero .callback-intro>p{font-size:15px;line-height:21px;color:var(--ink)}
+body .hero .callback-field>span:not(.field-surface){font-size:14px;font-weight:500;color:var(--ink)}
+body .hero .callback-form{align-content:center}
+body .hero .callback-form input,body .hero .callback-form input:placeholder-shown,body .hero .callback-form .field-surface>input:focus{background:#fff;border-color:rgb(17 38 56 / .18)}
+body .hero .callback-form .cta{margin-bottom:0;background:var(--sun);color:var(--ink);font-weight:600;white-space:nowrap}
+body .hero .callback-form .cta .cta-circle{background:#fff}
+body .hero .callback-form .form-status{color:var(--ink)}
+body .hero .callback-phone{border-color:rgb(17 38 56 / .22)}
+body .hero .callback-phone :is(p,a){color:var(--ink)}
+@media(min-width:1000px){
+ body .hero .hero-bottom{width:min(1180px,100% - 2 * var(--site-gutter));margin-top:-66px}
+ body .hero .callback{grid-template-columns:318px minmax(0,1fr) 140px}
+ body .hero .callback-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 156px}
+ body .hero .callback-form .cta{width:156px}
+}
+
+/* A clearer rule between a service's name and its text; slightly smaller arrows. */
+#services .conviction-title::after{height:2px;background:var(--sky-line)}
+@media(hover:hover) and (min-width:601px){#services .conviction-card:hover .conviction-title::after{background:rgb(255 255 255 / .7)}}
+@media(max-width:600px){#services .conviction-card[data-show] .conviction-title::after{background:rgb(255 255 255 / .7)}}
+body #services .conviction-action .cta-circle .ph-icon,body .faq-item summary .circle-button .ph-icon{width:15px;height:15px}

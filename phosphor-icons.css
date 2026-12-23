@@ -1,0 +1,40 @@
+/* The Phosphor sprite supplies its own directions, fills and translucent layers. */
+.ph-icon {
+  display: block;
+  flex-shrink: 0;
+  fill: currentColor;
+  pointer-events: none;
+}
+.ph-icon.menu-lines { width: 26px; height: 26px; }
+.header-phone-icon .ph-icon, .footer-social .ph-icon { color: var(--sun-ink); }
+.sticky-contact-link > .ph-icon { width: 23px; height: 23px; }
+
+/* Size only the arrow artwork. Each button keeps its existing hit area. */
+.cta-circle .ph-icon,
+summary .circle-button .ph-icon { width: 20px; height: 20px; }
+.conviction-action .cta-circle .ph-icon { width: 17px; height: 17px; }
+button.circle-button .ph-icon,
+#work .field-arrows .ph-icon { width: 24px; height: 24px; }
+#work .field-zoom .ph-icon { width: 26px; height: 26px; }
+#work .field-arrows .circle-button svg.ph-icon { transform: none; }
+:is(.faq-item, .contact-extra)[open] > summary .ph-icon { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.faq-item, .contact-extra) > summary .ph-icon { transition: transform .2s ease; }
+}
+
+/* Keep the native select indicator in high contrast mode. */
+.service-picker > .ph-icon { display: none; }
+@media (forced-colors: none) {
+  #contact .form-field .service-picker select {
+    appearance: none;
+    padding-inline-end: 42px;
+  }
+  .service-picker > .ph-icon {
+    display: block;
+    position: absolute;
+    inset-inline-end: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sky-ink);
+  }
+}

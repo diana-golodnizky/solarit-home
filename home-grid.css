@@ -1,0 +1,282 @@
+/* Fluid grid, refined against Figma 609:2471.
+   Full-width backgrounds; bounded gutters and composition growth. */
+:root {
+  --site-gutter: clamp(24px, 4.444444vw, 96px);
+  --panel-padding: clamp(24px, 2.222222vw, 32px);
+  --gutter: var(--site-gutter);
+  --edge: calc(var(--site-gutter) - var(--panel-padding));
+}
+.section { max-width: none; }
+.site-header { padding-inline: var(--site-gutter); }
+.callback {
+  background: #e9eff3;
+  box-shadow: none;
+  clip-path: none;
+}
+.callback-form input { background: #e9eff3; }
+.about-grid { padding-inline: var(--edge); }
+.about-heading { isolation: isolate; }
+/* Match the tilted, cropped sun in the reference's 684 × 500 title panel.
+   Its size follows the panel height so wide, single-column layouts keep the same crop. */
+.about-heading .about-watermark {
+  top: 91.6%; left: 0; height: 84.7%; width: auto; max-width: 55.6%;
+  object-fit: contain; transform: translate(-6.8%, -50%) rotate(-9.2deg);
+  pointer-events: none;
+}
+.faq { padding-inline: var(--edge); }
+.field-controls { right: var(--site-gutter); }
+.faq-answer p { max-width: 780px; margin-inline-end: auto; }
+
+@media (min-width: 901px) {
+  .about { min-height: 0; }
+  .about-grid { align-items: stretch; }
+  .about-story { grid-template-rows: minmax(500px, 1fr) minmax(268px, auto); }
+  .about-heading, .about-intro { padding-inline: var(--panel-padding); }
+  .reviews-panel, .faq-intro, .faq-answers { padding-inline: var(--panel-padding); }
+  .review-controls { left: var(--panel-padding); }
+  .about-product { width: 100%; min-width: 0; height: clamp(776px, 53.888889vw, 900px); min-height: 0; }
+  .product-stage {
+    --product-scale: min(calc(100cqw / 684px), 1.16);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 684px;
+    height: 776px;
+    transform: translate(-50%, -50%) scale(var(--product-scale));
+    transform-origin: center;
+  }
+  .product-stage .collector-pair { top: 178px; }
+  .product-stage .callout-fit { top: 173px; width: 222px; }
+  .product-stage .callout h3 { font-size: calc(23px / max(1, var(--product-scale))); line-height: 1.25; }
+  .product-stage .callout p { font-size: calc(17px / max(1, var(--product-scale))); line-height: 1.45; }
+  .product-stage .callout-install,
+  .product-stage .callout-support { right: 32px; }
+  .product-stage .callout { max-width: none; }
+  .service-grid { grid-template-columns: 330px minmax(0, 1fr) 330px; }
+  .reviews-panel { grid-template-columns: minmax(260px, 25%) minmax(0, 1fr); }
+  .field-heading { display: flex; gap: 44px; }
+  .field-heading h2 { width: 328px; }
+  .field-heading > p { width: 450px; max-width: 450px; }
+  .faq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .contact { padding-inline: var(--site-gutter); }
+  .footer { padding-inline: var(--site-gutter); }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  .about-grid { grid-template-columns: 1fr; gap: 12px; }
+  .about-story { grid-template-rows: auto auto; }
+  .about-heading { min-height: 310px; }
+  .about-intro { min-height: 210px; gap: 24px; }
+  .about-product { width: 684px; max-width: 100%; height: 776px; justify-self: center; }
+}
+@media (min-width: 1441px) {
+  .shared-photo { object-position: center top; }
+  .field-main img { object-position: center top; }
+  .field-detail { width: 381px; }
+  .services { height: min(calc(100vw * 1060 / 1440), 1280px); }
+  .services-heading { padding-top: min(calc(100vw * 60 / 1440), 72px); }
+  .service-grid {
+    position: absolute;
+    top: min(calc(100vw * 290 / 1440), 340px);
+    inset-inline: var(--site-gutter);
+    margin: 0;
+    grid-template-rows: repeat(2, min(calc(100vw * 280 / 1440), 320px));
+    row-gap: min(calc(100vw * 54 / 1440), 64px);
+  }
+  .service .service-action { top: min(calc(100vw * 206 / 1440), 236px); }
+  .service-03 .service-action, .service-04 .service-action { top: min(calc(100vw * 210 / 1440), 240px); }
+  .services-catalog { top: auto; bottom: 82px; }
+}
+@media (max-width: 900px) {
+  :root { --site-gutter: 24px; --edge: 24px; }
+  .product-stage { display: contents; }
+  .callback, .field-work, .contact, .footer { padding-inline: var(--site-gutter); }
+  .about-grid, .faq { padding-inline: var(--site-gutter); }
+  .reviews { padding-inline: var(--site-gutter); }
+  .field-controls { right: auto; }
+  .shared-narrative { padding-inline: var(--site-gutter); }
+}
+@media (max-width: 580px) {
+  .service-grid { margin-top: clamp(220px, 64.1vw, 280px); }
+}
+/* Keep annotations below the artwork before the desktop composition gets crowded. */
+@media (min-width: 901px) and (max-width: 1399px) {
+  .services { height: auto; padding-bottom: 64px; }
+  .services .service-grid {
+    margin-top: 400px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 40px 40px;
+  }
+  .service-01, .service-03 { grid-column: 1; }
+  .service-02, .service-04 { grid-column: 2; }
+  .service { min-height: 260px; }
+  .service .service-action { position: relative; top: auto; left: auto; margin-top: 24px; }
+  .services-catalog { position: relative; top: auto; left: auto; transform: none; text-align: center; margin-top: 32px; }
+}
+@media (max-width: 360px) {
+  .menu-button { width: 44px; gap: 0; }
+  .service-grid { margin-top: 252px; }
+}
+
+/* Optical icon sizing preserves the original vectors, rotation and touch targets. */
+.cta-circle .arrow-image, .circle-button .arrow-image { scale: .85; transform-origin: center; }
+
+/* Compact newsletter and quieter, readable field hints. */
+.newsletter-row { max-width: 520px; }
+.newsletter-row input::placeholder,
+.callback-form input::placeholder { color: #3d5466; opacity: 1; }
+@media (max-width: 580px) {
+  .newsletter-row { max-width: 300px; }
+}
+
+/* Mobile type roles: display / section / item / body / supporting text. */
+@media (max-width: 900px) {
+  :root {
+    --mobile-h2: 44px;
+    --mobile-h3: 22px;
+    --mobile-body: 18px;
+  }
+  .services-heading h2, .about-heading h2, .shared-narrative > h2,
+  .review-intro h2, .field-heading h2, .faq-intro h2, .contact-intro h2 {
+    font-size: var(--mobile-h2); line-height: 1.18; font-weight: 300;
+  }
+  .service h3, .chapter h3, .field-caption h3 { font-size: var(--mobile-h3); line-height: 1.35; font-weight: 500; }
+  .about-intro p, .service > p, .shared-intro, .chapter > p,
+  .field-heading > p, .field-caption p, .contact-intro > p, .faq-help {
+    font-size: var(--mobile-body); line-height: 1.6; font-weight: 400;
+  }
+  .about-heading { min-height: 0; }
+  .faq-intro { min-height: 0; }
+  .reviews-panel { min-height: 0; }
+}
+@media (max-width: 580px) {
+  :root {
+    --mobile-h2: clamp(30px, 8.2vw, 36px);
+    --mobile-h3: 21px;
+    --mobile-body: 17px;
+    --mobile-section-space: 48px;
+  }
+  .hero { height: clamp(640px, 88svh, 720px); }
+  .hero:after { top: 68%; }
+  .hero-copy { padding: 44px var(--site-gutter) 0; }
+  .hero h1 { font-size: clamp(38px, 10.5vw, 48px); line-height: 1.12; }
+  .hero-subtitle { font-size: 16px; line-height: 1.6; font-weight: 400; margin-top: 18px; }
+  .cta { height: 52px; padding-block: 8px; font-size: 16px; }
+  input:not([type=checkbox]), select { height: 52px; font-size: 16px; padding: 12px 16px; }
+  textarea { font-size: 16px; padding: 12px 16px; }
+  .callback { padding-block: 24px; gap: 18px; }
+  .callback-intro h2 { font-size: 26px; line-height: 1.25; font-weight: 500; }
+  .callback-intro p { font-size: 15px; line-height: 1.6; margin-top: 6px; }
+  .callback-form input { font-weight: 400; }
+  .about-grid { padding-block: 20px; }
+  .about-heading { padding-block: 28px; }
+  .about-heading h2 { margin-top: 16px; }
+  .about-intro { padding-block: 24px; gap: 20px; }
+  .about-product { height: auto; }
+  .product-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 20px; }
+  .product-stage .callout { position: static; width: auto; max-width: none; }
+  .callout-install { order: 1; }
+  .callout-fit { order: 2; }
+  .collector-pair { position: relative; order: 3; top: auto; left: auto; width: min(100%, 300px); justify-self: center; transform: none; }
+  .callout-support { order: 4; }
+  .callout p br { display: none; }
+  .callout h3 { font-size: 19px; line-height: 1.35; }
+  .callout p { font-size: 15px; line-height: 1.5; }
+  .callout-support { bottom: 24px; }
+  .partner { height: 92px; }
+  .services { padding-bottom: var(--mobile-section-space); }
+  .services-heading { padding-top: var(--mobile-section-space); padding-inline: var(--site-gutter); }
+  .services-heading h2 { margin-top: 12px; }
+  .service-grid { gap: 28px; }
+  .service > p { margin-top: 12px; }
+  .service-action { margin-top: 16px; font-size: 15px; }
+  .services-catalog { margin-top: 32px; }
+  .shared { padding-top: 280px; }
+  .shared-photo { height: 480px; }
+  .shared:after { top: 230px; }
+  .shared-narrative { padding-top: 28px; padding-bottom: var(--mobile-section-space); }
+  .shared-intro { margin-top: 16px; }
+  .chapter { margin-top: 28px; padding-top: 20px; }
+  .chapter > p { margin-top: 12px; }
+  .chapter .price { margin-top: 16px; font-size: 15px; }
+  .reviews { padding-block: 20px; }
+  .reviews-panel { padding-block: 24px; gap: 20px; }
+  .quote-symbol { font-size: 64px; line-height: 56px; }
+  .review blockquote { font-size: 24px; line-height: 1.45; padding-bottom: 20px; }
+  .review figcaption { padding-top: 16px; }
+  .review figcaption strong { font-size: 18px; line-height: 1.4; }
+  .review figcaption span { font-size: 15px; }
+  .review-controls { position: static; justify-self: end; gap: 16px; }
+  .field-work { padding-block: var(--mobile-section-space); }
+  .field-heading { gap: 14px; }
+  .field-composition { --main-photo-height: clamp(250px, 76vw, 340px); height: calc(var(--main-photo-height) + 110px); margin-top: 24px; }
+  .field-main { height: var(--main-photo-height); }
+  .field-detail { top: calc(var(--main-photo-height) - 64px); height: 174px; width: 42%; }
+  .field-caption { margin-top: 20px; }
+  .field-caption p { margin-top: 8px; }
+  .field-controls { margin-top: 20px; }
+  .faq { padding-block: 20px; }
+  .faq-intro { padding-block: 28px; }
+  .faq-help { margin-top: 16px; }
+  .faq-intro .cta { margin-top: 20px; }
+  .faq-answers { padding-block: 8px 20px; }
+  .faq-item summary, .faq-item:first-child summary { min-height: 80px; gap: 12px; padding-block: 12px; }
+  .faq-item summary h3 { font-size: 17px; line-height: 1.5; font-weight: 400; }
+  .faq-answer { padding-block: 14px 20px; font-size: 16px; line-height: 1.6; }
+  .contact { padding-block: var(--mobile-section-space); gap: 28px; }
+  .contact-intro > p { margin-top: 16px; }
+  .audience-label { font-size: 15px; }
+  .audience-label > span { font-size: 13px; }
+  .audience-tabs { margin-bottom: 20px; }
+  .audience-tabs button { height: 44px; font-size: 14px; }
+  .form-grid { gap: 16px; }
+  .form-field { gap: 6px; font-size: 15px; line-height: 1.5; }
+  .form-field input, .form-field textarea { font-weight: 400; }
+  .form-field textarea { height: 96px; min-height: 96px; padding-top: 12px; }
+  .contact-extra { margin-top: 20px; }
+  .contact-extra summary { min-height: 64px; font-size: 17px; }
+  .contact-submit { margin-top: 24px; }
+  .footer { padding-top: var(--mobile-section-space); }
+  .newsletter h2 { font-size: 27px; line-height: 1.3; font-weight: 500; }
+  .newsletter > p { margin-top: 10px; }
+  .newsletter-consent { margin-top: 16px; font-size: 14px; line-height: 1.5; }
+  .footer-top { gap: 36px; padding-bottom: 32px; }
+  .footer-column { font-size: 15px; line-height: 1.6; }
+  .footer-column h3 { font-size: 18px; line-height: 1.5; }
+  .footer-brand, .footer-brand img { width: 220px; height: 76px; }
+  .copyright { font-size: 13px; margin-top: 24px; }
+  .dialog-header h2 { font-size: 28px; }
+}
+@media (max-width: 360px) {
+  .service-grid { margin-top: 228px; }
+  .footer-columns { grid-template-columns: 1.1fr 1fr; }
+}
+@media (min-width: 581px) and (max-width: 900px) {
+  .service-grid { margin-top: 380px; row-gap: 32px; }
+  .service { display: flex; flex-direction: column; min-height: 260px; }
+  .service-rule { flex-shrink: 0; }
+  .service-action { margin-top: auto; padding-top: 20px; }
+}
+
+/* Targeted composition refinements; preserve the stacked phone layout. */
+@media (min-width: 901px) {
+  .shared-narrative > h2, .shared-intro, .shared-narrative .chapter {
+    translate: clamp(0px, calc((100vw - 1200px) * .266667), 80px) 0;
+  }
+  .field-heading { gap: 80px; }
+}
+.faq-item summary .circle-button { width: 32px; height: 32px; }
+.faq-item summary .arrow-image { width: 16px; height: 16px; }
+.review blockquote { font-size: 40px; line-height: 54px; }
+@media (max-width: 1250px) {
+  .review blockquote { font-size: 32px; line-height: 44px; }
+}
+@media (max-width: 900px) {
+  .review blockquote { font-size: 29px; line-height: 40px; }
+}
+@media (max-width: 580px) {
+  .review blockquote { font-size: 22px; line-height: 1.5; }
+}
+
+/* About copy */
+#about-title, .about-intro p { text-wrap:balance; }

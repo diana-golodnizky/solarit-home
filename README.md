@@ -1,0 +1,3 @@
+# Solarit
+
+Homepage preview.

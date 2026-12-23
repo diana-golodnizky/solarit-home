@@ -1,0 +1,23 @@
+/* Contact rail: the same fine circular outline and yellow symbols as the footer. */
+.sticky-contact { position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;gap:10px;direction:rtl; }
+.sticky-contact-link { position:relative;display:grid;place-items:center;width:48px;height:48px;border:1px solid #d5e0e8;border-radius:50%;background:#ffffff;color:var(--sun-ink);text-decoration:none;transition:background-color .3s ease,border-color .3s ease; }
+.sticky-contact-link>img,.sticky-contact-link>svg { display:block;width:21px;height:21px; }
+.sticky-contact-link:is(:hover,:focus-visible) { background:#f3f7fa;border-color:var(--sky); }
+.sticky-contact-link:focus-visible { outline:2px solid var(--sky);outline-offset:4px; }
+.sticky-contact-label { position:absolute;left:100%;margin-left:10px;white-space:nowrap;padding:7px 12px;background:#ffffff;border:1px solid #d5e0e8;border-radius:6px;font-size:14px;line-height:1.4;color:var(--white);opacity:0;visibility:hidden;transform:translateX(-4px);transition:opacity .2s ease,transform .2s ease,visibility .2s;pointer-events:none; }
+.sticky-contact-link:is(:hover,:focus-visible) .sticky-contact-label { opacity:1;visibility:visible;transform:none; }
+.sticky-contact-link[aria-disabled=true] { opacity:1;cursor:default; }
+#quick-contact { scroll-margin-top:88px; }
+html.menu-is-open .sticky-contact,body:has(dialog[open]) .sticky-contact { visibility:hidden; }
+@media(max-width:1100px) {
+  .sticky-contact { top:auto;bottom:max(var(--contact-bottom,12px),env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));transform:none;flex-direction:row;direction:ltr;gap:8px;padding:6px;background:#ffffff;border:1px solid #d5e0e8;border-radius:32px; }
+  .sticky-contact-link { width:44px;height:44px; }
+  .sticky-contact-label { left:0;bottom:calc(100% + 12px);margin-left:0;direction:rtl; }
+  body { padding-bottom:calc(82px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom:82px; }
+  body:has(input:focus,textarea:focus,select:focus) .sticky-contact { visibility:hidden; }
+  .sticky-contact.is-near-form { visibility:hidden; }
+  #quick-contact { scroll-margin-top:80px; }
+}
+@media(prefers-reduced-motion:reduce) { .sticky-contact-link,.sticky-contact-label { transition:none; } }
+@media print { .sticky-contact { display:none; } }

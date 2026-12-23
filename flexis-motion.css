@@ -1,0 +1,44 @@
+/* Flexis motion: short color transitions; original Solarit shapes and arrows. */
+.cta,.cta-circle,.circle-button,.service-action,.audience-tabs button,.hero-light-toggle,.menu-secondary a,.menu-bottom-link {
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease;
+}
+.cta:is(:hover,:focus-visible,:active):not(:disabled) { background:color-mix(in srgb,var(--sun),var(--sky) 16%);color:#181a1b; }
+.cta:is(:hover,:focus-visible,:active):not(:disabled) .cta-circle { background:#f3f7fa;color:var(--sun-ink);transform:none; }
+.circle-button:is(:hover,:focus-visible,:active):not(:disabled),.service-action:is(:hover,:focus-visible,:active) .circle-button { background:color-mix(in srgb,var(--sun),#f3f7fa 84%);color:var(--sun-ink);transform:none; }
+.service-action:is(:hover,:focus-visible,:active) { color:var(--sun-ink); }
+.menu-secondary a:is(:hover,:focus-visible,:active),.menu-bottom-link:is(:hover,:focus-visible,:active) { background:color-mix(in srgb,var(--sun),#f3f7fa 84%);color:var(--sun-ink); }
+.menu-secondary a:is(:hover,:focus-visible,:active) .cta-circle,.menu-bottom-link:is(:hover,:focus-visible,:active) .cta-circle { color:var(--sun-ink);background:#f3f7fa; }
+.audience-tabs button:not([aria-selected=true]):is(:hover,:focus-visible,:active) { background:#ffb94320;color:var(--sun-ink); }
+.hero-light-toggle:is(:hover,:focus-visible,:active) { background:#ffb94329;color:var(--sun-ink); }
+.faq-item summary .arrow-image,.contact-extra summary .arrow-image { transition:transform .2s ease,color .3s ease; }
+summary:is(:hover,:focus-visible) .circle-button,details[open]>summary .circle-button { color:var(--sun-ink);background:#ffb94320; }
+
+/* Source assets: solarit.co.il. Same continuous, bordered square cells as Flexis.
+   32px/s desktop and 16px/s mobile: deliberately slow brand movement. */
+.partners.partners-motion { display:block;position:relative;direction:ltr;height:auto;min-height:0;background:var(--bg);border-block:1px solid var(--line); }
+.partners-window { overflow:hidden;width:100%; }
+.partners-track { display:flex;width:max-content;will-change:transform; }
+.partners-set { display:flex;flex:none;list-style:none;padding:0;margin:0; }
+.partners-motion .partner { position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 240px;width:240px;height:240px;border:0;border-inline-end:1px solid var(--line);background:var(--bg); }
+.partners-motion .partner-art { width:144px;height:72px;position:relative;background:#ffffff;mix-blend-mode:screen;isolation:isolate;opacity:.52;transition:opacity .6s ease; }
+.partners-motion .partner-art img { display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) invert(1);mix-blend-mode:normal; }
+.partners-motion .partner::before { position:absolute;inset:0;content:'';pointer-events:none;border:1px solid var(--sun);clip-path:polygon(0% 0%,0% 100%,0px 100%,0px 100%,0px 100%,0px 0px,0px 0px,0px 0px,100% 0px,100% 0px,100% 0px,100% 100%,100% 100%,100% 100%,0px 100%,0px 100%,0px 100%,100% 100%,100% 0%);transition:clip-path .3s; }
+.partners-motion .partner:hover::before { clip-path:polygon(0% 0%,0% 100%,12px 100%,12px calc(100% - 12px),0px calc(100% - 12px),0px 12px,12px 12px,12px 0px,calc(100% - 12px) 0px,calc(100% - 12px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 12px),12px 100%,100% 100%,100% 0%); }
+.partners-motion .partner:hover .partner-art { opacity:.9; }
+.partners-pause { position:absolute;z-index:2;top:8px;right:8px;padding:0;display:grid;place-items:center;background:#f3f7fa;color:var(--sky-ink);border-radius:50%;min-height:44px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden; }
+.partners-pause:focus-visible { clip-path:none;width:44px;height:44px; }
+@media(hover:none),(pointer:coarse) { .partners-pause { clip-path:none;width:44px;height:44px; } }
+@media(max-width:700px) {
+ .partners-motion .partner { flex-basis:192px;width:192px;height:192px; }
+ .partners-motion .partner-art { width:128px;height:64px;opacity:.68; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .cta,.cta-circle,.circle-button,.service-action,.audience-tabs button,.hero-light-toggle,.menu-secondary a,.menu-bottom-link,summary .arrow-image,.partners-motion .partner-art,.partners-motion .partner::before { transition:none!important; }
+ .partners-window { overflow:visible; }
+ .partners-track,.partners-set { width:100%; }
+ .partners-set { flex-wrap:wrap; }
+ .partners-motion .partner { flex:1 0 33.333%; }
+ .partners-pause { display:none; }
+}
+@media(prefers-reduced-motion:reduce) and (max-width:700px) { .partners-motion .partner { flex-basis:50%; } }
+

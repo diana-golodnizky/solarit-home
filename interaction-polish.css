@@ -1,0 +1,74 @@
+/* Contact symbols use precisely the footer social badge geometry. */
+.footer-column address .contact-icon,
+.footer-social a>span {
+  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;
+  border:1px solid #d5e0e8;border-radius:50%;background:transparent;
+}
+.footer-column address .contact-icon { flex-basis:32px;width:32px;height:32px; }
+.footer-column address .contact-icon img { width:16px;height:16px;margin:0;display:block; }
+.site-header .header-phone,.menu-topbar .header-phone { display:flex;align-items:center;justify-content:center;gap:10px;width:116px; }
+.header-phone-icon { display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:1px solid #d5e0e8;border-radius:50%;background:transparent; }
+.header-phone-icon img { display:block;width:14px;height:14px; }
+.header-phone-icon { transition:border-color .3s ease,background-color .3s ease; }
+.header-phone:is(:hover,:focus-visible) .header-phone-icon,
+body .footer-social a:is(:hover,:focus-visible)>span { border-color:var(--sky);background:#82caf20c; }
+.footer.section { --footer-line:#e9eff3;--footer-icon-border:#73838d;background-color:#ffffff;border-top:1px solid var(--footer-line); }
+.footer .footer-column h3,.footer .footer-bottom { border-color:var(--footer-line); }
+.footer .footer-column address .contact-icon,.footer .footer-social a>span { border-color:var(--footer-icon-border); }
+.footer-column address a,.footer-column address p { align-items:center;gap:12px;min-height:40px; }
+.footer-column address .contact-icon,.footer-social a>span { transition:border-color .3s ease,background-color .3s ease; }
+.footer-column address a:is(:hover,:focus-visible) .contact-icon { border-color:var(--sky);background:#82caf20c; }
+
+/* A focused field is clear without changing its geometry or moving the form. */
+:is(.callback-form,.contact-form,.newsletter) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select) {
+  transition:background-color .2s ease,border-color .2s ease,outline-color .2s ease;
+  caret-color:var(--sun-ink);
+}
+:is(.callback-form,.contact-form,.newsletter) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select):focus {
+  background:#f3f7fa;color:#112638;border-color:#1126382e;
+  outline:1px solid transparent;outline-offset:0;box-shadow:none;
+}
+:is(.callback-form,.contact-form,.newsletter) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select):focus-visible { outline-color:#1126382e;outline-offset:1px; }
+.form-field:focus-within>span:first-child { color:var(--sky-ink); }
+:is(.callback-form,.contact-form,.newsletter) :is(input,textarea,select)[aria-invalid=true] { border-color:#b3261e; }
+:is(.callback-form,.contact-form,.newsletter) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select)[aria-invalid=true]:focus { border-color:#b3261e;outline-color:#b3261e; }
+:is(.callback-form,.contact-form,.newsletter) :is(input[type=checkbox],input[type=radio]) { accent-color:var(--sky); }
+:is(.callback-form,.contact-form,.newsletter) :is(input[type=checkbox],input[type=radio]):focus-visible { outline:2px solid var(--sky);outline-offset:3px; }
+.contact-form select option { background:#e9eff3;color:#112638; }
+
+/* The footer repeats the soft sky glow behind reviews. */
+.reviews.section,.footer.section {
+  --sky-ellipse:65% 85% at 35% 50%;
+  background-image:radial-gradient(ellipse var(--sky-ellipse),#82caf220 0%,#82caf20b 55%,#82caf200 100%);
+}
+@media(max-width:700px) {
+  .reviews.section,.footer.section { --sky-ellipse:95% 70% at 50% 55%; }
+}
+/* Transparent panels preserve the underlying section backgrounds. */
+.reviews-panel,.faq-intro,.faq-answers { background:transparent; }
+.faq-item .circle-button,.reviews-panel .circle-button { background:#f3f7fa; }
+.callback-phone p { color:var(--white); }
+.reviews-panel .review-controls .circle-button { background:#e9eff3;border:1px solid #1126382e; }
+.reviews-panel .review-controls .circle-button:is(:hover,:focus-visible) { background:#e9eff3;border-color:var(--sky); }
+
+/* Same 300ms clipped corner reveal used by Flexis and Solarit's partner cells.
+   Applied only to navigation, service groups with an action, and disclosures. */
+:is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.service,.faq-item summary,.contact-extra summary) { position:relative; }
+:is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.service,.faq-item summary,.contact-extra summary,.field-corners,.field-thumb)::after {
+  content:'';position:absolute;inset:var(--hover-inset,0);z-index:2;pointer-events:none;
+  border:1px solid var(--sun);
+  clip-path:polygon(0% 0%,0% 100%,0px 100%,0px 100%,0px 100%,0px 0px,0px 0px,0px 0px,100% 0px,100% 0px,100% 0px,100% 100%,100% 100%,100% 100%,0px 100%,0px 100%,0px 100%,100% 100%,100% 0%);
+  transition:clip-path .3s ease;
+}
+.service { --hover-inset:-8px; }
+:is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.service,.faq-item summary,.contact-extra summary,.field-thumb):is(:hover,:focus-visible,:focus-within)::after,
+.field-viewport .field-corners::after {
+  clip-path:polygon(0% 0%,0% 100%,12px 100%,12px calc(100% - 12px),0px calc(100% - 12px),0px 12px,12px 12px,12px 0px,calc(100% - 12px) 0px,calc(100% - 12px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 12px),12px 100%,100% 100%,100% 0%);
+}
+/* The existing image frame anchors the same reveal without changing slider geometry. */
+.field-corners i { display:none; }
+@media(prefers-reduced-motion:reduce) {
+  :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.service,.faq-item summary,.contact-extra summary,.field-corners,.field-thumb)::after,
+  .footer-column address .contact-icon,.footer-social a>span,.header-phone-icon,
+  :is(.callback-form,.contact-form,.newsletter) :is(input,textarea,select) { transition:none; }
+}

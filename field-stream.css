@@ -1,0 +1,95 @@
+/* Shared arrow language remains global and unchanged. */
+.cta-circle,.circle-button,.circle-button.right { background:#f3f7fa; color:var(--sky-ink); }
+.arrow-image { color:inherit; display:block; }
+.review-controls .circle-button,.service-action .circle-button,.photo-navigation .circle-button { color:var(--sun-ink); }
+.menu-secondary .cta-circle,.menu-bottom-link .cta-circle { color:var(--sun-ink); }
+.faq-item .circle-button,.reviews-panel .circle-button { background:#ffffff; }
+.cta:hover .cta-circle,.circle-button:hover { background:#e9eff3; }
+
+/* Sal Parasuco's selected image and horizontal strip,
+   recomposed for landscape installation photography and Hebrew. */
+.field-stream { padding:96px 0; overflow:clip; background:var(--bg); }
+.field-lookbook { position:static; width:100%; }
+.field-viewport { --photo-width:min(36vw,680px); --photo-height:clamp(260px,26vw,440px); position:relative; height:calc(var(--photo-height) + 36px); overflow:hidden; touch-action:pan-y pinch-zoom; cursor:grab; direction:ltr; }
+.field-viewport.is-dragging { cursor:grabbing; }
+.field-viewport:focus-visible { outline-offset:-3px; }
+.field-images,.field-webgl { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.field-slide { position:absolute; width:var(--photo-width); height:var(--photo-height); left:50%; top:18px; transform:translateX(-50%); opacity:0; overflow:hidden; border-radius:6px; }
+.field-slide.is-current { opacity:1; }
+.field-slide img { width:100%; height:100%; object-fit:cover; user-select:none; }
+.field-viewport.has-webgl .field-images { visibility:hidden; }
+.field-webgl { z-index:1; }
+.field-corners { position:absolute; z-index:2; left:50%; top:5px; width:calc(var(--photo-width) + 26px); height:calc(var(--photo-height) + 26px); transform:translateX(-50%); pointer-events:none; }
+.field-corners i { position:absolute; width:24px; height:24px; border:solid var(--sky); opacity:.75; }
+.field-corners i:nth-child(1) { top:0;left:0;border-width:1px 0 0 1px; }
+.field-corners i:nth-child(2) { top:0;right:0;border-width:1px 1px 0 0; }
+.field-corners i:nth-child(3) { bottom:0;left:0;border-width:0 0 1px 1px; }
+.field-corners i:nth-child(4) { bottom:0;right:0;border-width:0 1px 1px 0; }
+.field-drag-hint { position:absolute; bottom:36px; left:50%; transform:translateX(-50%); z-index:2; padding:7px 14px; border-radius:30px; background:#ffffffd9; color:var(--white); font-size:13px; white-space:nowrap; pointer-events:none; transition:opacity .2s; }
+.field-viewport.is-dragging .field-drag-hint { opacity:0; }
+.field-editorial { width:100%; margin:auto; padding:18px 24px 0; display:flex; flex-direction:column; align-items:center; gap:16px; }
+/* Reuse the services heading typography, eyebrow and responsive type scale. */
+.field-title { padding:0 calc(var(--site-gutter) + 110px);margin-bottom:32px; }
+.field-title p { text-wrap:balance; }
+.field-pagination { display:flex;align-items:baseline;justify-content:center;gap:20px;max-width:100%;font-size:16px;line-height:24px; }
+.field-count { display:inline-flex; gap:6px; align-items:baseline; font-size:inherit;line-height:inherit;color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; flex-shrink:0; }
+.field-count b { font-size:inherit;line-height:inherit;font-weight:500;color:var(--white); }
+.field-pagination p { font-size:inherit;line-height:inherit;color:var(--muted);white-space:nowrap; }
+.field-actions { display:flex;flex-direction:column;align-items:flex-start;gap:18px; }
+.field-arrows { display:flex;gap:12px; }
+.field-arrows .circle-button { width:48px;height:48px;color:var(--sun-ink);background:#e9eff3; }
+.field-arrows .arrow-image { width:18px;height:18px; }
+.stream-fallback { padding:16px;display:flex;flex-wrap:wrap;gap:16px; }
+#photo-dialog { --photo-aspect:1.5;padding:0;border:0;width:min(1200px,calc(100vw - 32px),calc((100dvh - 48px) * var(--photo-aspect)));height:auto;aspect-ratio:var(--photo-aspect);max-height:calc(100dvh - 48px);overflow:hidden;container-type:inline-size;container-name:photo-view; }
+#photo-dialog figure { position:absolute;inset:0;margin:0; }
+.photo-toolbar { position:absolute;z-index:3;top:16px;left:16px;margin:0; }
+#photo-dialog .photo-close { width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;flex-shrink:0;border:0;border-radius:50%;background:#ffffffe8;color:var(--sky-ink);transition:background .2s,color .2s; }
+#photo-dialog .photo-close:hover { background:#e9eff3;color:var(--white); }
+.photo-close svg { width:24px;height:24px;display:block; }
+#photo-dialog .photo-display { width:100%;height:100%;max-height:none;object-fit:contain; }
+.photo-navigation { position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);display:flex;direction:ltr;align-items:center;justify-content:center;gap:12px;margin:0;padding:6px;border-radius:30px;background:#ffffffe8; }
+#photo-position { min-width:70px;text-align:center;font-variant-numeric:tabular-nums; }
+@media(max-width:900px) {
+ .field-editorial { gap:16px; }
+ .field-viewport { --photo-width:52vw; --photo-height:clamp(250px,35vw,340px); }
+}
+@media(max-width:580px) {
+ .field-stream { padding-block:56px; }
+ .field-viewport { --photo-width:72vw; --photo-height:clamp(210px,64vw,300px); height:calc(var(--photo-height) + 24px); }
+ .field-slide { top:12px; }
+ .field-corners { top:3px;width:calc(var(--photo-width) + 18px);height:calc(var(--photo-height) + 18px); }
+ .field-corners i { width:16px;height:16px; }
+ .field-drag-hint { bottom:26px;font-size:12px; }
+ .field-editorial { width:100%;margin:0;padding:18px 20px 0;gap:12px; }
+ .field-title { padding-inline:var(--site-gutter);margin-bottom:24px; }
+ .field-pagination { gap:12px;font-size:12px;line-height:20px; }
+ .field-pagination p { margin:0; }
+ .field-actions { gap:6px;align-items:flex-end; }
+ .field-arrows .circle-button { width:44px;height:44px; }
+ .photo-toolbar { top:10px;left:10px; }
+ .photo-navigation { bottom:10px;gap:8px;padding:4px; }
+}
+@media(prefers-reduced-motion:reduce) { .field-stream * { transition:none!important; } }
+@container photo-view (max-width:220px) {
+ .photo-navigation { gap:4px;padding:4px; }
+ #photo-position { min-width:36px;font-size:12px; }
+}
+
+.field-thumbnails { --thumb-step:100; position:absolute; z-index:3; left:var(--site-gutter); top:0; bottom:0; width:82px; overflow:hidden; padding:0; background:transparent; border-radius:3px; mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent); }
+.field-thumbnails::after { content:'';position:absolute;z-index:2;left:0;top:50%;width:100%;height:30px;transform:translateY(-50%);border:1px solid #1126382e;border-radius:2px;pointer-events:none;backdrop-filter:blur(3px);background:linear-gradient(#f3f7fa,#f3f7fa) center 11px/24px 1px no-repeat,linear-gradient(#f3f7fa,#f3f7fa) center 16px/34px 1px no-repeat,#82caf2c7; }
+.field-thumbnails::-webkit-scrollbar { display:none; }
+.field-thumb { position:absolute; left:10px; top:50%; width:62px; height:86px; border:1px solid #1126382e; border-radius:3px; overflow:hidden; opacity:var(--thumb-opacity,.5); transition:opacity .16s,border-color .22s; }
+.field-thumb img { width:100%;height:100%;object-fit:cover; }
+.field-thumb span { position:absolute; bottom:0; right:0; padding:1px 4px; font-size:10px; background:#ffffffcc; color:#112638; }
+.field-thumb:hover,.field-thumb:focus-visible,.field-thumb[aria-current] { opacity:1; border-color:var(--sky); }
+.field-thumb:focus-visible { outline-offset:0; outline-width:3px; }
+@media(max-width:900px){
+ .field-thumbnails { --thumb-step:82;left:20px;width:66px; }
+ .field-thumb { left:8px;width:50px;height:68px; }
+}
+@media(max-width:580px){
+ .field-thumbnails { --thumb-step:64;position:relative;left:auto;top:auto;bottom:auto;width:100%;height:54px;padding:4px 24px;margin-top:10px;background:transparent;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+ .field-thumbnails::after { left:50%;top:4px;width:56px;height:46px;transform:translateX(-50%);background:transparent;backdrop-filter:none;border-color:var(--sky); }
+ .field-thumb { left:50%;top:4px;width:56px;height:46px; }
+}
+

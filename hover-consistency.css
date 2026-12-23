@@ -1,0 +1,79 @@
+/* The header's yellow corner reveal, shared by framed interactive surfaces. */
+:root {
+  --hover-corners-rest:polygon(0% 0%,0% 100%,0px 100%,0px 100%,0px 100%,0px 0px,0px 0px,0px 0px,100% 0px,100% 0px,100% 0px,100% 100%,100% 100%,100% 100%,0px 100%,0px 100%,0px 100%,100% 100%,100% 0%);
+  --hover-corners-open:polygon(0% 0%,0% 100%,12px 100%,12px calc(100% - 12px),0px calc(100% - 12px),0px 12px,12px 12px,12px 0px,calc(100% - 12px) 0px,calc(100% - 12px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 12px),12px 100%,100% 100%,100% 0%);
+}
+body :is(.footer :is(a,[data-legal]),.audience-tabs button,.sticky-contact-link,.menu-close) { position:relative; }
+body :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.menu-close,.audience-tabs button,.sticky-contact-link,.field-surface,.contact-extra summary,.service,.conviction-card)::after,
+body .partner::before {
+  content:'';position:absolute;inset:var(--hover-inset,0);z-index:2;pointer-events:none;
+  border:1px solid var(--sun);border-radius:inherit;background:none;opacity:1;
+  clip-path:var(--hover-corners-rest);transition:clip-path .3s ease;
+}
+body :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.menu-close,.audience-tabs button,.sticky-contact-link,.field-surface,.contact-extra summary,.service,.conviction-card):is(:hover,:focus-visible,:focus-within)::after,
+body .partner:is(:hover,:focus-visible,:focus-within)::before { clip-path:var(--hover-corners-open); }
+
+/* Align the yellow corners with the straight edges of the navigation bar. */
+body :is(.site-header,.menu-topbar) :is(.brand,.menu-button,.menu-close,.header-phone)::after {
+  border-radius:0;
+}
+body .footer-social a:hover { background:#82caf20f; }
+
+/* Text links follow the OPEN menu: a 6px marker and a 14px label shift. */
+body .footer-column a { width:fit-content;max-width:100%; }
+body .footer-column>[data-legal] { display:block;width:fit-content;max-width:100%; }
+body .footer :is(a,[data-legal]):is(:hover,:focus-visible) { text-decoration:none; }
+body .footer :is(a,[data-legal])::after,body .faq .faq-item summary::after { content:none; }
+body :is(.footer :is(a,[data-legal]):not(.footer-identity a),.faq-item summary)::before {
+  content:'';position:absolute;right:0;left:auto;top:50%;margin-top:-3px;
+  width:6px;height:6px;background:var(--sun);pointer-events:none;
+  opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .3s ease;
+}
+body .footer :is(a,[data-legal])>.footer-hover-label { display:block;font:inherit; }
+body .footer :is(a,[data-legal]):not(.footer-identity a)>*,body .faq-item summary h3 {
+  translate:0 0;transition:translate .3s ease,color .3s ease;
+}
+body .faq-item summary h3 { margin-inline-end:14px; }
+body .footer :is(a,[data-legal]):not(.footer-identity a):is(:hover,:focus-visible)>*,
+body .faq-item summary:is(:hover,:focus-visible) h3 { translate:-14px 0;color:var(--sky-ink); }
+body :is(.footer :is(a,[data-legal]):not(.footer-identity a),.faq-item summary):is(:hover,:focus-visible)::before { opacity:1;transform:scale(1); }
+
+/* The navigation CTA uses the same filled surface and arrow badge as the site. */
+body :is(.site-header,.menu-topbar) .header-contact.cta,
+body .menu-mobile-actions .header-contact.cta {
+  display:inline-flex;align-items:center;justify-content:space-between;align-self:center;
+  width:148px;min-width:0;height:44px;min-height:44px;margin-inline:14px;
+  padding:5px 12px 5px 5px;gap:12px;border:1px solid transparent;
+  background:var(--sky);color:var(--navy);font-size:15px;font-weight:500;line-height:22px;
+  border-radius:var(--control-radius);
+}
+body :is(.site-header,.menu-topbar) .header-contact.cta::after { content:none; }
+body :is(.site-header,.menu-topbar,.menu-mobile-actions) .header-contact.cta:is(:hover,:focus-visible) {
+  background:color-mix(in srgb,var(--sun),var(--sky) 16%);color:#181a1b;
+}
+body .menu-mobile-actions .header-contact.cta { width:auto;margin-inline:10px; }
+@media(min-width:701px) and (max-width:1000px) {
+  body :is(.site-header,.menu-topbar) .header-contact.cta { width:126px;margin-inline:10px; }
+}
+
+/* FAQ feedback lives on the row; opening still rotates and highlights its arrow. */
+body .faq-item:not([open])>summary:is(:hover,:focus-visible) .circle-button {
+  color:var(--arrow-ink);background:var(--arrow-surface);border-color:var(--arrow-border);transform:none;
+}
+/* Only add the border layer: existing service image/copy motion stays in charge. */
+body .conviction-card { --hover-inset:0; }
+
+/* The corner is the feedback; retain the existing icon and selected-tab colours. */
+body .sticky-contact-link:is(:hover,:focus-visible) { background:#f3f7fa;border-color:#1126382e;color:var(--sky-ink);transform:none; }
+body #contact .audience-tabs button { transition:color .3s ease,background-color .3s ease; }
+body #contact .audience-tabs button:not([aria-selected=true]):is(:hover,:focus-visible) { background:#82caf20f;color:var(--sky-ink); }
+body #contact .audience-tabs button[aria-selected=true]:is(:hover,:focus-visible) { background:var(--sky);color:#16252e; }
+body .field-surface:has([aria-invalid=true])::after { border-color:#b3261e; }
+/* A full outline remains available for keyboard users, alongside the same corners. */
+body :is(.footer :is(a,[data-legal]),.audience-tabs button,.sticky-contact-link):focus-visible { outline:2px solid var(--sun);outline-offset:4px; }
+@media(prefers-reduced-motion:reduce) {
+  body :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.menu-close,.audience-tabs button,.sticky-contact-link,.field-surface,.contact-extra summary,.service,.conviction-card)::after,
+  body .partner::before,body #contact .audience-tabs button { transition:none; }
+  body :is(.footer :is(a,[data-legal]):not(.footer-identity a),.faq-item summary)::before,
+  body .footer :is(a,[data-legal]):not(.footer-identity a)>*,body .faq-item summary h3 { transition:none; }
+}

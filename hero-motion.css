@@ -1,0 +1,33 @@
+/* Roof → collector surface → rotating collector → exploded thermal layers. */
+/* The rooftop and its lifted glass share the same exposure until the close-up. */
+/* Prepare the compositor layers before their first scroll-driven crossfade. */
+/* Full-bleed array close-up during the camera approach, before the exploded view. */
+/* The brand silhouette and its reflection travel with the existing scroll caption. */
+/* Turn the silhouette around its center while the glint stays on the glass. */
+/* Each static frame keeps its original crop and tilt. Only the image turns. */
+.sun-watermark { aspect-ratio:9/10;pointer-events:none; }
+.sun-watermark > img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;direction:ltr;
+}
+@keyframes hero-sun-turn {
+  to { transform:rotate(1turn); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sun-watermark > img {
+    animation:hero-sun-turn 240s linear infinite paused;
+  }
+  .sun-watermark.in-view > img {
+    animation-play-state:running;
+  }
+}
+.collector-pair.is-in-flight { opacity:0; }
+.callback { z-index:2; }
+.about { isolation:auto; }
+.about-story { position:relative; z-index:4; background:#ffffff; }
+@media(max-width:900px) {
+  /* Let the form occlude the decorative transfer in both scroll directions.
+     Its opaque section surface keeps every field and label unobstructed. */
+  .callback { position:relative; z-index:4; }
+}
+/* The sticky stage must fit short screens, otherwise its exit control is unreachable. */
+

@@ -1,0 +1,86 @@
+/* Flexis convictions: editorial heading, adjoining images and bottom-sticky copy.
+   Solarit adaptation: Hebrew RTL, four domains, existing brand tokens and CTAs. */
+#services.services-convictions{display:block;max-width:none;width:100%;height:auto;min-height:0;padding:80px 0 80px;margin-inline:0;overflow:visible;background:var(--bg);border-radius:0}
+#services .conviction-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:80px;margin:0;padding:0 var(--site-gutter);text-align:right}
+.conviction-kicker{display:block;margin-bottom:12px;font-size:12px;line-height:1.4;font-weight:500;color:var(--sky-ink);letter-spacing:.7px}
+#services .conviction-heading h2{font-family:inherit;font-size:62px;line-height:70px;font-weight:300;letter-spacing:0;margin:0;color:var(--white)}
+#services .conviction-intro{max-width:450px;justify-self:end;font-size:22px;line-height:32px;font-weight:400;color:var(--muted);margin:0 0 4px}
+.conviction-word{display:inline-block;opacity:1}
+.conviction-heading.is-waiting .conviction-word{opacity:.18}
+.conviction-heading.is-revealed .conviction-word{animation:conviction-word-in .65s both;animation-delay:calc(var(--word-index)*28ms)}
+@keyframes conviction-word-in{from{opacity:.18;transform:translateY(5px)}to{opacity:1;transform:none}}
+.conviction-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
+.conviction-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;min-height:640px;padding:48px 32px;border-bottom:1px solid var(--line);border-inline-end:1px dotted var(--line)}
+.conviction-card:last-child{border-inline-end:0}
+.conviction-image{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s ease;overflow:hidden}
+.conviction-image img{position:relative;width:100%;height:100%;max-width:none;object-fit:cover;mask-image:linear-gradient(#000 62%,transparent)}
+/* Frame each installation above the sticky text. Keep the suspended load
+   and the two complete tanks in view even in the narrow four-column grid. */
+.conviction-image .service-repair-collectors{height:89%;top:-9%;object-position:70% center}
+.conviction-image .service-replacement-tanks{height:auto;aspect-ratio:.64;max-height:92%;top:-3%;object-position:86% center}
+.conviction-image .service-new-buildings{height:92%;object-position:62% center}
+.conviction-image .service-wholesale-crane{object-position:80% 30%}
+@media(max-width:1100px),(min-width:1680px){
+ /* The wider cards can show the whole row of heaters. */
+ .conviction-image .service-replacement-tanks{aspect-ratio:1.18;max-height:73%;top:0;object-position:center 30%}
+}
+.conviction-image::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff14 0%,#ffffff47 35%,#ffffffeb 100%)}
+.conviction-card[data-show] .conviction-image{opacity:1}
+.conviction-content{position:sticky;bottom:48px;isolation:isolate;transition:color .3s ease,translate .3s ease}
+/* The scrim follows the sticky copy, so pale roofs never cross unprotected text. */
+.conviction-content::before{content:"";position:absolute;inset:-28px -24px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,#ffffffb8 18%,#ffffffb8 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#services .conviction-title{position:relative;display:flex;align-items:center;gap:10px;font-size:clamp(20px,1.55vw,25px);line-height:1.3;font-weight:500;margin:0;color:var(--white)}
+#services .conviction-title::after{content:"";position:absolute;inset-inline:0;bottom:-14px;height:1px;background:#82caf247;pointer-events:none}
+.conviction-icon{display:block;flex:0 0 24px;width:24px;height:24px;color:var(--sky-ink);transition:color .4s ease}
+#services .conviction-description{margin:28px 0 20px;font-size:16px;line-height:1.55;color:var(--white);max-width:36ch}
+.conviction-action{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14px;font-weight:500;color:var(--sky-ink)}
+.conviction-action .circle-button{width:36px;height:36px;flex:0 0 36px;background:var(--bg);color:var(--sky-ink);border:1px solid #d5e0e8}
+.conviction-action .arrow-image{width:14px;height:14px}
+.conviction-action:focus-visible{outline-offset:6px;border-radius:4px}
+@media(hover:hover) and (min-width:1101px){
+ .conviction-grid:hover .conviction-image{opacity:.15}
+ .conviction-grid .conviction-card:hover .conviction-image{opacity:1}
+ .conviction-card:first-child{padding-inline-start:56px}
+ .conviction-card:last-child{padding-inline-end:56px}
+ .conviction-grid:hover .conviction-card:nth-child(3n+1) .conviction-content{translate:-24px 0}
+ .conviction-grid:hover .conviction-card:nth-child(3n) .conviction-content{translate:24px 0}
+}
+.conviction-grid .conviction-card:focus-within .conviction-image{opacity:1}
+.conviction-card:is(:hover,:focus-within) .conviction-icon{color:var(--sun-ink)}
+@media(max-width:1250px){
+ #services .conviction-heading h2{font-size:52px;line-height:1.13}
+}
+@media(max-width:1100px){
+ #services.services-convictions{padding-block:56px}
+ #services .conviction-heading{gap:40px}
+ #services .conviction-intro{font-size:20px;line-height:30px}
+ .conviction-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:40px}
+ .conviction-card{min-height:520px;padding:32px}
+ .conviction-image .service-repair-collectors{object-position:62% center}
+ .conviction-image .service-new-buildings{object-position:70% center}
+ .conviction-card:nth-child(2n){border-inline-end:0}
+ .conviction-content{bottom:96px}
+ .conviction-card[data-show] .conviction-image{opacity:1}
+}
+@media(max-width:900px){
+ #services .conviction-heading{grid-template-columns:1fr;gap:16px}
+ #services .conviction-heading h2{font-size:var(--mobile-h2,44px);line-height:1.18}
+ #services .conviction-intro{justify-self:start;max-width:550px;font-size:18px;line-height:1.6;margin:0}
+}
+@media(max-width:600px){
+ #services.services-convictions{padding-block:48px}
+ #services .conviction-heading{padding-inline:var(--site-gutter)}
+ #services .conviction-intro{font-size:17px;line-height:1.6}
+ .conviction-grid{grid-template-columns:1fr;margin-top:32px}
+ .conviction-card{min-height:460px;padding:24px;border-inline-end:0}
+ .conviction-content{bottom:96px}
+ #services .conviction-title{font-size:23px}
+ #services .conviction-title::after{bottom:-8px}
+ #services .conviction-description{margin-top:16px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .conviction-word,.conviction-heading.is-revealed .conviction-word{animation:none!important;opacity:1!important;transform:none!important}
+ .conviction-heading.is-waiting .conviction-word{opacity:1}
+ .conviction-image,.conviction-content,.conviction-icon{transition:none}
+ .conviction-grid:hover .conviction-content{translate:none!important}
+}

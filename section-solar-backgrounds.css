@@ -1,0 +1,69 @@
+/* Exact hero studio gradient and shader layer, centered inside each section. */
+.about-product { isolation:isolate;background:radial-gradient(ellipse at 47% 44%,#e9eff3 0%,#f3f7fa 30%,#ffffff 62%,#ffffff 100%); }
+.about-product .product-grid,.about-product .product-glow { display:none; }
+.solar-section-backdrop { position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 47% 44%,#e9eff3 0%,#f3f7fa 30%,#ffffff 62%,#ffffff 100%); }
+.solar-section-backdrop canvas { display:block;width:100%;height:100%; }
+.has-solar-backdrop .product-grid,.has-solar-backdrop .product-glow { display:none; }
+/* The light originates above the section, so opening the form never moves it. */
+.contact.section {
+  overflow:clip;isolation:isolate;
+  --contact-base:#ffffff;
+  --contact-light:#f3f7fa;
+  background:radial-gradient(ellipse 65% 860px at 91% 8%,var(--contact-light) 0%,#ffffff 43%,transparent 98%),var(--contact-base);
+}
+.contact-sunlight {
+  --source:93%;--horizon:70px;
+  position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;
+  opacity:.25;
+  /* Keep the brightest light above the copy. */
+  mask-image:linear-gradient(#000,#0008 103px,#000b 300px,#000 610px);
+  background:
+    radial-gradient(ellipse 13% 175px at var(--source) -42px,#ffedbfaf,transparent 90%),
+    radial-gradient(ellipse 28% 340px at var(--source) -65px,#e8b67449,transparent 95%),
+    radial-gradient(ellipse 49% 490px at 70% -55px,#bcc4c832,transparent);
+}
+.contact-sunlight::before,.contact-sunlight::after {
+  content:"";position:absolute;top:calc(-1 * var(--horizon));left:-10%;width:120%;height:1150px;
+  --origin:calc((var(--source) + 10%) / 1.2);
+  transform-origin:var(--origin) 0;
+  mask-image:radial-gradient(ellipse 68% 98% at var(--origin) 0,#000 1%,#0009 41%,transparent 95%);
+  animation:contact-light-drift 19s ease-in-out infinite alternate paused;
+}
+.contact-sunlight::before {
+  background:repeating-conic-gradient(from 161deg at var(--origin) 0,
+    transparent 0deg,#e1e6e813 3deg,#e9edef52 6deg,#d5dadc0a 8deg,
+    transparent 11deg,#e4e8ea40 14deg,transparent 21deg,
+    #fff0bf59 23deg,#ffe4af12 27deg,transparent 32deg);
+  filter:blur(7px);
+}
+.contact-sunlight::after {
+  background:repeating-conic-gradient(from 173deg at var(--origin) 0,
+    transparent 0deg,#fff6d23b 1deg,transparent 3deg,transparent 10deg,
+    #e8ecee29 11deg,transparent 12deg,#dfe4e625 15deg,transparent 21deg);
+  filter:blur(3px);
+  animation-duration:13s;animation-direction:alternate-reverse;animation-delay:-4s;
+}
+@keyframes contact-light-drift {
+  from {transform:rotate(-4deg);opacity:.62}
+  to {transform:rotate(5deg);opacity:.97}
+}
+@media(prefers-reduced-motion:no-preference){
+  .contact-sunlight.in-view::before,.contact-sunlight.in-view::after {animation-play-state:running}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-sunlight::before,.contact-sunlight::after {animation:none;opacity:.78}
+}
+@media(max-width:900px){
+  .contact.section {background:radial-gradient(ellipse 115% 620px at 90% 0,var(--contact-light),transparent),var(--contact-base)}
+  .contact-sunlight {
+    --source:89%;--horizon:43px;
+    mask-image:linear-gradient(#000,#0006 55px,#0008 175px,#000c 360px);
+  }
+  .contact-sunlight::before,.contact-sunlight::after {height:780px;width:140%;left:-20%;--origin:calc((var(--source) + 20%) / 1.4)}
+  .contact-sunlight::before {filter:blur(4px)}
+  .contact-sunlight::after {filter:blur(2px)}
+}
+/* Dim fallback photographs over an opaque card so background lines stay outside. */
+.field-stream .field-slide { background:var(--bg); }
+.field-stream .field-slide img { opacity:var(--photo-opacity,1); }
+/* The supplied photo already contains its own lighting and backdrop. */

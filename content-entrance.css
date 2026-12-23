@@ -1,0 +1,7 @@
+[data-enter-state="pending"]{opacity:0}
+.entrance-word,.entrance-char,.entrance-letter{display:inline-block}
+.entrance-char{text-align:center;white-space:pre}
+.entrance-mask{display:inline-block;vertical-align:bottom;overflow:clip;overflow-clip-margin:.08em;padding-bottom:.08em;margin-bottom:-.08em}
+.conviction-heading.entrance-managed .conviction-word{opacity:1;animation:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){[data-enter-state],.entrance-word,.entrance-char,.entrance-letter{opacity:1!important;transform:none!important}}
+@media print{[data-enter-state],.entrance-word,.entrance-char,.entrance-letter{opacity:1!important;transform:none!important}}

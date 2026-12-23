@@ -397,6 +397,17 @@ body .faq-answer{padding-inline-start:34px}
 /* Field photographs: the veil belongs to the photograph itself (shader, or image opacity without WebGL). */
 #work .field-slide{background:#fff}
 #work .field-slide img{opacity:calc(.22 + .78*var(--panel-focus,1))}
-#work .field-panel-ui{background:none}
+body #work .field-panel-ui.field-panel-ui{background:none}
 body #work .field-panel-ui::before{background:var(--number-shade),linear-gradient(transparent 60%,#0b1116b8);opacity:var(--panel-focus)}
 body #work .field-panel-ui .field-panel-number{color:var(--ink)}
+
+/* The last three sections, each on its own ground: photographs on white, the form on a sky-blue
+   field, a quiet cool-grey footer under a sun line. */
+body main>#work.field-stream{background:#fff}
+body main>#contact.contact.section{position:relative;isolation:isolate;overflow:hidden;background:#fff;border-top:1px solid var(--rule)}
+#contact .contact-form{position:relative;border-color:transparent;box-shadow:0 18px 44px rgb(17 38 56 / .14)}
+#contact .contact-form::before{content:'';position:absolute;z-index:-1;pointer-events:none;inset:-300px -42px -400px -100vw;background:linear-gradient(200deg,#b4dff8 28%,#82caf2 62%,#62b8ec)}
+@media(max-width:900px){#contact .contact-form::before{top:-28px;right:-100vw}#contact.contact{gap:64px}}
+body main>.footer.section,body .footer.section{background:#eef3f7;border-top:3px solid var(--sun)}
+.footer-clean .newsletter-row .field-surface input{background:#fff}
+.footer-clean .newsletter-row .field-surface input::placeholder{color:#6b7f8d}

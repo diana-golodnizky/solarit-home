@@ -1,5 +1,5 @@
 /* Live page motion, after flexis-mobility.com: panels that grow from their inner edge
-   with the scroll, stacked rows, photographs that follow the pointer, a progress line.
+   with the scroll, stacked rows, a progress line.
    Values come from live-motion.js. Without the .live class the page is unchanged.
    The services section is deliberately not touched here. */
 html.lenis,html.lenis body{height:auto}
@@ -9,15 +9,15 @@ html.lenis-smooth{scroll-behavior:auto}
 .live-progress{position:absolute;inset:auto 0 -1px;height:2px;background:#ffb943;transform:scaleX(var(--page,0));transform-origin:right;pointer-events:none}
 
 /* Drifting backgrounds: the section's own picture on a layer slightly larger than it. */
-.live-bg{position:absolute;inset:-12% -6%;z-index:-1;pointer-events:none;background-position:center;background-size:cover;translate:var(--mx,0) calc(var(--my,0px) + var(--drift,0px));will-change:translate}
-.live body main>.hero.section,.live body .reviews .reviews-panel,.live body main>#contact.contact.section{background:#fff}
+.live-bg{position:absolute;inset:-12% -6%;z-index:-1;pointer-events:none;background-position:center;background-size:cover;translate:0 var(--drift,0px);will-change:translate}
+.live body main>.hero.section,.live body .reviews .reviews-panel{background:#fff}
 .hero .live-bg{animation:live-sky 26s ease-in-out infinite alternate}
 @keyframes live-sky{to{transform:scale(1.12) translateX(2.5%)}}
 
 /* Hero: the photograph opens on load, breathes, and the sun crosses the collectors. */
 .live .hero-strip{animation:live-open 1.2s cubic-bezier(.6,0,.3,1) .15s backwards}
 @keyframes live-open{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
-.live .hero-strip>:is(img,.live-glass){translate:var(--mx,0) calc(var(--drift,0px) + var(--my,0px));animation:live-breathe 18s ease-in-out infinite alternate;transform-origin:50% 62%;will-change:translate,scale}
+.live .hero-strip>:is(img,.live-glass){translate:0 var(--drift,0px);animation:live-breathe 18s ease-in-out infinite alternate;transform-origin:50% 62%;will-change:translate,scale}
 @keyframes live-breathe{from{scale:1.07}to{scale:1.13}}
 .live-glass{position:absolute;left:-3.125%;top:0;width:106.25%;aspect-ratio:1514/1039;transform:translateY(-36.45%);pointer-events:none;mix-blend-mode:screen;-webkit-mask:url('assets/light/roof-glass.svg') center/100% 100% no-repeat;mask:url('assets/light/roof-glass.svg') center/100% 100% no-repeat;overflow:hidden}
 .live-glass::before{content:'';position:absolute;inset:0;background:linear-gradient(108deg,transparent 40%,rgb(255 178 48/.75) 46%,rgb(255 244 214/.95) 50%,rgb(255 178 48/.75) 54%,transparent 60%);transform:translateX(-60%);animation:live-sweep 7s cubic-bezier(.45,0,.55,1) 1.4s infinite}
@@ -34,7 +34,6 @@ html.lenis-smooth{scroll-behavior:auto}
 @media(min-width:901px){
  .live :is(.about-product,.faq-intro){scale:var(--grow,1);transform-origin:left top;will-change:scale}
  .live .field-lookbook .field-viewport{clip-path:inset(0 0 calc((1 - var(--grow,1))*100%) calc((1 - var(--grow,1))*100%))}
- .live :is(.about-intro,.faq-intro)>.cta{translate:0 var(--follow,0px)}
 }
 
 /* Header clears over the opening and fills in with the first scroll. */

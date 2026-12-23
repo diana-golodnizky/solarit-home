@@ -1,7 +1,7 @@
 /* Live page motion for the light homepage (see live-motion.css).
    Scroll values were measured on flexis-mobility.com: a panel starts growing when its top
-   enters the viewport and is full size after a scroll of 65% of its own height; photographs
-   shift by up to 4.5% sideways and 4.75% vertically with the pointer. */
+   enters the viewport and is full size after a scroll of 65% of its own height.
+   Nothing here follows the pointer. */
 (()=>{
  'use strict';
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,7 +17,7 @@
 
  /* Layers */
  const drifting=[];
- for(const [selector,file] of [['.hero','hero'],['.reviews-panel','reviews'],['#contact','contact']]){
+ for(const [selector,file] of [['.hero','hero'],['.reviews-panel','reviews']]){
   const host=$(selector);if(!host)continue;
   const bg=make('live-bg',host);bg.style.backgroundImage=`url('assets/light/${file}.jpg')`;
   drifting.push({host,targets:[bg],range:28});
@@ -30,26 +30,11 @@
  document.querySelectorAll('.faq-item').forEach((item,i,all)=>item.style.zIndex=all.length-i);
  const pair=$('.collector-pair');if(pair)pair.after(make('live-shine',pair.parentElement));
 
- /* Pointer: a photograph shifts by its own size while the pointer is over its section. Not in the hero. */
- const hover=matchMedia('(hover:hover)').matches;
- for(const d of drifting){
-  d.x=d.y=d.tx=d.ty=0;
-  if(hover&&!d.host.closest('.hero'))d.host.addEventListener('pointermove',e=>{const r=d.host.getBoundingClientRect();d.tx=-9*((e.clientX-r.left)/r.width-.5);d.ty=9.5*((e.clientY-r.top)/r.height-.5);},{passive:true});
- }
-
- /* A panel's button follows the pointer up and down inside the free space under its text. */
- const followers=[];
- if(hover)for(const [area,panel] of [['.about-grid','.about-intro'],['.faq','.faq-intro']]){
-  const host=$(area),box=$(panel),button=box?.querySelector(':scope>.cta');if(!button)continue;
-  const f={host,box,button,y:0,pointer:null};followers.push(f);
-  host.addEventListener('pointermove',e=>{f.pointer=e.clientY;},{passive:true});
- }
-
  /* Panels that grow with the scroll */
  const growing=['.about-product','.faq-intro','.field-lookbook'].map($).filter(Boolean);
  const suns=[...document.querySelectorAll('.sun-watermark')],visible=new Set();
  const watcher=new IntersectionObserver(list=>list.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target)),{rootMargin:'120px'});
- [...growing,...followers.map(f=>f.host),...drifting.map(d=>d.host),...suns].forEach(el=>el&&watcher.observe(el));
+ [...growing,...drifting.map(d=>d.host),...suns].forEach(el=>el&&watcher.observe(el));
  const cache=new WeakMap();
  function set(el,name,value){let c=cache.get(el);if(!c)cache.set(el,c={});if(c[name]!==value){c[name]=value;el.style.setProperty(name,value);}}
 
@@ -66,16 +51,8 @@
   }
   for(const d of drifting){
    if(!visible.has(d.host))continue;
-   d.x+=(d.tx-d.x)*.16;d.y+=(d.ty-d.y)*.16;
    const r=d.host.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/((vh+r.height)/2)));
-   for(const t of d.targets){set(t,'--drift',(-p*d.range).toFixed(1)+'px');set(t,'--mx',d.x.toFixed(2)+'%');set(t,'--my',(d.y/100*r.height).toFixed(1)+'px');}
-  }
-  for(const f of followers){
-   if(f.pointer===null||!visible.has(f.host))continue;
-   if(innerWidth<901){set(f.button,'--follow','0px');continue;}
-   const b=f.box.getBoundingClientRect(),h=f.button.offsetHeight,rest=b.top+f.button.offsetTop,room=Math.max(0,f.box.offsetHeight-f.button.offsetTop-h-28);
-   const goal=f.button.contains(document.activeElement)?0:Math.max(0,Math.min(room,f.pointer-rest-h/2));
-   f.y+=(goal-f.y)*.2;set(f.button,'--follow',f.y.toFixed(1)+'px');
+   for(const t of d.targets){set(t,'--drift',(-p*d.range).toFixed(1)+'px');}
   }
   for(const s of suns)if(visible.has(s))set(s,'--turn',(y*.09).toFixed(1)+'deg');
   rays?.draw(y);

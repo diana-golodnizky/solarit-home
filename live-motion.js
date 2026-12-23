@@ -55,7 +55,7 @@
    for(const t of d.targets){set(t,'--drift',(-p*d.range).toFixed(1)+'px');}
   }
   for(const s of suns)if(visible.has(s))set(s,'--turn',(y*.09).toFixed(1)+'deg');
-  rays?.draw(y);
+  rays?.draw();
  }
 
  /* Years of experience count up once. */
@@ -67,58 +67,70 @@
   requestAnimationFrame(step);
  }
 
- /* The sun behind the collectors: rays spread around them from their centre, as in the dark
-    site's hero, but irregular and soft like daylight, on the page's own sky blue. */
+ /* Sun rays of the dark site's hero, taken as they are from saved-sections/hero-thermal-bundle.js:
+    same rays, ring, bokeh, strands, sway, spread and scroll timing. Only the ink is adapted to a white
+    ground: light that glowed on black is laid as gold (SUN) and sky-blue (SKY) glaze of matching strength. */
  function createRays(host){
   const canvas=document.createElement('canvas');canvas.className='live-rays';canvas.setAttribute('aria-hidden','true');
-  const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
-  const vertex='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
-  const fragment=`precision highp float;varying vec2 v;uniform float uAspect,uPhase,uReveal;uniform vec2 uCentre;
-  float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-   return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+  const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true,powerPreference:'low-power'});if(!gl)return null;
+  const vertex='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+  const fragment=`precision highp float;
+  varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLineFrequency,uLineSharpness;
+  const float uLineOpacity=.12;
+  const vec3 SKY=vec3(.36,.66,.86),SUN=vec3(1.,.725,.20);
   void main(){
-   vec2 q=(v-uCentre)*vec2(uAspect,1.);
-   float d=length(q);vec2 dir=q/max(d,.0001);
-   float radius=max(.24,min(.38,uAspect*.34));
-   // Rays come from noise around the circle, so no two have the same width, length or strength.
-   float broad=noise(dir*2.4+vec2(uPhase*.08,3.)),mid=noise(dir*8.+vec2(9.,uPhase*.17)),fine=noise(dir*24.-vec2(uPhase*.24,5.)),hair=noise(dir*52.+vec2(uPhase*.30,17.));
-   float rays=pow(clamp(broad*.30+mid*.36+fine*.24+hair*.10,0.,1.)*1.45,3.2)*.54;
-   float beam=rays*smoothstep(radius*.05,radius*.6,d)*exp(-max(d-radius*.5,0.)/(radius*(.75+1.5*broad)*mix(.3,1.,uReveal)));
-   vec3 sky=mix(vec3(.82,.935,.995),vec3(.50,.785,.96),smoothstep(-.1,1.,v.y));
-   // Real daylight: an overexposed white heart, light that thins out into the sky, and warmth
-   // only where the light is already white, so the blue around it stays clean.
-   float bloom=exp(-pow(d/(radius*.95),2.)),air=exp(-d/(radius*1.05));
-   float white=clamp((air*.85+bloom*.55+beam*1.15)*uReveal,0.,1.);
-   vec3 colour=mix(sky,vec3(1.),white);
-   float warm=smoothstep(.45,1.,white)*clamp(beam*1.3+bloom*.35,0.,1.)*exp(-d/(radius*1.15))*1.5;
-   colour=mix(colour,vec3(1.,.835,.46),clamp(warm*1.1,0.,.58));
-   colour=mix(colour,vec3(1.,.992,.95),clamp(exp(-pow(d/(radius*.6),2.))*1.15,0.,1.)*uReveal);
-   gl_FragColor=vec4(colour+(hash(gl_FragCoord.xy)-.5)/255.,1.);
+   vec2 q=(vUv-.5)*vec2(uAspect,1.);
+   q.y-=.035;q.x+=sin(uPhase*.65)*.025;
+   float radius=max(.35,min(.52,uAspect*.36))+uSpread*.05;
+   float distortion=sin(q.y*17.+uPhase)*.003+sin(q.x*11.-uPhase)*.002;
+   float strandAxis=dot(q,normalize(vec2(1.,-.36)))+distortion;
+   float filament=pow(.5+.5*cos(strandAxis*uLineFrequency+uPhase*.4),uLineSharpness);
+   float distanceToRing=abs(length(q)-radius);
+   float ring=exp(-distanceToRing*235.);
+   float trails=exp(-abs(length(vec2(q.x,q.y*.86))-radius)*17.);
+   float ink=(.72+ring*.20+trails*.08)*filament*uLineOpacity;
+   float radial=length(q);
+   float angle=radial>.00001?atan(q.y,q.x):0.;
+   float rays=pow(max(0.,sin(angle*13.+uPhase*.14)),18.)*.55
+             +pow(max(0.,sin(angle*7.-uPhase*.09+.8)),9.)*.45;
+   float rayEnvelope=smoothstep(radius*.63,radius*1.04,radial)*exp(-max(radial-radius,0.)*1.8);
+   float halo=exp(-distanceToRing*7.)*.10;
+   float glow=exp(-length(q-vec2(radius*.61,radius*.55))*3.4)*.16;
+   float bokeh=0.;
+   for(int i=0;i<6;i++){
+    float f=float(i),a=f*1.047+.32+uPhase*.025;
+    vec2 centre=vec2(cos(a),sin(a))*(radius+.08+sin(f*2.)*.08);
+    float size=.045+.035*(.5+.5*sin(f*3.1));
+    float d=length(q-centre);
+    bokeh+=(1.-smoothstep(size*.35,size*1.65,d))*.055;
+    bokeh+=exp(-abs(d-size)*120.)*.024;
+   }
+   // On white the haze between the rays has to stay thin, or the ground turns beige.
+   float sunlight=rays*rayEnvelope*.24*2.9+(halo+glow)*.42+bokeh*1.15;
+   float lowerShade=mix(.52,1.,smoothstep(.05,.38,vUv.y));
+   ink*=1.8;
+   vec3 light=SKY*ink+SUN*sunlight;
+   gl_FragColor=vec4(light/max(ink+sunlight,.001),clamp((ink+sunlight)*uReveal*lowerShade,0.,.85));
   }`;
   const program=gl.createProgram();
   for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);gl.attachShader(program,s);}
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
   gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
-  const u=Object.fromEntries(['uAspect','uPhase','uReveal','uCentre'].map(n=>[n,gl.getUniformLocation(program,n)]));
-  host.prepend(canvas);let lost=false,shown=0,last=0;
+  const u=Object.fromEntries(['uAspect','uPhase','uSpread','uReveal','uLineFrequency','uLineSharpness'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  host.prepend(canvas);let lost=false,w=0,h=0;
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;canvas.remove();});
-  const layout={w:0,h:0,x:.5,y:.5};
-  function measure(){
-   layout.w=host.clientWidth;layout.h=host.clientHeight;
-   const k=Math.min(1.5,devicePixelRatio||1);canvas.width=Math.round(layout.w*k);canvas.height=Math.round(layout.h*k);gl.viewport(0,0,canvas.width,canvas.height);
-   // Centre on the collectors at full size, whatever the scroll has scaled the panel to.
-   const grow=host.style.getPropertyValue('--grow');host.style.setProperty('--grow','1');
-   const h=host.getBoundingClientRect(),c=pair.getBoundingClientRect(),scale=h.width/Math.max(1,layout.w)||1;
-   layout.x=(c.left+c.width/2-h.left)/scale/layout.w;layout.y=1-(c.top+c.height/2-h.top)/scale/layout.h;
-   if(grow)host.style.setProperty('--grow',grow);
-  }
-  new ResizeObserver(measure).observe(host);addEventListener('load',measure);measure();
-  return{draw(y){
-   if(lost||!visible.has(host)||!layout.w)return;
-   const target=host.getBoundingClientRect().top<innerHeight*.62?1:0;const now=performance.now();shown+=(target-shown)*(1-Math.exp(-Math.min(100,now-last)/420));last=now;
-   gl.uniform1f(u.uAspect,layout.w/layout.h);gl.uniform1f(u.uPhase,performance.now()*.001+y*.006);gl.uniform1f(u.uReveal,shown);gl.uniform2f(u.uCentre,layout.x,layout.y);
+  const ease=(v,a,b)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
+  function measure(){w=host.clientWidth;h=host.clientHeight;const k=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(w*k);canvas.height=Math.round(h*k);gl.viewport(0,0,canvas.width,canvas.height);}
+  new ResizeObserver(measure).observe(host);measure();
+  return{draw(){
+   if(lost||!visible.has(host)||!w)return;
+   // The hero's 0-1 scroll progress, here over the panel's own way through the screen.
+   const top=host.parentElement.getBoundingClientRect().top,progress=clamp((innerHeight-top)/(innerHeight+h));
+   const spacing=66*Math.max(innerWidth/684,h/776)/Math.hypot(1,.54),frequency=2*Math.PI*h/spacing;
+   gl.uniform1f(u.uAspect,w/h);gl.uniform1f(u.uPhase,progress*8);gl.uniform1f(u.uReveal,ease(progress,.08,.36));
+   gl.uniform1f(u.uSpread,ease(progress,.6,.76)*(1-ease(progress,.8,.91)));
+   gl.uniform1f(u.uLineFrequency,frequency);gl.uniform1f(u.uLineSharpness,16*Math.log(2)*(h/(frequency*1.25))**2);
    gl.drawArrays(gl.TRIANGLES,0,3);
   }};
  }

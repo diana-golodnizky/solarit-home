@@ -92,7 +92,7 @@
    float base=clamp(uAspect*.43,.24,.47);
    float edge=sin(turn*11.+uTime*BREATH)*.010+sin(turn*7.-uTime*BREATH*1.5)*.009+sin(turn*3.+uTime*BREATH*.5)*.010;
    // It stays close around the collectors, smaller than the glow behind it.
-   float radius=base*.77*(1.+.05*sin(uTime*BREATH)+edge*1.2);
+   float radius=base*.60*(1.+.05*sin(uTime*BREATH)+edge*1.2);
    float d=abs(radial-radius)/base;
    float stroke=exp(-d*d*1900.),light=.055/(d+.055),wide=exp(-d*4.2);
    float plain=length(q),sun=exp(-plain*plain/(base*base)*1.15);

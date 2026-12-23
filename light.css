@@ -525,5 +525,5 @@ html.menu-is-open .to-top,body:has(dialog[open]) .to-top{visibility:hidden}
 .live body .site-header{--top:calc(1 - var(--head,1));--head-line:color-mix(in srgb,rgb(17 38 56/.27) calc(var(--top)*100%),var(--rule));border-bottom-color:var(--head-line)}
 .live body .site-header :is(.brand,.header-phone,.header-contact){border-inline-end-color:var(--head-line);border-inline-start-color:var(--head-line)}
 .live body .site-header .header-contact.cta{border-color:transparent}
-.live body .site-header .brand{background:rgb(255 255 255/calc(var(--top)*.78))}
-.live body .site-header .brand img{filter:hue-rotate(calc(var(--top)*-6deg)) brightness(calc(1 - var(--top)*.02))}
+.live body .site-header.site-header{background:rgb(255 255 255/calc(var(--veil) + var(--head,1)*(.97 - var(--veil))));--veil:.66}
+.live body .site-header .brand img{filter:hue-rotate(calc(var(--top)*-9deg)) saturate(calc(1 + var(--top)*.25)) brightness(calc(1 - var(--top)*.06))}

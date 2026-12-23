@@ -382,7 +382,7 @@ body .hero .callback-phone a,#work .field-count b,#contact .form-field strong{co
 .review-intro .quote-symbol{color:var(--sun)}
 body .about-heading .about-watermark{opacity:.6}
 body .faq-intro .faq-watermark{opacity:.6}
-body .about .about-product{background:linear-gradient(#73c1f1,#dff3fd)}
+body .about .about-product{background:linear-gradient(#8fcff6,#dbf2fd)}
 .conviction-image{filter:saturate(1.12)}
 body .partners-motion .partner-art{opacity:1}
 body .faq-item[open]>summary .circle-button{background:var(--sun);border-color:var(--sun);color:var(--ink)}

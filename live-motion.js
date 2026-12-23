@@ -90,29 +90,34 @@
   requestAnimationFrame(step);
  }
 
- /* Sunlight over the collectors: a sun in the panel's upper corner and wide, slow shafts
-    of white light through the page's own sky blue. */
+ /* The sun behind the collectors: rays spread around them from their centre, as in the dark
+    site's hero, but irregular and soft like daylight, on the page's own sky blue. */
  function createRays(host){
   const canvas=document.createElement('canvas');canvas.className='live-rays';canvas.setAttribute('aria-hidden','true');
   const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
   const vertex='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const fragment=`precision highp float;varying vec2 v;uniform float uAspect,uPhase,uReveal;uniform vec2 uCentre;
-  // Soft-edged shafts: three slow sets of different widths, so they never read as a drawn star.
-  float shafts(float a){
-   float wide=.5+.5*sin(a*9.+uPhase*.10),mid=.5+.5*sin(a*17.-uPhase*.16+1.7),fine=.5+.5*sin(a*31.+uPhase*.22+4.1);
-   return smoothstep(.35,1.,wide)*.55+smoothstep(.45,1.,mid)*.34+smoothstep(.55,1.,fine)*.16;
-  }
+  float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
   void main(){
    vec2 q=(v-uCentre)*vec2(uAspect,1.);
-   float d=length(q),a=atan(q.y,q.x);
-   // The sky of the page: button blue above, almost white at the feet of the collectors.
-   vec3 colour=mix(vec3(.875,.953,.992),vec3(.451,.757,.945),smoothstep(-.05,1.,v.y));
-   float light=shafts(a)*smoothstep(.05,.3,d)*exp(-d*.62)*uReveal;
-   colour=mix(colour,vec3(1.),clamp(light*.95,0.,.85));
-   // The sun: white halo first, logo gold only at its heart, so blue never turns the gold green.
-   colour=mix(colour,vec3(1.,.985,.94),clamp(exp(-d*d*9.)*1.05,0.,1.)*(.55+.45*uReveal));
-   colour=mix(colour,vec3(1.,.765,.33),clamp(exp(-d*d*42.)*1.1,0.,1.)*(.4+.6*uReveal));
-   gl_FragColor=vec4(colour,1.);
+   float d=length(q);vec2 dir=q/max(d,.0001);
+   float radius=max(.24,min(.38,uAspect*.34));
+   // Rays come from noise around the circle, so no two have the same width, length or strength.
+   float broad=noise(dir*2.4+vec2(uPhase*.08,3.)),mid=noise(dir*8.+vec2(9.,uPhase*.17)),fine=noise(dir*24.-vec2(uPhase*.24,5.)),hair=noise(dir*52.+vec2(uPhase*.30,17.));
+   float rays=pow(clamp(broad*.30+mid*.36+fine*.24+hair*.10,0.,1.)*1.45,3.2)*.54;
+   float beam=rays*smoothstep(radius*.05,radius*.6,d)*exp(-max(d-radius*.5,0.)/(radius*(.75+1.5*broad)*mix(.3,1.,uReveal)));
+   vec3 sky=mix(vec3(.82,.935,.995),vec3(.50,.785,.96),smoothstep(-.1,1.,v.y));
+   // Real daylight: an overexposed white heart, light that thins out into the sky, and warmth
+   // only where the light is already white, so the blue around it stays clean.
+   float bloom=exp(-pow(d/(radius*.95),2.)),air=exp(-d/(radius*1.05));
+   float white=clamp((air*.85+bloom*.55+beam*1.15)*uReveal,0.,1.);
+   vec3 colour=mix(sky,vec3(1.),white);
+   float warm=smoothstep(.45,1.,white)*clamp(beam*1.3+bloom*.35,0.,1.)*exp(-d/(radius*1.15))*1.5;
+   colour=mix(colour,vec3(1.,.835,.46),clamp(warm*1.1,0.,.58));
+   colour=mix(colour,vec3(1.,.992,.95),clamp(exp(-pow(d/(radius*.6),2.))*1.15,0.,1.)*uReveal);
+   gl_FragColor=vec4(colour+(hash(gl_FragCoord.xy)-.5)/255.,1.);
   }`;
   const program=gl.createProgram();
   for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);gl.attachShader(program,s);}
@@ -122,10 +127,15 @@
   const u=Object.fromEntries(['uAspect','uPhase','uReveal','uCentre'].map(n=>[n,gl.getUniformLocation(program,n)]));
   host.prepend(canvas);let lost=false,shown=0,last=0;
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;canvas.remove();});
-  const layout={w:0,h:0,x:.03,y:1.01};
+  const layout={w:0,h:0,x:.5,y:.5};
   function measure(){
    layout.w=host.clientWidth;layout.h=host.clientHeight;
    const k=Math.min(1.5,devicePixelRatio||1);canvas.width=Math.round(layout.w*k);canvas.height=Math.round(layout.h*k);gl.viewport(0,0,canvas.width,canvas.height);
+   // Centre on the collectors at full size, whatever the scroll has scaled the panel to.
+   const grow=host.style.getPropertyValue('--grow');host.style.setProperty('--grow','1');
+   const h=host.getBoundingClientRect(),c=pair.getBoundingClientRect(),scale=h.width/Math.max(1,layout.w)||1;
+   layout.x=(c.left+c.width/2-h.left)/scale/layout.w;layout.y=1-(c.top+c.height/2-h.top)/scale/layout.h;
+   if(grow)host.style.setProperty('--grow',grow);
   }
   new ResizeObserver(measure).observe(host);addEventListener('load',measure);measure();
   return{draw(y){

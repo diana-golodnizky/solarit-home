@@ -416,19 +416,17 @@ body :is(.hero-partner,.hero-strip figcaption,.skip-link){border-radius:6px}
 body #contact .audience-tabs button{border-radius:6px!important}
 body :is(.callback,#contact,.newsletter) :is(input:not([type=checkbox]),textarea,select,.field-surface),body :is(.callback,#contact,.newsletter) .field-surface::after{border-radius:6px!important}
 
-/* The call-back form is the page's main action: the deep blue of the collectors, white fields, a sky button. */
-body .hero .callback{--card:#0f5a8f;min-height:108px;background:var(--card);border-color:transparent;border-radius:6px;box-shadow:0 8px 20px rgb(17 38 56 / .26)}
-body .hero .callback-intro h2{font-size:26px;line-height:32px;font-weight:400;color:#fff}
-body .hero .callback-intro>p{font-size:15px;line-height:20px;color:#d6eafa}
-body .hero .callback-field>span:not(.field-surface){font-size:14px;color:#fff}
+/* The call-back form is the page's main action: white, a sun-gold button, and the hero title's gold corners. */
+body .hero .callback{position:relative;min-height:108px;background:#fff;border-color:transparent;border-radius:6px;box-shadow:0 8px 20px rgb(17 38 56 / .24)}
+body .hero .callback::before,body .hero .callback::after{content:'';position:absolute;width:22px;height:22px;border:solid var(--sun);pointer-events:none}
+body .hero .callback::before{top:-9px;right:-9px;border-width:3px 3px 0 0}
+body .hero .callback::after{bottom:-9px;left:-9px;border-width:0 0 3px 3px}
+body .hero .callback-intro h2{font-size:26px;line-height:32px;font-weight:400}
+body .hero .callback-intro>p{font-size:15px;line-height:20px;color:var(--ink-2)}
+body .hero .callback-field>span:not(.field-surface){font-size:14px;color:var(--ink)}
 body .hero .callback-form{align-content:center;padding-block:12px 16px}
-body .hero .callback-form input,body .hero .callback-form input:placeholder-shown,body .hero .callback-form .field-surface>input:focus{background:#fff;border-color:transparent}
-body .hero .callback-form .cta{margin-bottom:0;background:var(--sky-line);color:var(--ink);font-weight:500;white-space:nowrap}
+body .hero .callback-form .cta{margin-bottom:0;background:var(--sun);color:var(--ink);font-weight:500;white-space:nowrap}
 body .hero .callback-form .cta .cta-circle{background:#fff}
-body .hero .callback-form .form-status{color:#fff}
-body .hero .callback-phone{border-color:rgb(255 255 255 / .26)}
-body .hero .callback-phone p{color:#d6eafa}
-body .hero .callback-phone a{color:#fff}
 @media(max-width:900px){body .hero .callback-form{padding-block:14px 20px}}
 @media(min-width:1000px){
  body .hero .hero-bottom{width:min(1180px,100% - 2 * var(--site-gutter));margin-top:-54px}

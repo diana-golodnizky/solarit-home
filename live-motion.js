@@ -76,7 +76,7 @@
   const vertex='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const fragment=`precision highp float;
   varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLines,uSpin,uTime;uniform vec2 uCentre;uniform vec4 uText[3];
-  const float BREATH=.4188790;
+  const float BREATH=.54;
   float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
   float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
    return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
@@ -87,12 +87,12 @@
    float x=q.x*uLines,cell=fract(x)-.5;
    float thread=exp(-cell*cell*26.),core=exp(-cell*cell*90.);
    vec2 p=vec2(q.x+cell*2.6/uLines,q.y);
-   // The ring breathes in and out every fifteen seconds; its uneven edge turns slowly clockwise.
+   // The ring breathes in and out as in the reference: a plain sine, 32% either way, 11.6 seconds; its uneven edge turns slowly clockwise.
    float radial=length(p),angle=radial>.0001?atan(p.y,p.x):0.,turn=angle+uSpin;
    float base=clamp(uAspect*.43,.24,.47);
    float edge=sin(turn*11.+uTime*BREATH)*.010+sin(turn*7.-uTime*BREATH*1.5)*.009+sin(turn*3.+uTime*BREATH*.5)*.010;
-   // It stays close around the collectors, smaller than the glow behind it.
-   float radius=base*.60*(1.+.05*sin(uTime*BREATH)+edge*1.2);
+   // It stays close around the collectors, never quite hidden by them at its smallest.
+   float radius=base*.68*(1.+.316*sin(uTime*BREATH)+edge*1.2);
    float d=abs(radial-radius)/base;
    float stroke=exp(-d*d*1900.),light=.055/(d+.055),wide=exp(-d*4.2);
    float plain=length(q),sun=exp(-plain*plain/(base*base)*1.15);
@@ -157,9 +157,9 @@
    // The hero's 0-1 scroll progress, here over the panel's own way through the screen.
    const top=host.parentElement.getBoundingClientRect().top,progress=clamp((innerHeight-top)/(innerHeight+h));
    gl.uniform1f(u.uAspect,w/h);gl.uniform4fv(u.uText,text);gl.uniform2f(u.uCentre,centre[0],centre[1]);
-   // One full turn in eight minutes, clockwise. The breathing starts over with it, seamlessly (32 of them).
-   const seconds=performance.now()/1000%480;
-   gl.uniform1f(u.uSpin,seconds/480*2*Math.PI);gl.uniform1f(u.uTime,seconds);gl.uniform1f(u.uReveal,ease(progress,.08,.36));
+   // One full turn in about eight minutes, clockwise. The breathing starts over with it, seamlessly (42 of them).
+   const lap=42*2*Math.PI/.54,seconds=performance.now()/1000%lap;
+   gl.uniform1f(u.uSpin,seconds/lap*2*Math.PI);gl.uniform1f(u.uTime,seconds);gl.uniform1f(u.uReveal,ease(progress,.08,.36));
    gl.uniform1f(u.uPhase,progress*8);gl.uniform1f(u.uSpread,ease(progress,.6,.76)*(1-ease(progress,.8,.91)));
    // One filament every 9px, 7px on phones.
    gl.uniform1f(u.uLines,h/(w<600?7:9));

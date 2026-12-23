@@ -68,8 +68,8 @@
  }
 
  /* Sun rays of the dark site's hero, taken as they are from saved-sections/hero-thermal-bundle.js:
-    same rays, ring, bokeh, strands, sway, spread and scroll timing. Only the ink is adapted to a white
-    ground: light that glowed on black is laid as gold (SUN) and sky-blue (SKY) glaze of matching strength. */
+    same rays, ring, bokeh, strands, sway, spread and scroll timing. Only the look of the light
+    is new: soft uneven beams exposed like a photograph, on the pale sky of the light page. */
  function createRays(host){
   const canvas=document.createElement('canvas');canvas.className='live-rays';canvas.setAttribute('aria-hidden','true');
   const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true,powerPreference:'low-power'});if(!gl)return null;
@@ -77,7 +77,9 @@
   const fragment=`precision highp float;
   varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLineFrequency,uLineSharpness;
   const float uLineOpacity=.12;
-  const vec3 SKY=vec3(.36,.66,.86),SUN=vec3(1.,.725,.20);
+  float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
   void main(){
    vec2 q=(vUv-.5)*vec2(uAspect,1.);
    q.y-=.035;q.x+=sin(uPhase*.65)*.025;
@@ -105,12 +107,31 @@
     bokeh+=(1.-smoothstep(size*.35,size*1.65,d))*.055;
     bokeh+=exp(-abs(d-size)*120.)*.024;
    }
-   // On white the haze between the rays has to stay thin, or the ground turns beige.
-   float sunlight=rays*rayEnvelope*.24*2.9+(halo+glow)*.42+bokeh*1.15;
    float lowerShade=mix(.52,1.,smoothstep(.05,.38,vUv.y));
-   ink*=1.8;
-   vec3 light=SKY*ink+SUN*sunlight;
-   gl_FragColor=vec4(light/max(ink+sunlight,.001),clamp((ink+sunlight)*uReveal*lowerShade,0.,.85));
+
+   // Appearance only, from here on: the same rays, lit and exposed like a photograph of real sunlight.
+   vec2 dir=q/max(radial,.0001);
+   // Every beam is a bundle of finer beams, uneven in strength, with haze drifting through it.
+   float fibres=.50*noise(dir*13.+3.)+.32*noise(dir*34.+11.)+.18*noise(dir*80.+29.);
+   float strength=.30+1.4*noise(dir*3.1+7.);
+   float haze=.78+.44*noise(q*4.5+vec2(uPhase*.10,-uPhase*.06));
+   // A brighter heart inside a wide, faint penumbra replaces the even painted wedge; edges soften outwards.
+   float soft=pow(max(0.,sin(angle*13.+uPhase*.14)),6.)*.55+pow(max(0.,sin(angle*7.-uPhase*.09+.8)),3.5)*.45;
+   float far=clamp((radial-radius*.8)/(radius*1.2),0.,1.);
+   float beam=mix(rays*.72+soft*.34,soft*.62+rays*.22,far)*(.12+1.75*smoothstep(.18,.80,fibres))*strength*haze;
+   float reach=smoothstep(radius*.15,radius*1.04,radial)*exp(-max(radial-radius*.8,0.)*3.1);
+   float sun=exp(-radial*radial/(radius*radius)*1.5);
+   // Light is only ever added, in linear light, and the whole is exposed like film: strong light burns
+   // to white, thin light stays warm, and the air between the beams keeps the pale blue of the page.
+   vec3 air=mix(vec3(.86,.95,1.),vec3(.38,.71,1.12),clamp(smoothstep(radius*.35,radius*1.35,radial),0.,1.));
+   air=mix(air,air*vec3(.80,.90,.96),clamp(ink*4.,0.,.8));
+   float shaft=beam*reach*2.7,veil=1.-exp(-shaft*1.5);
+   vec3 lit=air*mix(vec3(1.),vec3(1.,.90,.50),veil)+(shaft+halo*.6+glow*.6+bokeh*.6)*vec3(1.25,.78,.42)+sun*vec3(2.9,2.5,2.0);
+   vec3 exposed=1.-exp(-lit*1.6);
+   float grey=dot(exposed,vec3(.2126,.7152,.0722));
+   vec3 colour=pow(clamp(grey+(exposed-grey)*1.35,0.,1.),vec3(1./2.2));
+   colour+=(hash(gl_FragCoord.xy)-.5)/255.;
+   gl_FragColor=vec4(colour,uReveal*mix(.75,1.,lowerShade));
   }`;
   const program=gl.createProgram();
   for(const [type,source] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);gl.attachShader(program,s);}

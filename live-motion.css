@@ -1,0 +1,79 @@
+/* Live page motion, after flexis-mobility.com: panels that grow from their inner edge
+   with the scroll, stacked rows, photographs that follow the pointer, a progress line.
+   Values come from live-motion.js. Without the .live class the page is unchanged.
+   The services section is deliberately not touched here. */
+html.lenis,html.lenis body{height:auto}
+html.lenis-smooth{scroll-behavior:auto}
+
+/* Progress line under the header */
+.live-progress{position:absolute;inset:auto 0 -1px;height:2px;background:#ffb943;transform:scaleX(var(--page,0));transform-origin:right;pointer-events:none}
+
+/* Drifting backgrounds: the section's own picture on a layer slightly larger than it. */
+.live-bg{position:absolute;inset:-7% -4%;z-index:-1;pointer-events:none;background-position:center;background-size:cover;translate:var(--mx,0) calc(var(--my,0px) + var(--drift,0px));will-change:translate}
+.live body main>.hero.section,.live body .reviews .reviews-panel,.live body main>#contact.contact.section{background:#fff}
+.hero .live-bg{animation:live-sky 26s ease-in-out infinite alternate}
+@keyframes live-sky{to{transform:scale(1.12) translateX(2.5%)}}
+
+/* Hero: the photograph opens on load, breathes, and the sun crosses the collectors. */
+.live .hero-strip{animation:live-open 1.2s cubic-bezier(.6,0,.3,1) .15s backwards}
+@keyframes live-open{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+.live .hero-strip>:is(img,.live-glass){translate:var(--mx,0) calc(var(--drift,0px) + var(--my,0px));animation:live-breathe 18s ease-in-out infinite alternate;transform-origin:50% 62%;will-change:translate,scale}
+@keyframes live-breathe{from{scale:1.02}to{scale:1.1}}
+.live-glass{position:absolute;left:-3.125%;top:0;width:106.25%;aspect-ratio:1514/1039;transform:translateY(-36.45%);pointer-events:none;mix-blend-mode:screen;-webkit-mask:url('assets/light/roof-glass.svg') center/100% 100% no-repeat;mask:url('assets/light/roof-glass.svg') center/100% 100% no-repeat;overflow:hidden}
+.live-glass::before{content:'';position:absolute;inset:0;background:linear-gradient(108deg,transparent 40%,rgb(255 178 48/.75) 46%,rgb(255 244 214/.95) 50%,rgb(255 178 48/.75) 54%,transparent 60%);transform:translateX(-60%);animation:live-sweep 7s cubic-bezier(.45,0,.55,1) 1.4s infinite}
+@keyframes live-sweep{0%{transform:translateX(-60%)}62%,100%{transform:translateX(60%)}}
+.live .hero-corner{animation:live-corner .9s cubic-bezier(.6,0,.3,1) .1s backwards}
+.live .hero-corner--tr{--cx:-90px;--cy:26px}.live .hero-corner--tl{--cx:90px;--cy:26px}
+.live .hero-corner--br{--cx:-90px;--cy:-26px}.live .hero-corner--bl{--cx:90px;--cy:-26px}
+@keyframes live-corner{from{translate:var(--cx) var(--cy);opacity:0}}
+.live .hero-strip>:is(figcaption,.hero-experience){animation:live-slide .7s cubic-bezier(.6,0,.3,1) 1.05s backwards}
+.live .hero-strip>.hero-experience{animation-delay:1.2s}
+@keyframes live-slide{from{translate:0 28px;opacity:0}}
+
+/* Panels grow from the edge that touches their text. */
+@media(min-width:901px){
+ .live :is(.about-product,.faq-intro){scale:var(--grow,1);transform-origin:left top;will-change:scale}
+ .live .reviews-panel{clip-path:inset(0 calc((1 - var(--grow,1))*42%) calc((1 - var(--grow,1))*30%))}
+ .live .contact-form{translate:0 calc((1 - var(--grow,1))*140px)}
+}
+.live .field-lookbook .field-viewport{clip-path:inset(0 calc((1 - var(--grow,1))*38%) calc((1 - var(--grow,1))*30%))}
+
+/* Collectors inside the sun rays */
+.live-rays{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.live .product-stage .collector-pair{animation:live-float 7s ease-in-out infinite alternate}
+@keyframes live-float{from{translate:0 5px}to{translate:0 -7px}}
+.live-shine{display:none}
+@media(min-width:581px){
+ .live-shine{display:block;position:absolute;left:98.2px;top:202.9px;width:461.3px;height:436.5px;pointer-events:none;overflow:hidden;mix-blend-mode:screen;-webkit-mask:url('assets/hero-motion/thermal-pair-continuous.png') center/100% 100% no-repeat;mask:url('assets/hero-motion/thermal-pair-continuous.png') center/100% 100% no-repeat;animation:live-float 7s ease-in-out infinite alternate}
+ .live-shine::before{content:'';position:absolute;inset:0;background:linear-gradient(112deg,transparent 40%,rgb(255 240 200/.55) 50%,transparent 60%);transform:translateX(-70%);animation:live-shine 6.5s ease-in-out 1s infinite}
+}
+@keyframes live-shine{0%{transform:translateX(-70%)}48%,100%{transform:translateX(70%)}}
+
+/* The brand sun turns with the scroll, on top of its slow idle turn. */
+.live .sun-watermark>img{rotate:var(--turn,0deg)}
+
+/* Questions slide out from behind each other. */
+.live .faq-answers{overflow:clip}
+.live .faq-item{position:sticky;bottom:var(--stack,32px);background:#fff}
+/* Once a visitor opens another answer the rows simply stay in place. */
+.live .faq-answers:has(.faq-item[open]:not(:first-child)) .faq-item{position:static}
+@media(max-width:1100px){.live .faq-item{--stack:92px}}
+
+/* Gallery caption rises into the picture that is in front. */
+.live #work .field-panel-caption{translate:0 calc((1 - var(--panel-focus,1))*110px)}
+
+/* Contact: corner frame on the audience tabs. */
+.live #contact .audience-tabs button{position:relative}
+.live #contact .audience-tabs button::before{content:'';position:absolute;inset:-1px;pointer-events:none;border:2px solid #ffb943;
+ --c:0px;transition:--c .3s;clip-path:polygon(0 0,0 100%,var(--c) 100%,var(--c) calc(100% - var(--c)),0 calc(100% - var(--c)),0 var(--c),var(--c) var(--c),var(--c) 0,calc(100% - var(--c)) 0,calc(100% - var(--c)) var(--c),100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,100% 100%,100% 0)}
+.live #contact .audience-tabs button::before{opacity:0;transition:--c .3s,opacity .3s}
+.live #contact .audience-tabs button:is(:hover,:focus-visible)::before{--c:12px;opacity:1}
+@property --c{syntax:'<length>';inherits:false;initial-value:0px}
+
+/* Footer comes up from under the page. */
+.live .footer-clean>:not(.live-bg){translate:0 calc((1 - var(--grow,1))*-90px)}
+
+@media(max-width:900px){
+ .live-glass{left:0;width:100%;height:100%;aspect-ratio:auto;transform:none;-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:52% 88%;mask-position:52% 88%}
+}
+@media print{.live *{clip-path:none!important;scale:none!important;translate:none!important}}

@@ -91,7 +91,8 @@
    float radial=length(p),angle=radial>.0001?atan(p.y,p.x):0.,turn=angle+uSpin;
    float base=clamp(uAspect*.43,.24,.47);
    float edge=sin(turn*11.+uTime*BREATH)*.010+sin(turn*7.-uTime*BREATH*1.5)*.009+sin(turn*3.+uTime*BREATH*.5)*.010;
-   float radius=base*(1.+.07*sin(uTime*BREATH)+edge*1.2);
+   // It stays close around the collectors, smaller than the glow behind it.
+   float radius=base*.77*(1.+.05*sin(uTime*BREATH)+edge*1.2);
    float d=abs(radial-radius)/base;
    float stroke=exp(-d*d*1900.),light=.055/(d+.055),wide=exp(-d*4.2);
    float plain=length(q),sun=exp(-plain*plain/(base*base)*1.15);
@@ -125,10 +126,10 @@
    // Threads at rest: barely deeper than the sky. Near the ring they fill with light: white first, then sun gold.
    colour=mix(colour,vec3(.42,.72,.95),core*.17*(1.-.8*sun)*(1.-wide)*(1.-.75*veil));
    colour=mix(colour,vec3(1.),wide*.42*(1.-.9*veil));
-   colour=mix(colour,vec3(1.,.965,.86),wide*wide*.35*lamp);
-   colour=mix(colour,vec3(1.,.83,.40),thread*clamp(light*1.15,0.,1.)*.27*smoothstep(.10,.55,wide)*lamp);
-   colour=mix(colour,vec3(1.,.72,.16),core*clamp(light*light*1.6,0.,1.)*.27*lamp);
-   colour=mix(colour,vec3(1.,.645,.03),stroke*thread*.24*lamp);
+   colour=mix(colour,vec3(1.,.965,.86),wide*wide*.18*lamp);
+   colour=mix(colour,vec3(1.,.83,.40),thread*clamp(light*1.15,0.,1.)*.15*smoothstep(.10,.55,wide)*lamp);
+   colour=mix(colour,vec3(1.,.72,.16),core*clamp(light*light*1.6,0.,1.)*.14*lamp);
+   colour=mix(colour,vec3(1.,.645,.03),stroke*thread*.13*lamp);
    colour+=(hash(gl_FragCoord.xy)-.5)/255.;
    gl_FragColor=vec4(colour,uReveal);
   }`;

@@ -114,9 +114,9 @@
    float fibres=.50*noise(dir*13.+3.)+.32*noise(dir*34.+11.)+.18*noise(dir*80.+29.);
    float far=clamp((plain-rim*.8)/(rim*1.2),0.,1.);
    float beam=mix(rays*.72+soft*.34,soft*.62+rays*.22,far)*(.12+1.75*smoothstep(.18,.80,fibres))*(.30+1.4*noise(dir*3.1+7.))*(.78+.44*noise(q*4.5+uPhase*.08));
-   float shaft=beam*envelope*.62,veil=1.-exp(-shaft*1.5);
+   float shaft=beam*envelope*.27,veil=1.-exp(-shaft*1.5);
    vec3 air=mix(vec3(.86,.95,1.),vec3(.36,.70,1.12),smoothstep(base*.45,base*1.30,plain));
-   vec3 lit=air*mix(vec3(1.),vec3(1.,.97,.62),veil)+(shaft+bokeh*.25)*vec3(1.25,.92,.36)+pow(sun,1.5)*vec3(2.7,2.45,2.3);
+   vec3 lit=air*mix(vec3(1.),vec3(1.,.97,.62),veil)+(shaft+bokeh*.12)*vec3(1.25,.92,.36)+pow(sun,1.5)*vec3(2.7,2.45,2.3);
    vec3 exposed=1.-exp(-lit*1.6);float grey=dot(exposed,vec3(.2126,.7152,.0722));
    vec3 colour=pow(clamp(grey+(exposed-grey)*1.35,0.,1.),vec3(1./2.2));
    // The light steps back behind the captions, so they stay easy to read.
@@ -126,10 +126,10 @@
    // Threads at rest: barely deeper than the sky. Near the ring they fill with light: white first, then sun gold.
    colour=mix(colour,vec3(.42,.72,.95),core*.17*(1.-.8*sun)*(1.-wide)*(1.-.75*veil));
    colour=mix(colour,vec3(1.),wide*.42*(1.-.9*veil));
-   colour=mix(colour,vec3(1.,.965,.86),wide*wide*.18*lamp);
-   colour=mix(colour,vec3(1.,.83,.40),thread*clamp(light*1.15,0.,1.)*.15*smoothstep(.10,.55,wide)*lamp);
-   colour=mix(colour,vec3(1.,.72,.16),core*clamp(light*light*1.6,0.,1.)*.14*lamp);
-   colour=mix(colour,vec3(1.,.645,.03),stroke*thread*.13*lamp);
+   colour=mix(colour,vec3(1.,.965,.86),wide*wide*.10*lamp);
+   colour=mix(colour,vec3(1.,.83,.40),thread*clamp(light*1.15,0.,1.)*.08*smoothstep(.10,.55,wide)*lamp);
+   colour=mix(colour,vec3(1.,.72,.16),core*clamp(light*light*1.6,0.,1.)*.07*lamp);
+   colour=mix(colour,vec3(1.,.645,.03),stroke*thread*.06*lamp);
    colour+=(hash(gl_FragCoord.xy)-.5)/255.;
    gl_FragColor=vec4(colour,uReveal);
   }`;

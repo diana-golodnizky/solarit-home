@@ -438,7 +438,7 @@ body .hero .callback-phone a{color:#fff}
 }
 
 /* A clearer rule between a service's name and its text; slightly smaller arrows. */
-#services .conviction-title::after{height:2px;background:var(--sky-line)}
+#services .conviction-title::after{height:1px;background:var(--sky-line)}
 @media(hover:hover) and (min-width:601px){#services .conviction-card:hover .conviction-title::after{background:rgb(255 255 255 / .7)}}
 @media(max-width:600px){#services .conviction-card[data-show] .conviction-title::after{background:rgb(255 255 255 / .7)}}
 body #services .conviction-action .cta-circle .ph-icon,body .faq-item summary .circle-button .ph-icon{width:15px;height:15px}

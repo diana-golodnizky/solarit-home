@@ -87,3 +87,9 @@ html.lenis-smooth{scroll-behavior:auto}
  .live-glass{left:0;width:100%;height:100%;aspect-ratio:auto;transform:none;-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:52% 88%;mask-position:52% 88%}
 }
 @media print{.live *{clip-path:none!important;scale:none!important;translate:none!important}}
+
+/* Clouds: sky-drift.js draws the same picture on top of the still one and lets its clouds travel. */
+.sky-drift{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.sky-drift.is-on{opacity:1}
+.live body .faq .faq-intro{isolation:isolate}
+.live .hero .live-bg{animation:none}

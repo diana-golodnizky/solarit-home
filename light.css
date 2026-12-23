@@ -3,7 +3,7 @@
 :root{
  --ink:#112638;--ink-2:#3d5466;--ink-3:#4f6677;--gold:#a86a00;--rule:#d5e0e8;
  --edge-soft:rgb(17 38 56 / .18);--surface:#f3f7fa;--sky-line:#82caf2;
- --header-height:93px;--edge:0px;
+ --header-height:72px;--edge:0px;
 }
 body{background:#fff}
 /* Same digit forms as the design (the Hebrew locale variant draws smaller figures). */
@@ -24,20 +24,20 @@ body .cta .cta-circle,body #services .conviction-action .cta-circle{background:v
 body .cta:is(:hover,:focus-visible) .cta-circle{color:var(--gold)}
 
 /* Header */
-.site-header,.menu-topbar{grid-template-columns:264px minmax(0,1fr) auto}
+.site-header,.menu-topbar{grid-template-columns:244px minmax(0,1fr) auto}
 .site-header{background:rgb(255 255 255 / .96)}
 .site-header.is-scrolled{background:rgb(255 255 255 / .98)}
 :is(.site-header,.menu-topbar) .brand{padding:0 4px 0 22px}
-:is(.site-header,.menu-topbar) .brand img{width:238px;height:70px;object-fit:contain}
+:is(.site-header,.menu-topbar) .brand img{width:204px;height:60px;object-fit:contain}
 :is(.site-header .menu-button,.menu-topbar .menu-close){font-size:20px;line-height:29px;font-weight:500;gap:10px;padding-left:14px;color:var(--ink)}
-.ph-icon.menu-lines{width:34.3px;height:34.3px}
+.ph-icon.menu-lines{width:30px;height:30px}
 body :is(.site-header,.menu-topbar) .header-phone{display:flex;align-items:center;justify-content:center;gap:10px;width:140px;padding:0;color:var(--ink);font:500 18px/24px 'Plex Mono',monospace}
 body .header-phone bdi{padding-top:2px}
-body .header-phone .header-phone-icon{display:grid;flex:0 0 34px;place-items:center;width:34px;height:34px;background:var(--surface);border:1px solid var(--rule)}
+body .header-phone .header-phone-icon{display:grid;flex:0 0 32px;place-items:center;width:32px;height:32px;background:var(--surface);border:1px solid var(--rule)}
 body .header-phone-icon .ph-icon{width:17px;height:17px;color:#e09a1a}
-body :is(.site-header,.menu-topbar) .header-contact.cta{width:166px;height:50px;min-height:50px;margin-inline:14px;padding:5px 13px 5px 5px;font-size:17px;border:1px solid transparent}
-body :is(.site-header,.menu-topbar) .header-contact .cta-circle{width:38px;height:38px;min-width:38px;flex-basis:38px;color:var(--navy);border-color:rgb(17 38 56 / .12)}
-body :is(.site-header,.menu-topbar) .header-contact .cta-circle .ph-icon{width:22px;height:22px}
+body :is(.site-header,.menu-topbar) .header-contact.cta{width:166px;height:44px;min-height:44px;margin-inline:14px;padding:5px 13px 5px 5px;font-size:17px;border:1px solid transparent}
+body :is(.site-header,.menu-topbar) .header-contact .cta-circle{width:32px;height:32px;min-width:32px;flex-basis:32px;color:var(--navy);border-color:rgb(17 38 56 / .12)}
+body :is(.site-header,.menu-topbar) .header-contact .cta-circle .ph-icon{width:20px;height:20px}
 
 /* Menu and photo dialogs */
 #site-menu.is-open::backdrop{background:rgb(17 38 56 / .34)}
@@ -284,10 +284,10 @@ body .newsletter-consent input[type=checkbox]{border-color:var(--edge-soft);bord
  body .hero .callback-form .cta{width:100%;margin-bottom:0}
 }
 @media(max-width:700px){
- :root{--header-height:72px}
+ :root{--header-height:60px}
  .site-header,.menu-topbar{grid-template-columns:200px minmax(0,1fr) auto}
  :is(.site-header,.menu-topbar) .brand{padding:0 12px}
- :is(.site-header,.menu-topbar) .brand img{width:176px;height:52px}
+ :is(.site-header,.menu-topbar) .brand img{width:160px;height:47px}
  :is(.site-header .menu-button,.menu-topbar .menu-close){font-size:17px;padding-left:20px}
  .ph-icon.menu-lines{width:28px;height:28px}
  body main>.hero.section{padding:96px 0 24px}

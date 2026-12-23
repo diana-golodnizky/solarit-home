@@ -440,3 +440,48 @@ body .hero .callback-form .cta .cta-circle{background:#fff}
 @media(hover:hover) and (min-width:601px){#services .conviction-card:hover .conviction-title::after{background:rgb(255 255 255 / .7)}}
 @media(max-width:600px){#services .conviction-card[data-show] .conviction-title::after{background:rgb(255 255 255 / .7)}}
 body #services .conviction-action .cta-circle .ph-icon,body .faq-item summary .circle-button .ph-icon{width:15px;height:15px}
+
+/* ---- Type scale: one size per role, every size on the page comes from here ----
+   display 92 · section 56 · statement 36 · title 28 · heading 22 · intro 18 · body 16 · small 14
+   Phones:  61 · 34 · 28 · 24 · 20 · 18 · 16 · 14 (quotes 20, or 18 when long) */
+:root{--fs-section:56px;--lh-section:62px;--fs-statement:36px;--fs-title:28px;--fs-heading:22px;--fs-intro:18px;--fs-body:16px;--fs-small:14px}
+@media(max-width:1100px){:root{--fs-section:48px;--lh-section:54px;--fs-statement:32px}}
+@media(max-width:900px){:root{--fs-section:44px;--lh-section:50px}}
+@media(max-width:580px){:root{--fs-section:34px;--lh-section:40px;--fs-statement:28px;--fs-title:24px;--fs-heading:20px}}
+/* Section headlines, all alike */
+#top#top main :is(.about-heading h2,.conviction-heading h2,.review-intro h2,.faq-intro h2,#work-title,.contact-intro h2){font-size:var(--fs-section);line-height:var(--lh-section);font-weight:300}
+#top#top .conviction-heading h2 .conviction-word{font-size:inherit;line-height:inherit}
+/* Statement: the footer's invitation and the customers' words */
+#top#top .newsletter-copy h2{font-size:var(--fs-statement);line-height:1.2;font-weight:300}
+#top#top .review:not(.review--long) blockquote{font-size:var(--fs-statement);line-height:1.38}
+/* Titles inside a section: forms, photo captions, the years figure */
+#top#top :is(.callback-intro h2,.contact-form .audience-label>p){font-size:var(--fs-title);line-height:1.22;font-weight:400}
+#top#top .review--long blockquote{font-size:var(--fs-title);line-height:1.4}
+#top#top :is(.hero-experience bdi,.field-panel-caption){font-size:var(--fs-title);line-height:1.25}
+/* Headings of single items */
+#top#top :is(.conviction-title,.conviction-title span,.callout h3,.faq-item summary h3){font-size:var(--fs-heading);line-height:1.3;font-weight:500}
+#top#top :is(.hero-subtitle,.about-lead){font-size:var(--fs-heading);line-height:1.5;font-weight:400}
+#top#top :is(.callback-phone a,.callback-phone bdi,.phone-note bdi){font-size:var(--fs-heading);line-height:1.3}
+/* Introductions beside a headline, names, column titles */
+#top#top :is(.about-body,.conviction-intro,.field-title>p,.contact-intro>p,.faq-help,.newsletter-copy p,.phone-note>span){font-size:var(--fs-intro);line-height:1.6;font-weight:400}
+#top#top :is(.review figcaption strong,.footer-directory h3,.footer-directory a[href^="tel"] bdi,.menu-label,.header-phone){font-size:var(--fs-intro);line-height:1.5;font-weight:500}
+/* Reading text, fields and buttons */
+#top#top :is(.conviction-description,.callout p,.faq-answer p,.review figcaption span,.callback-intro>p,.field-selection-hint){font-size:var(--fs-body);line-height:1.6;font-weight:400}
+#top#top .callback-intro>p{line-height:1.35}
+#top#top :is(.footer-column a:not([href^="tel"]) bdi,.footer-column address p,.footer-hours :is(dt,dd,bdi)){font-size:var(--fs-body);line-height:1.6}
+#top#top .cta:not(.conviction-action)>span:first-child{font-size:var(--fs-body);line-height:1.5;font-weight:500}
+/* Small print: eyebrows, labels, tags, counters */
+#top#top :is(.eyebrow,.conviction-kicker){font-size:var(--fs-small);line-height:20px;font-weight:600;letter-spacing:.01em}
+#top#top :is(.hero-partner>span,figcaption,.hero-experience>span,.callback-field>span:not(.field-surface),.callback-phone p,.audience-label>span,.audience-tabs button,.newsletter-consent span,.copyright,.copyright bdi,.footer-policies bdi,.field-panel-number,.field-count,.field-count *){font-size:var(--fs-small);line-height:20px}
+
+/* Finer gold corners, the same on the headline and the form */
+.hero-corner--tr{border-width:1px 1px 0 0}.hero-corner--tl{border-width:1px 0 0 1px}.hero-corner--br{border-width:0 1px 1px 0}.hero-corner--bl{border-width:0 0 1px 1px}
+body .hero .callback::before{border-width:1px 1px 0 0}
+body .hero .callback::after{border-width:0 0 1px 1px}
+#top#top .newsletter-row input{font-size:var(--fs-body)}
+@media(max-width:580px){
+ #top#top .review.review blockquote,#top#top .field-panel-caption{font-size:var(--fs-heading);line-height:1.5}
+ #top#top .hero-subtitle{font-size:var(--fs-intro)}
+}
+@media(max-width:374px){#top#top .hero-partner>span{white-space:normal;line-height:18px}}
+@media(max-width:580px){#top#top .review.review--long blockquote{font-size:var(--fs-intro)}#top#top .review figcaption strong{font-size:var(--fs-body)}#top#top .review figcaption span{font-size:var(--fs-small)}}

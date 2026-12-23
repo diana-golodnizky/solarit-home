@@ -67,16 +67,19 @@
   requestAnimationFrame(step);
  }
 
- /* A wavy ring of sunlight breathing through fine upright filaments, around the collectors.
-    The idea follows horizonx.so/shaders/shader-lines; the code and the colours are our own. */
+ /* The sun rays of the dark hero (saved-sections/hero-thermal-bundle.js) and, over them, a wavy ring of sunlight
+    breathing through fine upright filaments, all around the collectors. As in that hero, both arrive together on scroll.
+    The ring's idea follows horizonx.so/shaders/shader-lines; the code and the colours are our own. */
  function createRays(host){
   const canvas=document.createElement('canvas');canvas.className='live-rays';canvas.setAttribute('aria-hidden','true');
   const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true,powerPreference:'low-power'});if(!gl)return null;
   const vertex='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const fragment=`precision highp float;
-  varying vec2 vUv;uniform float uAspect,uReveal,uLines,uSpin,uTime;uniform vec2 uCentre;uniform vec4 uText[3];
+  varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLines,uSpin,uTime;uniform vec2 uCentre;uniform vec4 uText[3];
   const float BREATH=.7853982;
   float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+  float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+   return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
   void main(){
    vec2 q=(vUv-uCentre)*vec2(uAspect,1.);
    // Fine upright filaments that never move. Each one bends the light a little, like a glass rod,
@@ -93,17 +96,36 @@
    float stroke=exp(-d*d*1900.),light=.055/(d+.055),wide=exp(-d*4.2);
    float plain=length(q),sun=exp(-plain*plain/(base*base)*1.15);
 
-   // Pale sky, whitest behind the collectors.
-   vec3 air=mix(vec3(.965,.985,1.),vec3(.66,.855,.975),smoothstep(base*.25,base*1.9,plain));
-   vec3 colour=mix(air,vec3(1.),sun*.75);
+   // The rays: angles, widths, envelope, soft discs and scroll phase are those of the dark hero.
+   float co=cos(uSpin),si=sin(uSpin);vec2 turned=mat2(co,si,-si,co)*q;
+   float rayAngle=plain>.0001?atan(turned.y,turned.x):0.,rim=base*(1.+.06*sin(uTime*BREATH))+uSpread*.05;
+   float first=max(0.,sin(rayAngle*13.+uPhase*.14)),second=max(0.,sin(rayAngle*7.-uPhase*.09+.8));
+   float rays=pow(first,18.)*.55+pow(second,9.)*.45,soft=pow(first,7.)*.55+pow(second,4.)*.45;
+   float envelope=smoothstep(rim*.63,rim*1.04,plain)*exp(-max(plain-rim,0.)*1.8);
+   float bokeh=0.;
+   for(int i=0;i<6;i++){
+    float f=float(i),a=f*1.047+.32+uPhase*.025,size=.045+.035*(.5+.5*sin(f*3.1));
+    float away=length(turned-vec2(cos(a),sin(a))*(rim+.08+sin(f*2.)*.08));
+    bokeh+=(1.-smoothstep(size*.35,size*1.65,away))*.055+exp(-abs(away-size)*120.)*.024;
+   }
+   // Their look: bundles of finer beams of uneven strength, lit and exposed like a photograph of real sunlight.
+   vec2 dir=turned/max(plain,.0001);
+   float fibres=.50*noise(dir*13.+3.)+.32*noise(dir*34.+11.)+.18*noise(dir*80.+29.);
+   float far=clamp((plain-rim*.8)/(rim*1.2),0.,1.);
+   float beam=mix(rays*.72+soft*.34,soft*.62+rays*.22,far)*(.12+1.75*smoothstep(.18,.80,fibres))*(.30+1.4*noise(dir*3.1+7.))*(.78+.44*noise(q*4.5+uPhase*.08));
+   float shaft=beam*envelope*3.4,veil=1.-exp(-shaft*1.5);
+   vec3 air=mix(vec3(.86,.95,1.),vec3(.36,.70,1.12),smoothstep(base*.45,base*1.30,plain));
+   vec3 lit=air*mix(vec3(1.),vec3(1.,.84,.30),veil)+(shaft+bokeh*.6)*vec3(1.35,.66,.24)+pow(sun,1.5)*vec3(2.7,2.45,2.3);
+   vec3 exposed=1.-exp(-lit*1.6);float grey=dot(exposed,vec3(.2126,.7152,.0722));
+   vec3 colour=pow(clamp(grey+(exposed-grey)*1.35,0.,1.),vec3(1./2.2));
    // The light steps back behind the captions, so they stay easy to read.
    float quiet=0.;
    for(int i=0;i<3;i++){vec2 away=max(abs(vUv-uText[i].xy)-uText[i].zw,0.)*vec2(uAspect,1.);quiet=max(quiet,exp(-dot(away,away)*420.));}
    float lamp=1.-.66*quiet;
    // Threads at rest: barely deeper than the sky. Near the ring they fill with light: white first, then sun gold.
-   colour=mix(colour,vec3(.42,.72,.95),core*.34*(1.-.8*sun)*(1.-wide));
-   colour=mix(colour,vec3(1.),wide*.62);
-   colour=mix(colour,vec3(1.,.965,.86),wide*wide*.7*lamp);
+   colour=mix(colour,vec3(.42,.72,.95),core*.34*(1.-.8*sun)*(1.-wide)*(1.-.75*veil));
+   colour=mix(colour,vec3(1.),wide*.42*(1.-.9*veil));
+   colour=mix(colour,vec3(1.,.965,.86),wide*wide*.55*lamp);
    colour=mix(colour,vec3(1.,.83,.40),thread*clamp(light*1.15,0.,1.)*smoothstep(.10,.55,wide)*lamp);
    colour=mix(colour,vec3(1.,.72,.16),core*clamp(light*light*1.6,0.,1.)*lamp);
    colour=mix(colour,vec3(1.,.645,.03),stroke*thread*lamp);
@@ -115,7 +137,7 @@
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
   gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
-  const u=Object.fromEntries(['uAspect','uReveal','uLines','uSpin','uTime','uCentre','uText'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const u=Object.fromEntries(['uAspect','uPhase','uSpread','uReveal','uLines','uSpin','uTime','uCentre','uText'].map(n=>[n,gl.getUniformLocation(program,n)]));
   host.prepend(canvas);let lost=false,w=0,h=0,centre=[.5,.5];
   const captions=[...host.querySelectorAll('.callout')].slice(0,3),text=new Float32Array(12).fill(-9).map((v,i)=>i%4>1?0:v);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;canvas.remove();});
@@ -137,6 +159,7 @@
    // One full turn in eight minutes, clockwise. The breathing starts over with it, seamlessly (60 of them).
    const seconds=performance.now()/1000%480;
    gl.uniform1f(u.uSpin,seconds/480*2*Math.PI);gl.uniform1f(u.uTime,seconds);gl.uniform1f(u.uReveal,ease(progress,.08,.36));
+   gl.uniform1f(u.uPhase,progress*8);gl.uniform1f(u.uSpread,ease(progress,.6,.76)*(1-ease(progress,.8,.91)));
    // One filament every 9px, 7px on phones.
    gl.uniform1f(u.uLines,h/(w<600?7:9));
    gl.drawArrays(gl.TRIANGLES,0,3);

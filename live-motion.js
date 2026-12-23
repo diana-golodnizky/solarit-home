@@ -12,6 +12,7 @@
 
  // Smooth wheel scrolling, as on the reference site. Dialogs keep their own scroll.
  const lenis=window.Lenis?new Lenis({autoRaf:true,allowNestedScroll:true,prevent:node=>!!node.closest?.('dialog')}):null;
+ window.solaritScroll=lenis;
 
  make('live-progress',$('.site-header'),false);
 

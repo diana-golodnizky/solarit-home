@@ -1,6 +1,7 @@
 /* Live page motion for the light homepage (see live-motion.css).
    Scroll values were measured on flexis-mobility.com: a panel starts growing when its top
-   enters the viewport and is full size once the top has climbed 40% of the screen. */
+   enters the viewport and is full size after a scroll of 65% of its own height; photographs
+   shift by up to 4.5% sideways and 4.75% vertically with the pointer. */
 (()=>{
  'use strict';
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,40 +30,75 @@
  document.querySelectorAll('.faq-item').forEach((item,i,all)=>item.style.zIndex=all.length-i);
  const pair=$('.collector-pair');if(pair)pair.after(make('live-shine',pair.parentElement));
 
- /* Pointer: photographs follow with a soft delay. */
- const pointer={x:0,y:0,tx:0,ty:0};
- if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{pointer.tx=e.clientX/innerWidth-.5;pointer.ty=e.clientY/innerHeight-.5;},{passive:true});
+ /* Pointer: a photograph shifts by its own size while the pointer is over its section. */
+ const hover=matchMedia('(hover:hover)').matches;
+ for(const d of drifting){
+  d.x=d.y=d.tx=d.ty=0;
+  if(hover)d.host.addEventListener('pointermove',e=>{const r=d.host.getBoundingClientRect();d.tx=-9*((e.clientX-r.left)/r.width-.5);d.ty=9.5*((e.clientY-r.top)/r.height-.5);},{passive:true});
+ }
+
+ /* A panel's button follows the pointer up and down inside the free space under its text. */
+ const followers=[];
+ if(hover)for(const [area,panel] of [['.about-grid','.about-intro'],['.faq','.faq-intro']]){
+  const host=$(area),box=$(panel),button=box?.querySelector(':scope>.cta');if(!button)continue;
+  const f={host,box,button,y:0,pointer:null};followers.push(f);
+  host.addEventListener('pointermove',e=>{f.pointer=e.clientY;},{passive:true});
+ }
 
  /* Panels that grow with the scroll */
- const growing=['.about-product','.faq-intro','.reviews-panel','.field-lookbook','.contact-form'].map($).filter(Boolean);
- const footer=$('.footer'),suns=[...document.querySelectorAll('.sun-watermark')],visible=new Set();
+ const growing=['.about-product','.faq-intro','.field-lookbook'].map($).filter(Boolean);
+ const newsletter=$('.footer .newsletter'),suns=[...document.querySelectorAll('.sun-watermark')],visible=new Set();
  const watcher=new IntersectionObserver(list=>list.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target)),{rootMargin:'120px'});
- [...growing,footer,...drifting.map(d=>d.host),...suns].forEach(el=>el&&watcher.observe(el));
+ [...growing,newsletter,...followers.map(f=>f.host),...drifting.map(d=>d.host),...suns].forEach(el=>el&&watcher.observe(el));
  const cache=new WeakMap();
  function set(el,name,value){let c=cache.get(el);if(!c)cache.set(el,c={});if(c[name]!==value){c[name]=value;el.style.setProperty(name,value);}}
 
- const track=$('.partners-track');let lastY=scrollY,speed=0;
+ /* Footer: eight rays and a core, thin-lined boxes turning into place (Flexis does this with its logo). */
+ let sun=null;
+ if(newsletter){
+  sun=make('live-sun',newsletter,false);
+  const box=(w,h,d,z,extra='')=>`<b style="--w:calc(var(--u)*${w});--h:calc(var(--u)*${h});--d:calc(var(--u)*${d});--z:${z}deg;${extra}">${'<i></i>'.repeat(6)}</b>`;
+  sun.innerHTML=box(2.1,2.1,.7,45,'--rx:-135deg;--ry:45deg')+Array.from({length:8},(_,i)=>box(1.25,.62,.62,i*45,`--r:calc(var(--u)*2.75);${i%2?'--rx:-135deg;--ry:60deg':'--rx:135deg;--ry:-60deg'}`)).join('');
+  const place=()=>{
+   const n=newsletter.getBoundingClientRect(),a=newsletter.querySelector('form').getBoundingClientRect(),range=document.createRange();
+   range.selectNodeContents(newsletter.querySelector('.newsletter-copy'));const text=range.getBoundingClientRect();
+   sun.style.display=innerWidth>900&&text.left-a.right>190?'':'none';
+   sun.style.left=((a.right+text.left)/2-n.left)+'px';sun.style.setProperty('--u',Math.min(24,(text.left-a.right)/9,n.height/7)+'px');
+  };
+  new ResizeObserver(place).observe(newsletter);document.fonts.ready.then(place);
+ }
+
+ const header=$('.site-header'),track=$('.partners-track');
  function frame(){
   requestAnimationFrame(frame);if(document.hidden)return;
   const vh=innerHeight,y=scrollY,limit=root.scrollHeight-vh;
-  speed+=(Math.min(60,Math.abs(y-lastY))-speed)*.12;lastY=y;
-  pointer.x+=(pointer.tx-pointer.x)*.06;pointer.y+=(pointer.ty-pointer.y)*.06;
   set(root,'--page',limit>0?clamp(y/limit).toFixed(4):'0');
+  set(header,'--head',clamp(y/72).toFixed(3));
   for(const el of growing){
    if(!visible.has(el)&&cache.has(el))continue;
-   const top=el.getBoundingClientRect().top;
-   // Anything being typed in stays at full size.
-   set(el,'--grow',el.contains(document.activeElement)?'1':clamp((vh-top)/(vh*.4)).toFixed(4));
+   // Anything in use stays at full size.
+   set(el,'--grow',el.contains(document.activeElement)?'1':clamp((vh-el.getBoundingClientRect().top)/(el.offsetHeight*.65)).toFixed(4));
   }
-  if(footer&&visible.has(footer))set(footer,'--grow',clamp((vh-footer.getBoundingClientRect().top)/Math.min(vh,footer.offsetHeight)).toFixed(4));
-  for(const {host,targets,range} of drifting){
-   if(!visible.has(host))continue;
-   const r=host.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/((vh+r.height)/2)));
-   for(const t of targets){set(t,'--drift',(-p*range).toFixed(1)+'px');set(t,'--mx',(-pointer.x*26).toFixed(1)+'px');set(t,'--my',(-pointer.y*16).toFixed(1)+'px');}
+  for(const d of drifting){
+   if(!visible.has(d.host))continue;
+   d.x+=(d.tx-d.x)*.16;d.y+=(d.ty-d.y)*.16;
+   const r=d.host.getBoundingClientRect(),p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/((vh+r.height)/2)));
+   for(const t of d.targets){set(t,'--drift',(-p*d.range).toFixed(1)+'px');set(t,'--mx',d.x.toFixed(2)+'%');set(t,'--my',(d.y/100*r.height).toFixed(1)+'px');}
   }
-  for(const sun of suns)if(visible.has(sun))set(sun,'--turn',(y*.09).toFixed(1)+'deg');
-  // The logo strip is livelier and speeds up a little while the page moves.
-  if(track)for(const a of track.getAnimations()){const rate=Math.round((2.2+speed*.09)*20)/20;if(a.playbackRate!==rate)a.playbackRate=rate;}
+  for(const f of followers){
+   if(f.pointer===null||!visible.has(f.host))continue;
+   if(innerWidth<901){set(f.button,'--follow','0px');continue;}
+   const b=f.box.getBoundingClientRect(),h=f.button.offsetHeight,rest=b.top+f.button.offsetTop,room=Math.max(0,f.box.offsetHeight-f.button.offsetTop-h-28);
+   const goal=f.button.contains(document.activeElement)?0:Math.max(0,Math.min(room,f.pointer-rest-h/2));
+   f.y+=(goal-f.y)*.2;set(f.button,'--follow',f.y.toFixed(1)+'px');
+  }
+  for(const s of suns)if(visible.has(s))set(s,'--turn',(y*.09).toFixed(1)+'deg');
+  if(sun&&visible.has(newsletter)){
+   // Assembled once the row has fully entered the screen.
+   const r=newsletter.getBoundingClientRect();set(sun,'--scrub',(1-clamp((vh-r.top)/(r.height*1.25))).toFixed(4));
+  }
+  // Logo strip at the measured pace: 217px a second, 86 on phones.
+  if(track){const rate=innerWidth<=700?5.4:6.8;for(const a of track.getAnimations())if(a.playbackRate!==rate)a.playbackRate=rate;}
   rays?.draw(y);
  }
 

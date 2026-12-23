@@ -3,7 +3,7 @@
    Hero title + subtitle share one word sequence, as in its editorial header. */
 (()=>{
  'use strict';if(!window.IntersectionObserver||!Element.prototype.animate)return;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)'),records=new Map();let observer,ready=false;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),records=new Map();let observer,lateObserver,ready=false;
  const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
  function register(el,kind,delay=0,scene=null){
   const r={el,kind,delay,scene,played:false,visible:false,original:null,animations:[],timers:[]};
@@ -108,7 +108,7 @@
   if(ready)entries.forEach(e=>cards.get(e.target).forEach(sync));
  });
  function showAll(){
-  ready=false;observer?.disconnect();cardObserver.disconnect();activeScene=null;
+  ready=false;observer?.disconnect();lateObserver?.disconnect();cardObserver.disconnect();activeScene=null;
   records.forEach(r=>finish(r));document.documentElement.dataset.contentEntrances='reduced';
  }
  function initialize(){
@@ -122,9 +122,15 @@
    r.visible=e.isIntersecting;sync(r);
   }));
   cards.forEach((_,card)=>cardObserver.observe(card,{attributes:true,attributeFilter:['aria-hidden']}));
+  // Flexis starts an entrance once the text has climbed a quarter of the screen, and plays it once.
+  // The hero, the services and the footer keep the edge trigger.
+  lateObserver=new IntersectionObserver((entries,source)=>entries.forEach(e=>{
+   if(!ready||!e.isIntersecting)return;
+   const r=records.get(e.target);r.visible=true;sync(r);source.unobserve(e.target);
+  }),{rootMargin:'0% 0% -25% 0%'});
   records.forEach(r=>{
    r.played=false;r.visible=false;
-   if(!r.scene)observer.observe(r.el);
+   if(!r.scene)(r.el.closest('#about,#reviews,#faq,#work,#contact')?lateObserver:observer).observe(r.el);
   });
   document.documentElement.dataset.contentEntrances='flexis';
  }

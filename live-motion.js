@@ -75,8 +75,8 @@
   const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true,powerPreference:'low-power'});if(!gl)return null;
   const vertex='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const fragment=`precision highp float;
-  varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLineFrequency,uLineSharpness,uSpin;uniform vec2 uCentre;
-  const float uLineOpacity=.12;
+  varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLineFrequency,uLineSharpness,uSpin,uTime;uniform vec2 uCentre;
+  const float uLineOpacity=.12,BREATH=.7853982;
   float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
   float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
    return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
@@ -120,7 +120,12 @@
    float soft=pow(max(0.,sin(angle*13.+uPhase*.14)),6.)*.55+pow(max(0.,sin(angle*7.-uPhase*.09+.8)),3.5)*.45;
    float far=clamp((radial-radius*.8)/(radius*1.2),0.,1.);
    float beam=mix(rays*.72+soft*.34,soft*.62+rays*.22,far)*(.12+1.75*smoothstep(.18,.80,fibres))*strength*haze;
-   float reach=smoothstep(radius*.15,radius*1.04,radial)*exp(-max(radial-radius*.8,0.)*3.1);
+   // The light breathes: every eight seconds a wavering ring of it runs out and back through the still fibres.
+   float breath=sin(uTime*BREATH),wave=sin(angle*9.+uTime*BREATH*1.4)*.016+sin(angle*5.-uTime*BREATH)*.022+sin(angle*2.+uTime*BREATH*.5)*.014;
+   float crestAt=radius*(1.14+.34*breath)+wave,reachTo=1.+.20*breath;
+   float crest=exp(-pow((radial-crestAt)/(radius*.24),2.));
+   float reach=smoothstep(radius*.15,radius*1.04,radial+wave)*exp(-max(radial+wave-radius*.8*reachTo,0.)*3.1/reachTo);
+   beam*=.58+1.05*crest*(.45+1.1*fibres);
    float sun=exp(-radial*radial/(radius*radius)*1.5);
    // Light is only ever added, in linear light, and the whole is exposed like film: strong light burns
    // to white, thin light stays warm, and the air between the beams keeps the pale blue of the page.
@@ -139,7 +144,7 @@
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
   gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
-  const u=Object.fromEntries(['uAspect','uPhase','uSpread','uReveal','uLineFrequency','uLineSharpness','uSpin','uCentre'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const u=Object.fromEntries(['uAspect','uPhase','uSpread','uReveal','uLineFrequency','uLineSharpness','uSpin','uTime','uCentre'].map(n=>[n,gl.getUniformLocation(program,n)]));
   host.prepend(canvas);let lost=false,w=0,h=0,centre=[.5,.5];
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;canvas.remove();});
   const ease=(v,a,b)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
@@ -157,8 +162,9 @@
    const top=host.parentElement.getBoundingClientRect().top,progress=clamp((innerHeight-top)/(innerHeight+h));
    const spacing=66*Math.max(innerWidth/684,h/776)/Math.hypot(1,.54),frequency=2*Math.PI*h/spacing;
    gl.uniform1f(u.uAspect,w/h);gl.uniform2f(u.uCentre,centre[0],centre[1]);
-   // One full turn a minute, clockwise.
-   gl.uniform1f(u.uSpin,-(performance.now()/60000%1)*2*Math.PI);gl.uniform1f(u.uPhase,progress*8);gl.uniform1f(u.uReveal,ease(progress,.08,.36));
+   // One full turn in eight minutes, clockwise. The breathing starts over with it, seamlessly (60 of them).
+   const seconds=performance.now()/1000%480;
+   gl.uniform1f(u.uSpin,-seconds/480*2*Math.PI);gl.uniform1f(u.uTime,seconds);gl.uniform1f(u.uPhase,progress*8);gl.uniform1f(u.uReveal,ease(progress,.08,.36));
    gl.uniform1f(u.uSpread,ease(progress,.6,.76)*(1-ease(progress,.8,.91)));
    gl.uniform1f(u.uLineFrequency,frequency);gl.uniform1f(u.uLineSharpness,16*Math.log(2)*(h/(frequency*1.25))**2);
    gl.drawArrays(gl.TRIANGLES,0,3);

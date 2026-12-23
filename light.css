@@ -340,11 +340,11 @@ body .ph-icon.menu-lines{width:28px;height:28px}
 .conviction-content::before{content:none}
 .conviction-image{inset:0;height:auto}
 .conviction-image::after{background:rgb(17 38 56 / .5);opacity:0;transition:opacity .4s ease}
-.conviction-card .conviction-image,.conviction-card[data-show] .conviction-image{opacity:.2}
+.conviction-card .conviction-image,.conviction-card[data-show] .conviction-image{opacity:.36}
 #services :is(.conviction-title,.conviction-description){transition:color .3s ease}
 #services .conviction-title::after{transition:background-color .3s ease}
 @media(hover:hover) and (min-width:601px){
- .conviction-grid:hover .conviction-card .conviction-image{opacity:.2}
+ .conviction-grid:hover .conviction-card .conviction-image{opacity:.36}
  .conviction-grid .conviction-card:hover .conviction-image{opacity:1}
  .conviction-card:hover .conviction-image::after{opacity:1}
  body #services .conviction-card:hover :is(.conviction-title,.conviction-description){color:#fff}
@@ -362,10 +362,41 @@ body #services .conviction-card:has(:focus-visible) :is(.conviction-title,.convi
 }
 .conviction-image img[src*="replacement-tanks"]{object-position:78% center}
 /* A very soft lift behind the text only: white at rest, navy on the active card. */
-.conviction-card::before{content:'';position:absolute;inset:35% 0 0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgb(255 255 255 / 0),rgb(255 255 255 / .55) 45%,rgb(255 255 255 / .72));transition:opacity .4s ease}
+.conviction-card::before{content:'';position:absolute;inset:35% 0 0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgb(255 255 255 / 0),rgb(255 255 255 / .74) 42%,rgb(255 255 255 / .86));transition:opacity .4s ease}
 .conviction-image::after{background:linear-gradient(180deg,rgb(17 38 56 / .34) 25%,rgb(17 38 56 / .64) 62%,rgb(17 38 56 / .7))}
 #services .conviction-title{font-weight:500}
 body #services .conviction-description{color:var(--ink)}
 .conviction-card:has(:focus-visible)::before{opacity:0}
 @media(hover:hover) and (min-width:601px){.conviction-card:hover::before{opacity:0}}
 @media(max-width:600px){.conviction-card[data-show]::before{opacity:0}}
+
+/* Livelier colour: the same sky blue and sun gold at a fuller strength. Icons #d58000 (3:1 on white),
+   gold text #b35f00, blue numbers. */
+:root{--gold:#d58000;--gold-text:#b35f00;--blue:#1273b5}
+body :is(.about-heading>.eyebrow,.conviction-kicker,.review-intro>.eyebrow,.faq-intro>.eyebrow,#contact .contact-intro>.eyebrow){color:var(--ink)}
+body :is(.about-heading>.eyebrow,.conviction-kicker,.review-intro>.eyebrow,.faq-intro>.eyebrow,#contact .contact-intro>.eyebrow)::before{width:8px;height:8px;margin-top:-4px;background:var(--sun)}
+.hero-corner{border-color:var(--sun)}
+.hero-experience bdi,#contact .inquiry-summary{color:var(--blue)}
+body .hero .callback-phone a,#work .field-count b,#contact .form-field strong{color:var(--gold-text)}
+#contact .phone-note bdi{color:var(--ink)}
+.review-intro .quote-symbol{color:var(--sun)}
+body .about-heading .about-watermark{opacity:.6}
+body .faq-intro .faq-watermark{opacity:.6}
+body .about .about-product{background:linear-gradient(#73c1f1,#dff3fd)}
+.conviction-image{filter:saturate(1.12)}
+body .partners-motion .partner-art{opacity:1}
+body .faq-item[open]>summary .circle-button{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+#contact .audience-tabs button[aria-selected=true]{background:var(--sky-line)}
+#contact .audience-tabs button[aria-selected=true] .line-icon{color:var(--ink)}
+#contact .contact-extra .circle-button{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+body main>#work.field-stream{background:linear-gradient(#fff,#d5edfc)}
+
+/* Answers start exactly under their question. */
+body .faq-answer{padding-inline-start:34px}
+
+/* Field photographs: the veil belongs to the photograph itself (shader, or image opacity without WebGL). */
+#work .field-slide{background:#fff}
+#work .field-slide img{opacity:calc(.22 + .78*var(--panel-focus,1))}
+#work .field-panel-ui{background:none}
+body #work .field-panel-ui::before{background:var(--number-shade),linear-gradient(transparent 60%,#0b1116b8);opacity:var(--panel-focus)}
+body #work .field-panel-ui .field-panel-number{color:var(--ink)}

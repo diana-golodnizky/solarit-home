@@ -26,6 +26,8 @@ export async function createFieldSlider(host, images, onFailure) {
    vec2 q=abs((vUv-.5)*uSize)-(uSize*.5-6.);float dist=length(max(q,0.))+min(max(q.x,q.y),0.)-6.;
    gl_FragColor=vec4(colour,1.);
    #include <colorspace_fragment>
+   // The white veil of the side photographs is part of the photograph, so no edge stays uncovered.
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(1.),.78*(1.-clamp(uFocus,0.,1.)));
  }`;
  let meshes=[];
  function dispose(){if(disposed)return;disposed=true;for(const m of meshes)m.material.dispose();for(const t of textures)t?.dispose();geometry.dispose();renderer.dispose();renderer.domElement.remove();host.classList.remove('has-webgl');}

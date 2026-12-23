@@ -76,7 +76,7 @@
   const vertex='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const fragment=`precision highp float;
   varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLines,uSpin,uTime;uniform vec2 uCentre;uniform vec4 uText[3];
-  const float BREATH=.7853982;
+  const float BREATH=.4188790;
   float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
   float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
    return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
@@ -87,18 +87,18 @@
    float x=q.x*uLines,cell=fract(x)-.5;
    float thread=exp(-cell*cell*26.),core=exp(-cell*cell*90.);
    vec2 p=vec2(q.x+cell*2.6/uLines,q.y);
-   // The ring breathes in and out every eight seconds; its uneven edge turns slowly clockwise.
+   // The ring breathes in and out every fifteen seconds; its uneven edge turns slowly clockwise.
    float radial=length(p),angle=radial>.0001?atan(p.y,p.x):0.,turn=angle+uSpin;
    float base=clamp(uAspect*.43,.24,.47);
    float edge=sin(turn*11.+uTime*BREATH)*.010+sin(turn*7.-uTime*BREATH*1.5)*.009+sin(turn*3.+uTime*BREATH*.5)*.010;
-   float radius=base*(1.+.17*sin(uTime*BREATH)+edge*2.);
+   float radius=base*(1.+.07*sin(uTime*BREATH)+edge*1.2);
    float d=abs(radial-radius)/base;
    float stroke=exp(-d*d*1900.),light=.055/(d+.055),wide=exp(-d*4.2);
    float plain=length(q),sun=exp(-plain*plain/(base*base)*1.15);
 
    // The rays: angles, widths, envelope, soft discs and scroll phase are those of the dark hero.
    float co=cos(uSpin),si=sin(uSpin);vec2 turned=mat2(co,si,-si,co)*q;
-   float rayAngle=plain>.0001?atan(turned.y,turned.x):0.,rim=base*(1.+.06*sin(uTime*BREATH))+uSpread*.05;
+   float rayAngle=plain>.0001?atan(turned.y,turned.x):0.,rim=base*(1.+.025*sin(uTime*BREATH))+uSpread*.05;
    float first=max(0.,sin(rayAngle*13.+uPhase*.14)),second=max(0.,sin(rayAngle*7.-uPhase*.09+.8));
    float rays=pow(first,18.)*.55+pow(second,9.)*.45,soft=pow(first,7.)*.55+pow(second,4.)*.45;
    float envelope=smoothstep(rim*.63,rim*1.04,plain)*exp(-max(plain-rim,0.)*1.8);
@@ -113,9 +113,9 @@
    float fibres=.50*noise(dir*13.+3.)+.32*noise(dir*34.+11.)+.18*noise(dir*80.+29.);
    float far=clamp((plain-rim*.8)/(rim*1.2),0.,1.);
    float beam=mix(rays*.72+soft*.34,soft*.62+rays*.22,far)*(.12+1.75*smoothstep(.18,.80,fibres))*(.30+1.4*noise(dir*3.1+7.))*(.78+.44*noise(q*4.5+uPhase*.08));
-   float shaft=beam*envelope*3.4,veil=1.-exp(-shaft*1.5);
+   float shaft=beam*envelope*.62,veil=1.-exp(-shaft*1.5);
    vec3 air=mix(vec3(.86,.95,1.),vec3(.36,.70,1.12),smoothstep(base*.45,base*1.30,plain));
-   vec3 lit=air*mix(vec3(1.),vec3(1.,.84,.30),veil)+(shaft+bokeh*.6)*vec3(1.35,.66,.24)+pow(sun,1.5)*vec3(2.7,2.45,2.3);
+   vec3 lit=air*mix(vec3(1.),vec3(1.,.97,.62),veil)+(shaft+bokeh*.25)*vec3(1.25,.92,.36)+pow(sun,1.5)*vec3(2.7,2.45,2.3);
    vec3 exposed=1.-exp(-lit*1.6);float grey=dot(exposed,vec3(.2126,.7152,.0722));
    vec3 colour=pow(clamp(grey+(exposed-grey)*1.35,0.,1.),vec3(1./2.2));
    // The light steps back behind the captions, so they stay easy to read.
@@ -123,12 +123,12 @@
    for(int i=0;i<3;i++){vec2 away=max(abs(vUv-uText[i].xy)-uText[i].zw,0.)*vec2(uAspect,1.);quiet=max(quiet,exp(-dot(away,away)*420.));}
    float lamp=1.-.66*quiet;
    // Threads at rest: barely deeper than the sky. Near the ring they fill with light: white first, then sun gold.
-   colour=mix(colour,vec3(.42,.72,.95),core*.34*(1.-.8*sun)*(1.-wide)*(1.-.75*veil));
+   colour=mix(colour,vec3(.42,.72,.95),core*.17*(1.-.8*sun)*(1.-wide)*(1.-.75*veil));
    colour=mix(colour,vec3(1.),wide*.42*(1.-.9*veil));
-   colour=mix(colour,vec3(1.,.965,.86),wide*wide*.55*lamp);
-   colour=mix(colour,vec3(1.,.83,.40),thread*clamp(light*1.15,0.,1.)*smoothstep(.10,.55,wide)*lamp);
-   colour=mix(colour,vec3(1.,.72,.16),core*clamp(light*light*1.6,0.,1.)*lamp);
-   colour=mix(colour,vec3(1.,.645,.03),stroke*thread*lamp);
+   colour=mix(colour,vec3(1.,.965,.86),wide*wide*.35*lamp);
+   colour=mix(colour,vec3(1.,.83,.40),thread*clamp(light*1.15,0.,1.)*.27*smoothstep(.10,.55,wide)*lamp);
+   colour=mix(colour,vec3(1.,.72,.16),core*clamp(light*light*1.6,0.,1.)*.27*lamp);
+   colour=mix(colour,vec3(1.,.645,.03),stroke*thread*.24*lamp);
    colour+=(hash(gl_FragCoord.xy)-.5)/255.;
    gl_FragColor=vec4(colour,uReveal);
   }`;
@@ -156,7 +156,7 @@
    // The hero's 0-1 scroll progress, here over the panel's own way through the screen.
    const top=host.parentElement.getBoundingClientRect().top,progress=clamp((innerHeight-top)/(innerHeight+h));
    gl.uniform1f(u.uAspect,w/h);gl.uniform4fv(u.uText,text);gl.uniform2f(u.uCentre,centre[0],centre[1]);
-   // One full turn in eight minutes, clockwise. The breathing starts over with it, seamlessly (60 of them).
+   // One full turn in eight minutes, clockwise. The breathing starts over with it, seamlessly (32 of them).
    const seconds=performance.now()/1000%480;
    gl.uniform1f(u.uSpin,seconds/480*2*Math.PI);gl.uniform1f(u.uTime,seconds);gl.uniform1f(u.uReveal,ease(progress,.08,.36));
    gl.uniform1f(u.uPhase,progress*8);gl.uniform1f(u.uSpread,ease(progress,.6,.76)*(1-ease(progress,.8,.91)));

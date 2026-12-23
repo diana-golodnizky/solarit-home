@@ -30,11 +30,11 @@
  document.querySelectorAll('.faq-item').forEach((item,i,all)=>item.style.zIndex=all.length-i);
  const pair=$('.collector-pair');if(pair)pair.after(make('live-shine',pair.parentElement));
 
- /* Pointer: a photograph shifts by its own size while the pointer is over its section. */
+ /* Pointer: a photograph shifts by its own size while the pointer is over its section. Not in the hero. */
  const hover=matchMedia('(hover:hover)').matches;
  for(const d of drifting){
   d.x=d.y=d.tx=d.ty=0;
-  if(hover)d.host.addEventListener('pointermove',e=>{const r=d.host.getBoundingClientRect();d.tx=-9*((e.clientX-r.left)/r.width-.5);d.ty=9.5*((e.clientY-r.top)/r.height-.5);},{passive:true});
+  if(hover&&!d.host.closest('.hero'))d.host.addEventListener('pointermove',e=>{const r=d.host.getBoundingClientRect();d.tx=-9*((e.clientX-r.left)/r.width-.5);d.ty=9.5*((e.clientY-r.top)/r.height-.5);},{passive:true});
  }
 
  /* A panel's button follows the pointer up and down inside the free space under its text. */
@@ -47,26 +47,11 @@
 
  /* Panels that grow with the scroll */
  const growing=['.about-product','.faq-intro','.field-lookbook'].map($).filter(Boolean);
- const newsletter=$('.footer .newsletter'),suns=[...document.querySelectorAll('.sun-watermark')],visible=new Set();
+ const suns=[...document.querySelectorAll('.sun-watermark')],visible=new Set();
  const watcher=new IntersectionObserver(list=>list.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target)),{rootMargin:'120px'});
- [...growing,newsletter,...followers.map(f=>f.host),...drifting.map(d=>d.host),...suns].forEach(el=>el&&watcher.observe(el));
+ [...growing,...followers.map(f=>f.host),...drifting.map(d=>d.host),...suns].forEach(el=>el&&watcher.observe(el));
  const cache=new WeakMap();
  function set(el,name,value){let c=cache.get(el);if(!c)cache.set(el,c={});if(c[name]!==value){c[name]=value;el.style.setProperty(name,value);}}
-
- /* Footer: eight rays and a core, thin-lined boxes turning into place (Flexis does this with its logo). */
- let sun=null;
- if(newsletter){
-  sun=make('live-sun',newsletter,false);
-  const box=(w,h,d,z,extra='')=>`<b style="--w:calc(var(--u)*${w});--h:calc(var(--u)*${h});--d:calc(var(--u)*${d});--z:${z}deg;${extra}">${'<i></i>'.repeat(6)}</b>`;
-  sun.innerHTML=box(2.1,2.1,.7,45,'--rx:-135deg;--ry:45deg')+Array.from({length:8},(_,i)=>box(1.25,.62,.62,i*45,`--r:calc(var(--u)*2.75);${i%2?'--rx:-135deg;--ry:60deg':'--rx:135deg;--ry:-60deg'}`)).join('');
-  const place=()=>{
-   const n=newsletter.getBoundingClientRect(),a=newsletter.querySelector('form').getBoundingClientRect(),range=document.createRange();
-   range.selectNodeContents(newsletter.querySelector('.newsletter-copy'));const text=range.getBoundingClientRect();
-   sun.style.display=innerWidth>900&&text.left-a.right>190?'':'none';
-   sun.style.left=((a.right+text.left)/2-n.left)+'px';sun.style.setProperty('--u',Math.min(24,(text.left-a.right)/9,n.height/7)+'px');
-  };
-  new ResizeObserver(place).observe(newsletter);document.fonts.ready.then(place);
- }
 
  const header=$('.site-header'),track=$('.partners-track');
  function frame(){
@@ -93,10 +78,6 @@
    f.y+=(goal-f.y)*.2;set(f.button,'--follow',f.y.toFixed(1)+'px');
   }
   for(const s of suns)if(visible.has(s))set(s,'--turn',(y*.09).toFixed(1)+'deg');
-  if(sun&&visible.has(newsletter)){
-   // Assembled once the row has fully entered the screen.
-   const r=newsletter.getBoundingClientRect();set(sun,'--scrub',(1-clamp((vh-r.top)/(r.height*1.25))).toFixed(4));
-  }
   // Logo strip at the measured pace: 217px a second, 86 on phones.
   if(track){const rate=innerWidth<=700?5.4:6.8;for(const a of track.getAnimations())if(a.playbackRate!==rate)a.playbackRate=rate;}
   rays?.draw(y);

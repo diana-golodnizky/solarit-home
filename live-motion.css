@@ -47,11 +47,6 @@ html.lenis-smooth{scroll-behavior:auto}
 @media(min-width:901px){.live .about-heading{flex:316 0 316px}.live .about-intro{flex:460 0 460px}}
 @media(min-width:901px){.live #contact .contact-intro{position:sticky;top:calc(var(--header-height) + 40px)}}
 
-/* Hero button: the arrow keeps leaving and coming back, one short move every 2.6s. */
-.live .hero-copy>.cta .cta-circle{overflow:hidden}
-.live .hero-arrow{animation:live-arrow 2.6s ease 2s infinite}
-@keyframes live-arrow{0%{translate:0 0}12%{translate:-150% 150%}12.01%{translate:150% -150%}25%,100%{translate:0 0}}
-
 /* Collectors inside the sun rays */
 .live-rays{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 .live .product-stage .collector-pair{animation:live-float 7s ease-in-out infinite alternate}
@@ -88,18 +83,6 @@ html.lenis-smooth{scroll-behavior:auto}
 .live #contact .audience-tabs button::before{opacity:0;transition:--c .3s,opacity .3s}
 .live #contact .audience-tabs button:is(:hover,:focus-visible)::before{--c:12px;opacity:1}
 @property --c{syntax:'<length>';inherits:false;initial-value:0px}
-
-/* Footer: a line-drawn 3D sun that assembles as the page ends. */
-.live .footer-clean .newsletter{position:relative}
-.live-sun{--u:20px;--edge:1.5px solid #dc9a24;position:absolute;top:50%;width:1px;height:1px;pointer-events:none;transform:scale(calc(1 - .5*var(--scrub,1)))}
-.live-sun>b{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateZ(var(--z)) translateX(var(--r,0px)) rotateX(calc(var(--rx,0deg)*var(--scrub,1))) rotateY(calc(var(--ry,0deg)*var(--scrub,1)))}
-.live-sun i{position:absolute;border:var(--edge);background:#f1f7fb}
-.live-sun i:nth-child(-n+2){inset:0;transform:translateZ(calc(var(--d)/2))}
-.live-sun i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
-.live-sun i:nth-child(3),.live-sun i:nth-child(4){top:0;bottom:0;width:var(--d);left:calc((100% - var(--d))/2);transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
-.live-sun i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
-.live-sun i:nth-child(5),.live-sun i:nth-child(6){left:0;right:0;height:var(--d);top:calc((100% - var(--d))/2);transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
-.live-sun i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
 
 @media(max-width:900px){
  .live-glass{left:0;width:100%;height:100%;aspect-ratio:auto;transform:none;-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:52% 88%;mask-position:52% 88%}

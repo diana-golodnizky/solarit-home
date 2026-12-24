@@ -1,11 +1,11 @@
 /* Reviews and contact: a steamed shower glass across the whole section. Drops run down and wipe the steam,
    and behind the glass the About section's ring breathes at its own pace, as wide as the section.
-   Colours are deliberately very faint (WASH: glass and light, DROPS: the drops themselves).
+   Only white and sky blue, no gold. Colours are deliberately very faint (WASH: glass and light, DROPS: the drops themselves).
    Runs on its own, never with the pointer. Reduced motion gets one still frame; without WebGL2 the picture stays. */
 (()=>{
  'use strict';
  if(!window.IntersectionObserver)return;
- const WASH=.10,DROPS=.20,PACE=.38; // PACE slows the drops only, not the ring
+ const WASH=.065,DROPS=.17,PACE=.38; // PACE slows the drops only, not the ring
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const VERTEX=`#version 300 es
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
@@ -26,9 +26,8 @@ float ringD(vec2 p){
 vec3 scene(vec2 p,float b){
  float d=ringD(p),cl=smoothstep(.3,.8,fbm(p*1.4+vec2(T*.03,T*.01)));
  vec3 c=mix(vec3(.36,.70,.95),vec3(.64,.86,.99),cl);
- c=mix(c,vec3(1.,.995,.97),exp(-d*d*mix(9.,6.,b))*.95);
- c=mix(c,vec3(1.,.79,.33),exp(-d*d*mix(70.,17.,b))*.92);
- return mix(c,vec3(1.,.66,.10),exp(-d*d*900.)*.8*(1.-b));
+ c=mix(c,vec3(1.),exp(-d*d*mix(9.,6.,b))*.95);
+ return mix(c,vec3(1.),exp(-d*d*mix(70.,17.,b))*.92);
 }
 // one layer of drops: xy = lens offset, z = cover, w = wiped trail
 vec4 layer(vec2 q,float s,float seed){vec2 g=q*vec2(s,s*.42);float col=floor(g.x);g.y-=T*pace*(.055+.05*hash(vec2(col,seed)))+hash(vec2(col,seed+4.))*9.;
@@ -62,7 +61,7 @@ void main(){
  c=mix(air,c,wash*(1.+.35*wipe*(1.-k)));
  if(m>.002){ // a drop is a small lens: the scene upside down, a shaded rim above, light below
   float r2=clamp(dot(n,n),0.,1.);vec3 lens=scene(p-n*(.16+.22*r2),.15);
-  lens*=1.-.22*smoothstep(.35,1.,r2)*smoothstep(.5,-.8,n.y);lens+=.30*smoothstep(.2,.9,n.y)*r2;
+  lens*=mix(vec3(.90,.965,1.),vec3(.58,.82,.97),smoothstep(.25,1.,r2)*smoothstep(.5,-.8,n.y));lens+=.30*smoothstep(.2,.9,n.y)*r2;
   lens=mix(air,min(lens,1.),dropWash);
   lens=mix(lens,vec3(1.),smoothstep(.10,.03,length(n-vec2(-.34,-.40)))*.9);
   c=mix(c,lens,m*(1.-.6*k));

@@ -98,3 +98,5 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
  #top#top#top .product-stage .callout h3 svg{flex-basis:calc(28px/var(--k));width:calc(28px/var(--k));height:calc(28px/var(--k))}
  #top#top#top .product-stage .callout p{font-size:calc(var(--fs-body)/var(--k));margin-top:calc(8px/var(--k));padding-inline-start:calc(37px/var(--k))}
 }
+/* The hero label stays on one line on the narrowest phones */
+@media(max-width:360px){#top#top#top .hero-strip figcaption{padding:0 8px;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap}}

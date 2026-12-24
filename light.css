@@ -2,7 +2,7 @@
    Loaded last: geometry, type and colour only. Motion lives in the shared files. */
 :root{
  --ink:#112638;--ink-2:#3d5466;--ink-3:#4f6677;--gold:#a86a00;--rule:#d5e0e8;
- --edge-soft:rgb(17 38 56 / .18);--surface:#f3f7fa;--sky-line:#82caf2;
+ --edge-soft:rgb(17 38 56 / .18);--surface:#f3f7fa;--sky:#63b7e9;--sky-line:var(--sky);
  --header-height:72px;--edge:0px;
 }
 body{background:#fff}
@@ -248,7 +248,7 @@ body .footer.footer-clean{--footer-text:var(--ink-2);--footer-rule:1px solid var
 .footer-clean .newsletter-row .field-surface input{background:rgb(255 255 255 / .3)}
 .footer-clean .newsletter-row .field-surface input::placeholder{color:#becdd5}
 body .newsletter-consent input[type=checkbox]{border-color:var(--edge-soft);border-radius:3px;background-color:var(--surface)}
-body .newsletter-consent input[type=checkbox]:checked{background-color:#82caf2;border-color:#82caf2}
+body .newsletter-consent input[type=checkbox]:checked{background-color:var(--sky);border-color:var(--sky)}
 
 /* Smaller screens. The frame is desktop only: same language, the site's existing breakpoints. */
 @media(max-width:1100px){
@@ -495,7 +495,7 @@ body .sticky-contact .sticky-contact-link.sticky-contact-link::after{display:non
 body .sticky-contact .sticky-contact-link.sticky-contact-link>.ph-icon,body .to-top .ph-icon{width:26px;height:26px;color:#d58000;transition:color .25s ease}
 body .sticky-contact .sticky-contact-link.sticky-contact-link:last-child{margin-top:4px;background:var(--sun)}
 body .sticky-contact .sticky-contact-link.sticky-contact-link:last-child>.ph-icon{color:var(--ink)}
-body .sticky-contact .sticky-contact-link.sticky-contact-link:is(:hover,:focus-visible),body .to-top:is(:hover,:focus-visible)>span:first-child{background:#82caf2}
+body .sticky-contact .sticky-contact-link.sticky-contact-link:is(:hover,:focus-visible),body .to-top:is(:hover,:focus-visible)>span:first-child{background:var(--sky)}
 body .sticky-contact .sticky-contact-link.sticky-contact-link:is(:hover,:focus-visible)>.ph-icon,body .to-top:is(:hover,:focus-visible) .ph-icon{color:var(--ink)}
 body .sticky-contact .sticky-contact-label,body .to-top-label{background:var(--ink);border:0;border-radius:6px;color:#fff;font-size:14px;line-height:20px;font-weight:500;padding:8px 14px}
 body .sticky-contact .sticky-contact-label{margin-left:16px}

@@ -1,5 +1,5 @@
 /* One visual language for the whole page, loaded last.
-   Grounds: white; one cloud sky (hero, questions); the About panel keeps its own light rays, not to be changed; one charcoal grey with drops (reviews, contact; #323232 as on solarit.co.il); photographs under one navy layer.
+   Grounds: white; one cloud sky (hero, questions); the About panel keeps its own light rays, not to be changed; one charcoal grey with drops (reviews, contact; #323232 as on solarit.co.il); photographs under the same charcoal.
    Sky blue = everything that is pressed or chosen. Sun yellow = thin accents only (bar, corners, markers, progress line).
    One gold for icons and marks, one ink for words, one white box, one shadow. */
 :root{--corner:var(--gold);--gold-text:var(--gold);--line-box:#d3dbe1;--lift:0 14px 34px -18px rgb(17 38 56/.4)}

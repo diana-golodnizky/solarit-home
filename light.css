@@ -395,7 +395,7 @@ body main>#work.field-stream{background:linear-gradient(#fff,#d5edfc)}
 body .faq-answer{padding-inline-start:34px}
 
 /* Field photographs carry the colour layer of the services (in the shader, or below without WebGL). */
-#work .field-slide{background:#14202b}
+#work .field-slide{background:#323232}
 #work .field-slide img{opacity:calc(.45 + .55*var(--panel-focus,1))}
 body #work .field-panel-ui.field-panel-ui{background:none}
 body #work .field-panel-ui .field-panel-number{color:var(--ink)}
@@ -560,7 +560,7 @@ body #work .field-panel-ui .field-panel-number{opacity:calc(3 - 3*var(--panel-fo
 body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:var(--focus)}
 body .conviction-card :is(a,button):focus-visible,body #work .field-viewport :focus-visible{outline-color:#fff}
 /* Photo captions: a deeper foot under the white words. Service icons: a soft light ground on the faded photographs. */
-body #work .field-panel-ui::before{background:linear-gradient(rgb(11 26 38/0) 30%,rgb(11 26 38/.62) 57%,rgb(11 26 38/.72) 89%);opacity:1}
+body #work .field-panel-ui::before{background:linear-gradient(rgb(50 50 50/0) 30%,rgb(50 50 50/.74) 57%,rgb(50 50 50/.82) 89%);opacity:1}
 body #work .has-webgl .field-panel-ui::before{content:none}
 body #work .field-panel-plus .ph-icon{color:#fff}
 .conviction-card:not(:hover,:focus-within,[data-show]) .conviction-icon{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #fff)}
@@ -575,12 +575,12 @@ body .reviews .reviews-panel,body main>#contact.contact{background:var(--mist)}
 /* Services: the whole photograph, words in white over it. The white veil is gone; a dark foot under the words keeps
    them readable (4.5:1). Hover as in the dark site: the card under the pointer keeps its photograph,
    the others sink to 15% over the dark ground (.4s), the outer cards' words step 24px aside, the icon turns to gold. */
-#top#top .conviction-card{background:#14202b}
+#top#top .conviction-card{background:#323232}
 #top#top .conviction-card .conviction-image{opacity:1;transition:opacity .4s ease}
 #top#top .conviction-card{overflow:clip}
 #top#top .conviction-card::before{content:none}
 /* The words travel up and down the photograph while scrolling, and their dark ground travels with them */
-#top#top .conviction-content::before{content:'';inset:-170px -90px -640px;mask-image:none;background:linear-gradient(180deg,rgb(11 26 38/0),rgb(11 26 38/.62) 150px,rgb(11 26 38/.72) 330px)}
+#top#top .conviction-content::before{content:'';inset:-170px -90px -640px;mask-image:none;background:linear-gradient(180deg,rgb(50 50 50/0),rgb(50 50 50/.74) 150px,rgb(50 50 50/.82) 330px)}
 #top#top .conviction-image::after{opacity:0}
 #top#top :is(.conviction-title,.conviction-description){color:#fff}
 #top#top .conviction-title::after{background:rgb(255 255 255/.55)}

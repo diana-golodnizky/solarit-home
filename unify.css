@@ -1,0 +1,25 @@
+/* One visual language for the whole page, loaded last.
+   Grounds: white; one cloud sky (hero, About, questions); one light grey with drops (reviews, contact); photographs under one navy layer.
+   Sky blue = everything that is pressed or chosen. Sun yellow = thin accents only (bar, corners, markers, progress line).
+   One gold for icons and marks, one ink for words, one white box, one shadow. */
+:root{--corner:var(--gold);--gold-text:var(--gold);--line-box:#d3dbe1;--lift:0 14px 34px -18px rgb(17 38 56/.4)}
+/* Buttons */
+#top#top#top .callback-form .cta{background:var(--sky);color:var(--ink)}
+#top#top#top .callback-form .cta .cta-circle{background:#fff;color:var(--ink);border:1px solid rgb(17 38 56/.12)}
+#top#top#top :is(.faq-item[open]>summary,.contact-extra[open]>summary) .circle-button{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+#top#top#top .contact-extra:not([open])>summary .circle-button{background:var(--surface);border-color:var(--edge-soft);color:var(--ink)}
+#top#top#top .sticky-contact .sticky-contact-link:last-child{background:var(--sky)}
+/* One hover for every button: sky blue warms to sun yellow */
+#top#top#top :is(.cta,.sticky-contact .sticky-contact-link:last-child):is(:hover,:focus-visible){background:color-mix(in srgb,var(--sun),var(--sky) 16%);color:var(--ink)}
+/* White boxes */
+#top#top#top .contact-form{border:1px solid var(--line-box);border-top:4px solid var(--sun);border-radius:0!important;box-shadow:var(--lift)}
+#top#top#top .callback{border-color:var(--sun) var(--line-box) var(--line-box);box-shadow:var(--lift)}
+#top#top#top :is(.hero-partner,.hero-experience,.hero-strip figcaption){background:#fff;border:1px solid var(--line-box);box-shadow:none}
+#top#top#top :is(.sticky-contact,.to-top){background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line-box);box-shadow:var(--lift)}
+/* Words */
+#top#top#top .callback :is(h2,h2 *),#top#top#top .contact-form .audience-label>p{font-weight:400}
+#top#top#top :is(.hero-experience bdi,.callback-phone a){color:var(--ink)}
+#top#top#top .hero-experience bdi{font-weight:400}
+#top#top#top .inquiry-summary{color:var(--ink-2)}
+/* The sky of the About panel */
+#top#top .about .about-product{background:#fff url('assets/light/about-sky.jpg') center/cover no-repeat;isolation:isolate}

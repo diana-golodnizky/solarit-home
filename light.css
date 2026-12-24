@@ -395,8 +395,8 @@ body main>#work.field-stream{background:linear-gradient(#fff,#d5edfc)}
 body .faq-answer{padding-inline-start:34px}
 
 /* Field photographs carry the colour layer of the services (in the shader, or below without WebGL). */
-#work .field-slide{background:#0b1a26}
-#work .field-slide img{opacity:1}
+#work .field-slide{background:#14202b}
+#work .field-slide img{opacity:calc(.45 + .55*var(--panel-focus,1))}
 body #work .field-panel-ui.field-panel-ui{background:none}
 body #work .field-panel-ui .field-panel-number{color:var(--ink)}
 

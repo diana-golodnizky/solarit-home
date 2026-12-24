@@ -28,6 +28,8 @@ export async function createFieldSlider(host, images, onFailure) {
    #include <colorspace_fragment>
    // The colour layer of the services (rgb 11 26 38: 0, .62, .72 going down) is part of every photograph.
    float down=1.-vUv.y;float layer=down<.57?.62*clamp((down-.3)/.27,0.,1.):.62+.1*clamp((down-.57)/.32,0.,1.);
+   // As with the services: a photograph that is not the chosen one sinks into the dark ground (#14202b).
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(20.,32.,43.)/255.,.55*(1.-clamp(uFocus,0.,1.)));
    gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(11.,26.,38.)/255.,layer);
  }`;
  let meshes=[];

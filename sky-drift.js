@@ -91,7 +91,7 @@ void main(){
   for(const s of scenes)if(s.visible){s.moment=(s.moment+step/s.cycle)%1;s.draw();}
  }
  requestAnimationFrame(frame);
- for(const [selector,file,mirror] of [['.hero>.live-bg','hero'],['.faq-intro','faq']]){
+ for(const [selector,file,mirror] of [['.hero>.live-bg','hero'],['.about-product','about-sky'],['.faq-intro','faq']]){
   const host=document.querySelector(selector);
   if(host)create(host,`assets/light/${file}.jpg`,mirror).catch(()=>{});
  }

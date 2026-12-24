@@ -167,7 +167,8 @@
    gl.drawArrays(gl.TRIANGLES,0,3);
   }};
  }
- const product=$('.about-product');let rays=product&&pair?createRays(product):null;
+ // The About panel shares the cloud sky of the hero and the questions (sky-drift.js); the light rays are retired.
+ const rays=null;
  requestAnimationFrame(frame);
  reduce.addEventListener('change',()=>location.reload());
 })();

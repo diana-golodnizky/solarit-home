@@ -5,14 +5,14 @@
 (()=>{
  'use strict';
  if(!window.IntersectionObserver)return;
- const WASH=.17,DROPS=.36;
+ const WASH=.10,DROPS=.20,PACE=.38; // PACE slows the drops only, not the ring
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const VERTEX=`#version 300 es
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
  const FRAGMENT=`#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform vec2 res;uniform float T,contact,phone,wash,dropWash;
+uniform vec2 res;uniform float T,contact,phone,wash,dropWash,pace;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 float fbm(vec2 p){return noise(p)*.5+noise(p*2.03+7.)*.27+noise(p*4.1+3.)*.15+noise(p*8.3)*.08;}
@@ -31,9 +31,9 @@ vec3 scene(vec2 p,float b){
  return mix(c,vec3(1.,.66,.10),exp(-d*d*900.)*.8*(1.-b));
 }
 // one layer of drops: xy = lens offset, z = cover, w = wiped trail
-vec4 layer(vec2 q,float s,float seed){vec2 g=q*vec2(s,s*.42);float col=floor(g.x);g.y-=T*(.055+.05*hash(vec2(col,seed)))+hash(vec2(col,seed+4.))*9.;
+vec4 layer(vec2 q,float s,float seed){vec2 g=q*vec2(s,s*.42);float col=floor(g.x);g.y-=T*pace*(.055+.05*hash(vec2(col,seed)))+hash(vec2(col,seed+4.))*9.;
  vec2 id=vec2(col,floor(g.y)),f=fract(g)-vec2(.5,0.);float n=hash(id+seed),n2=hash(id+seed+8.);
- float t=fract(T*(.05+.04*n)+n2);float x=(n-.5)*.55;float wob=sin(q.y*s*2.6+n*30.)*.07;
+ float t=fract(T*pace*(.05+.04*n)+n2);float x=(n-.5)*.55;float wob=sin(q.y*s*2.6+n*30.)*.07;
  float slip=t<.62?t/.62*.18:.18+smoothstep(.62,1.,t)*.62;float y=.12+slip;
  vec2 d=(f-vec2(x+wob*.6,y))*vec2(1.,1./.42);float rr=.13+.07*n2;float r=length(d*vec2(1.,.86-.20*step(d.y,0.)));
  float on=step(.45,n2)*smoothstep(0.,.08,t)*smoothstep(1.,.94,t);
@@ -42,7 +42,7 @@ vec4 layer(vec2 q,float s,float seed){vec2 g=q*vec2(s,s*.42);float col=floor(g.x
  // beads left behind in the trail
  vec2 bq=vec2(f.x-x-wob*.6,(fract(g.y*7.)-.5)/7./.42);float br=rr*.34*hash(vec2(floor(g.y*7.),n));float bead=smoothstep(br,br*.6,length(bq))*tr;
  return vec4(d/rr*m+bq/max(br,.01)*bead,max(m,bead),tr);}
-vec4 still(vec2 q,float s,float seed){vec2 g=q*s,id=floor(g),f=fract(g)-.5;float n=hash(id+seed),n2=hash(id.yx+seed*2.);vec2 d=f-(vec2(n,n2)-.5)*.6;float life=fract(T*.03+n*7.);
+vec4 still(vec2 q,float s,float seed){vec2 g=q*s,id=floor(g),f=fract(g)-.5;float n=hash(id+seed),n2=hash(id.yx+seed*2.);vec2 d=f-(vec2(n,n2)-.5)*.6;float life=fract(T*pace*.03+n*7.);
  float rr=(.05+.17*n2*n2)*smoothstep(0.,.25,life);float r=length(d);float m=smoothstep(rr,rr*.72,r)*step(.30,n)*smoothstep(1.,.85,life);return vec4(d/max(rr,.01)*m,m,0.);}
 // Where words stand the drops step back.
 float quiet(vec2 w){
@@ -80,7 +80,7 @@ void main(){
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
   const at=name=>gl.getUniformLocation(program,name),uRes=at('res'),uT=at('T'),uPhone=at('phone');
-  gl.uniform1f(at('contact'),contact?1:0);gl.uniform1f(at('wash'),WASH);gl.uniform1f(at('dropWash'),DROPS);
+  gl.uniform1f(at('contact'),contact?1:0);gl.uniform1f(at('wash'),WASH);gl.uniform1f(at('dropWash'),DROPS);gl.uniform1f(at('pace'),PACE);
   const scene={visible:false,lost:false,size(){
    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
    const scale=Math.min(devicePixelRatio||1,1.25);

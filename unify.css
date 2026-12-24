@@ -61,7 +61,7 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top :is(#contact .form-field,.callback-field) textarea:focus::placeholder{color:#566b7a}
 @media(prefers-reduced-motion:reduce){#top#top :is(#contact .form-field,.callback-field) .field-surface::before{transition:none}}
 /* Both form cards on deep charcoal: white words, white fields, sky for what is chosen */
-#top#top#top#top :is(.callback,.contact-form){background:#272727;border-color:var(--sun) #474747 #474747}
+#top#top#top#top :is(.callback,.contact-form){background:#272727;border:1px solid #474747}
 #top#top#top#top :is(.callback,.contact-form) :is(h2,h2 *,.audience-label>p,.inquiry-label,.callback-phone a,.callback-phone bdi){color:#fff}
 #top#top#top#top :is(.callback,.contact-form) :is(.callback-intro p,.callback-phone p,.audience-label>span,.inquiry-summary,.form-status){color:#d5dade}
 #top#top#top#top .hero .callback-field>span:first-child:first-child{color:#fff}

@@ -394,11 +394,10 @@ body main>#work.field-stream{background:linear-gradient(#fff,#d5edfc)}
 /* Answers start exactly under their question. */
 body .faq-answer{padding-inline-start:34px}
 
-/* Field photographs: the veil belongs to the photograph itself (shader, or image opacity without WebGL). */
-#work .field-slide{background:#fff}
-#work .field-slide img{opacity:calc(.22 + .78*var(--panel-focus,1))}
+/* Field photographs carry the colour layer of the services (in the shader, or below without WebGL). */
+#work .field-slide{background:#0b1a26}
+#work .field-slide img{opacity:1}
 body #work .field-panel-ui.field-panel-ui{background:none}
-body #work .field-panel-ui::before{background:var(--number-shade),linear-gradient(transparent 60%,#0b1116b8);opacity:var(--panel-focus)}
 body #work .field-panel-ui .field-panel-number{color:var(--ink)}
 
 /* The last three sections, each on its own ground: photographs on white, the form on a sky-blue
@@ -561,7 +560,9 @@ body #work .field-panel-ui .field-panel-number{opacity:calc(3 - 3*var(--panel-fo
 body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:var(--focus)}
 body .conviction-card :is(a,button):focus-visible,body #work .field-viewport :focus-visible{outline-color:#fff}
 /* Photo captions: a deeper foot under the white words. Service icons: a soft light ground on the faded photographs. */
-body #work .field-panel-ui::before{background:var(--number-shade),linear-gradient(transparent 38%,rgb(11 17 22/.62) 72%,rgb(11 17 22/.78))}
+body #work .field-panel-ui::before{background:linear-gradient(rgb(11 26 38/0) 30%,rgb(11 26 38/.62) 57%,rgb(11 26 38/.72) 89%);opacity:1}
+body #work .has-webgl .field-panel-ui::before{content:none}
+body #work .field-panel-plus .ph-icon{color:#fff}
 .conviction-card:not(:hover,:focus-within,[data-show]) .conviction-icon{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #fff)}
 /* Sun drawings: light grey in About, sheer white on the sky of the questions */
 body .about-heading .about-watermark{opacity:.7}

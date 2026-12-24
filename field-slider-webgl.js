@@ -26,11 +26,11 @@ export async function createFieldSlider(host, images, onFailure) {
    vec2 q=abs((vUv-.5)*uSize)-(uSize*.5-6.);float dist=length(max(q,0.))+min(max(q.x,q.y),0.)-6.;
    gl_FragColor=vec4(colour,1.);
    #include <colorspace_fragment>
-   // The colour layer of the services (charcoal #323232: 0, .74, .82 going down) is part of every photograph.
+   // The colour layer of the services (charcoal #323232: 0, .74, .82 going down) lies on every photograph but the chosen one.
    float down=1.-vUv.y;float layer=down<.57?.74*clamp((down-.3)/.27,0.,1.):.74+.08*clamp((down-.57)/.32,0.,1.);
    // As with the services: a photograph that is not the chosen one sinks into the dark ground (#323232).
    gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(50.)/255.,.55*(1.-clamp(uFocus,0.,1.)));
-   gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(50.)/255.,layer);
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(50.)/255.,layer*(1.-clamp(uFocus,0.,1.)));
  }`;
  let meshes=[];
  function dispose(){if(disposed)return;disposed=true;for(const m of meshes)m.material.dispose();for(const t of textures)t?.dispose();geometry.dispose();renderer.dispose();renderer.domElement.remove();host.classList.remove('has-webgl');}

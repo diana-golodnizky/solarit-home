@@ -560,7 +560,7 @@ body #work .field-panel-ui .field-panel-number{opacity:calc(3 - 3*var(--panel-fo
 body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:var(--focus)}
 body .conviction-card :is(a,button):focus-visible,body #work .field-viewport :focus-visible{outline-color:#fff}
 /* Photo captions: a deeper foot under the white words. Service icons: a soft light ground on the faded photographs. */
-body #work .field-panel-ui::before{background:linear-gradient(rgb(50 50 50/0) 30%,rgb(50 50 50/.74) 57%,rgb(50 50 50/.82) 89%);opacity:1}
+body #work .field-panel-ui::before{background:linear-gradient(rgb(50 50 50/0) 30%,rgb(50 50 50/.74) 57%,rgb(50 50 50/.82) 89%);opacity:calc(1 - var(--panel-focus))}
 body #work .has-webgl .field-panel-ui::before{content:none}
 body #work .field-panel-plus .ph-icon{color:#fff}
 .conviction-card:not(:hover,:focus-within,[data-show]) .conviction-icon{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #fff)}

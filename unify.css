@@ -40,3 +40,6 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top .faq-intro .faq-watermark{opacity:.55;scale:-1 1;translate:-51% 0}
 /* Field frames: the same thin line as everywhere on the page, no shadow */
 #top#top .newsletter-row .field-surface input:not(:focus,[aria-invalid=true]){border-color:var(--rule);box-shadow:none}
+/* The chosen photograph is clean; its caption stands in the page's white label, as the labels on the hero photograph */
+#top#top#top .field-panel-caption{left:auto;right:18px;bottom:25px;max-width:calc(100% - 98px);padding:8px 16px;background:#fff;border:1px solid var(--line-box);border-radius:2px;color:var(--ink);font-size:var(--fs-heading);line-height:26px;text-shadow:none}
+@media(max-width:900px){#top#top#top .field-panel-caption{right:10px;bottom:16px;min-height:0;max-width:calc(100% - 74px);padding:10px 12px;font-size:var(--fs-body);line-height:22px}}

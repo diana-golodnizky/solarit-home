@@ -517,6 +517,11 @@ html.menu-is-open .to-top,body:has(dialog[open]) .to-top{visibility:hidden}
  #top#top .footer-clean{padding-bottom:88px}
  body .to-top.is-over-form,body:has(input:focus,textarea:focus,select:focus) .to-top{opacity:0;visibility:hidden}
 }
+/* A step smaller than the contact rail: 54px, 50px on phones and tablets */
+body a.to-top.to-top{padding:4px;border-radius:9px}
+body a.to-top.to-top>span:first-child{width:44px;height:44px}
+body a.to-top.to-top .ph-icon{width:22px;height:22px}
+@media(max-width:1100px){body a.to-top.to-top{padding:3px}body a.to-top.to-top>span:first-child{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){body .to-top{transition:none}}
 @media print{.to-top{display:none!important}}
 

@@ -564,6 +564,6 @@ body .conviction-card :is(a,button):focus-visible,body #work .field-viewport :fo
 /* Photo captions: a deeper foot under the white words. Service icons: a soft light ground on the faded photographs. */
 body #work .field-panel-ui::before{background:var(--number-shade),linear-gradient(transparent 38%,rgb(11 17 22/.62) 72%,rgb(11 17 22/.78))}
 .conviction-card:not(:hover,:focus-within,[data-show]) .conviction-icon{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #fff)}
-/* The sun drawings in About and in the questions are grey */
+/* Sun drawings: light grey in About, sheer white on the sky of the questions */
 body .about-heading .about-watermark{opacity:.7}
-body .faq-intro .faq-watermark{opacity:.75}
+body .faq-intro .faq-watermark{opacity:.45}

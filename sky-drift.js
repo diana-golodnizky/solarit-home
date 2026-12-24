@@ -1,4 +1,4 @@
-/* The light-blue backgrounds: their own cloud texture drifts, calmly and without end.
+/* The light-blue backgrounds (hero, FAQ; reviews and contact have steam-glass.js): their own cloud texture drifts, calmly and without end.
    Each picture is split into its broad colour (which stays exactly where it is, so every fade keeps its place)
    and the cloud detail over it. Only the detail travels. Two copies of it, half a cycle apart, take turns:
    a copy jumps back only while it is fully faded out, so there is no seam and no visible loop.
@@ -91,7 +91,7 @@ void main(){
   for(const s of scenes)if(s.visible){s.moment=(s.moment+step/s.cycle)%1;s.draw();}
  }
  requestAnimationFrame(frame);
- for(const [selector,file,mirror] of [['.hero>.live-bg','hero'],['.reviews-panel>.live-bg','reviews'],['.faq-intro','faq'],['#contact','contact',true]]){
+ for(const [selector,file,mirror] of [['.hero>.live-bg','hero'],['.faq-intro','faq']]){
   const host=document.querySelector(selector);
   if(host)create(host,`assets/light/${file}.jpg`,mirror).catch(()=>{});
  }

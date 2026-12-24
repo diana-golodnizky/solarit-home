@@ -93,3 +93,7 @@ html.lenis-smooth{scroll-behavior:auto}
 .sky-drift.is-on{opacity:1}
 .live body .faq .faq-intro{isolation:isolate}
 .live .hero .live-bg{animation:none}
+
+/* Reviews and contact: steam-glass.js takes the place of the still pictures */
+.reviews-panel.has-steam>.live-bg{display:none}
+body main>#contact.contact.section.has-steam::before{display:none}

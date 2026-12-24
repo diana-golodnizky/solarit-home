@@ -1,5 +1,5 @@
 /* One visual language for the whole page, loaded last.
-   Grounds: white; one cloud sky (hero, About, questions); one light grey with drops (reviews, contact); photographs under one navy layer.
+   Grounds: white; one cloud sky (hero, questions); the About panel keeps its own light rays, not to be changed; one charcoal grey with drops (reviews, contact; #323232 as on solarit.co.il); photographs under one navy layer.
    Sky blue = everything that is pressed or chosen. Sun yellow = thin accents only (bar, corners, markers, progress line).
    One gold for icons and marks, one ink for words, one white box, one shadow. */
 :root{--corner:var(--gold);--gold-text:var(--gold);--line-box:#d3dbe1;--lift:0 14px 34px -18px rgb(17 38 56/.4)}
@@ -21,5 +21,15 @@
 #top#top#top :is(.hero-experience bdi,.callback-phone a){color:var(--ink)}
 #top#top#top .hero-experience bdi{font-weight:400}
 #top#top#top .inquiry-summary{color:var(--ink-2)}
-/* The sky of the About panel */
-#top#top .about .about-product{background:#fff url('assets/light/about-sky.jpg') center/cover no-repeat;isolation:isolate}
+/* Top menu: the hover corners have the yellow of the progress line under it */
+body :is(.site-header,.menu-topbar){--corner:var(--sun)}
+/* Charcoal ground of reviews and contact, as on solarit.co.il: light words, sky icons as in the services */
+:root{--mist:#323232}
+#top#top .reviews .reviews-panel{border-color:#323232}
+#top#top :is(.reviews-panel,.contact-intro) :is(.eyebrow,h2,blockquote,figcaption strong,.phone-note,.phone-note bdi){color:#fff}
+#top#top :is(.reviews-panel figcaption span,.contact-intro>p,.contact-intro .phone-note>span){color:#dfe3e6}
+#top#top .review figcaption{border-color:rgb(255 255 255/.35)}
+#top#top .review-intro .quote-symbol{color:var(--sun)}
+#top#top .contact-intro .phone-note .receiver{color:#aedcf8}
+#top#top :is(.reviews-panel,.contact-intro) :is(a,button):focus-visible{outline-color:#fff}
+#top#top .reviews-panel :is([class*=count],[class*=count] *,.review-controls>span,.review-controls>span *){color:#fff}

@@ -1,19 +1,22 @@
-/* The light-blue backgrounds (hero, FAQ; reviews and contact have steam-glass.js): their own cloud texture drifts, calmly and without end.
-   Each picture is split into its broad colour (which stays exactly where it is, so every fade keeps its place)
-   and the cloud detail over it. Only the detail travels. Two copies of it, half a cycle apart, take turns:
-   a copy jumps back only while it is fully faded out, so there is no seam and no visible loop.
-   Runs on its own, never with the pointer. Without WebGL2, or with reduced motion, the still picture remains. */
+/* The light-blue backgrounds (hero, questions): warm steam rising slowly, as from hot water, with fine upright lines.
+   The section's own picture gives the broad colour, which stays where it is, so every fade keeps its place;
+   the steam is white over it. Runs on its own, never with the pointer. Reduced motion gets one still frame;
+   without WebGL2 the still picture remains. (The earlier drifting clouds: saved-sections/sky-drift-clouds.js.) */
 (()=>{
  'use strict';
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
- const SPEED=36;     // px a second
- const TRAVEL=.30;   // of the picture's width, per cycle
+ if(!window.IntersectionObserver)return;
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const STEAM=.74;    // how white the thickest steam gets
+ const DEPTH=.13;    // how much deeper the blue is between the wisps
  const VERTEX=`#version 300 es
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
  const FRAGMENT=`#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform sampler2D sky,broad;uniform vec2 fit,broadSize;uniform float time,clock,travel,mirror;
+uniform sampler2D broad;uniform vec2 fit,broadSize,res;uniform float T,mirror,steam,depth;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){s+=a*noise(p);p=m*p*2.03+3.1;a*=.5;}return s;}
 // Smooth (B-spline) reading of the tiny broad-colour picture.
 vec3 base(vec2 uv){
  vec2 st=uv*broadSize-.5,i=floor(st),f=st-i,f2=f*f,f3=f2*f;
@@ -21,21 +24,22 @@ vec3 base(vec2 uv){
  vec2 g0=w0+w1,g1=w2+w3,a=(i-.5+w1/g0)/broadSize,b=(i+1.5+w3/g1)/broadSize;
  return (texture(broad,a).rgb*g0.x+texture(broad,vec2(b.x,a.y)).rgb*g1.x)*g0.y+(texture(broad,vec2(a.x,b.y)).rgb*g0.x+texture(broad,b).rgb*g1.x)*g1.y;
 }
-vec3 detail(vec2 uv){return texture(sky,uv).rgb-base(uv);}
 void main(){
  vec2 uv=(v-.5)*fit+.5;if(mirror>.5)uv.x=1.-uv.x;
- // Neighbouring areas are at slightly different moments, so the sky never changes all at once.
- float moment=time+.09*sin(uv.x*5.1+uv.y*2.3)+.06*sin(uv.y*6.7-uv.x*1.9);
- float a=fract(moment),b=fract(moment+.5);
- vec2 way=vec2(mirror>.5?-1.:1.,.16)*travel;
- float wa=.5-.5*cos(a*6.2831853),wb=1.-wa;
- // The clouds also swell and fold a little on their way, as real ones do.
- vec2 fold=.013*vec2(sin(uv.y*11.+uv.x*3.+clock*.55),sin(uv.x*10.-uv.y*4.-clock*.45));
- vec3 d=detail(uv+fold-way*(a-.5))*wa+detail(uv+fold.yx-way*(b-.5))*wb;
- d*=pow(wa*wa+wb*wb,-.5); // keeps the texture's strength while the two copies overlap
  vec3 still=base(uv);
- d*=smoothstep(.05,.2,1.-still.r); // where the sky fades to white there are no clouds, only faint picture banding
- o=vec4(clamp(still+d,0.,1.),1.);
+ float blue=smoothstep(.02,.22,1.-still.r); // where the sky fades to white there is nothing to draw on
+ vec2 px=v*res,p=px/520.+mirror*vec2(3.7,1.9),q=vec2(p.x,p.y+T*.13);
+ // The steam folds into itself as it rises
+ vec2 w=vec2(fbm(q*1.2+vec2(0.,T*.05)),fbm(q*1.2+vec2(5.2,1.3-T*.04)));
+ vec2 w2=vec2(fbm(q*1.5+w*2.1+vec2(1.7,9.2+T*.06)),fbm(q*1.5+w*2.1+vec2(8.3,2.8)));
+ float s=fbm(vec2(q.x*1.5,q.y*.85)+w2*1.9);
+ float wisp=smoothstep(.36,.78,s),edge=pow(1.-abs(2.*fract(s*3.2+.1)-1.),5.)*smoothstep(.36,.6,s);
+ vec3 c=still*(1.-depth*blue*vec3(1.35,.62,.18));
+ c=mix(c,vec3(1.),clamp(wisp*steam+edge*.13,0.,1.));
+ // Fine upright lines, lit where the steam passes them
+ float cell=fract((px.x-.5*res.x)/9.)-.5;
+ c+=(exp(-pow((cell+.12)*7.,2.))*(.02+.05*wisp)-exp(-pow((cell-.2)*7.,2.))*vec3(.05,.03,.015))*blue;
+ o=vec4(clamp(c,0.,1.)+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];
  let clock=0;
@@ -59,24 +63,23 @@ void main(){
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
   const iw=img.naturalWidth,ih=img.naturalHeight,bw=9,bh=Math.max(4,Math.round(bw*ih/iw));
-  [[img,'sky',gl.MIRRORED_REPEAT],[small(img,bw,bh),'broad',gl.CLAMP_TO_EDGE]].forEach(([source,name,wrap],unit)=>{
+  [[small(img,bw,bh),'broad',gl.CLAMP_TO_EDGE]].forEach(([source,name,wrap],unit)=>{
    gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,source);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap);
    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-   if(unit)gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-   else{gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);}
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
    gl.uniform1i(gl.getUniformLocation(program,name),unit);
   });
-  const at=name=>gl.getUniformLocation(program,name),uFit=at('fit'),uTime=at('time'),uClock=at('clock');
-  gl.uniform2f(at('broadSize'),bw,bh);gl.uniform1f(at('travel'),TRAVEL);gl.uniform1f(at('mirror'),mirror?1:0);
-  const scene={canvas,visible:false,lost:false,moment:.25,cycle:30,size(){
+  const at=name=>gl.getUniformLocation(program,name),uFit=at('fit'),uRes=at('res'),uT=at('T');
+  gl.uniform2f(at('broadSize'),bw,bh);gl.uniform1f(at('steam'),STEAM);gl.uniform1f(at('depth'),DEPTH);gl.uniform1f(at('mirror'),mirror?1:0);
+  const scene={canvas,visible:false,lost:false,size(){
    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
    const scale=Math.min(devicePixelRatio||1,1.25);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
    const cover=Math.max(w/iw,h/ih);gl.uniform2f(uFit,w/(iw*cover),h/(ih*cover));
-   scene.cycle=iw*cover*TRAVEL/(innerWidth<700?SPEED*.75:SPEED);scene.draw();
-  },draw(){if(scene.lost)return;gl.uniform1f(uTime,scene.moment);gl.uniform1f(uClock,clock);gl.drawArrays(gl.TRIANGLES,0,3);}};
+   gl.uniform2f(uRes,w,h);scene.draw();
+  },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+20);gl.drawArrays(gl.TRIANGLES,0,3);}};
   canvas.addEventListener('webglcontextlost',()=>{scene.lost=true;canvas.remove();});
   host.prepend(canvas);scene.size();
   new ResizeObserver(()=>scene.size()).observe(canvas);
@@ -88,9 +91,9 @@ void main(){
   requestAnimationFrame(frame);
   if(document.hidden||now-last<30)return;
   const step=Math.min((now-last)/1000,.1);last=now;clock+=step;
-  for(const s of scenes)if(s.visible){s.moment=(s.moment+step/s.cycle)%1;s.draw();}
+  for(const s of scenes)if(s.visible)s.draw();
  }
- requestAnimationFrame(frame);
+ if(!calm)requestAnimationFrame(frame);
  for(const [selector,file,mirror] of [['.hero>.live-bg','hero'],['.faq-intro','faq']]){
   const host=document.querySelector(selector);
   if(host)create(host,`assets/light/${file}.jpg`,mirror).catch(()=>{});

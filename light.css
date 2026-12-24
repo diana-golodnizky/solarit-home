@@ -544,7 +544,6 @@ body .about .about-lead .line{display:block}
 /* Hover corners: deep gold and a firmer 2px. Over the darkened service photographs they stay light. */
 body :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.menu-close,.audience-tabs button,.sticky-contact-link,.field-surface,.contact-extra summary,.service,.field-thumb)::after,
 body .partner::before{border-width:2px;border-color:var(--corner)}
-body #services .conviction-card::after{inset:12px;width:auto;height:auto;border:2px solid var(--sun)}
 .live #contact .audience-tabs button::before{border-color:var(--corner)}
 .live #contact .audience-tabs button[aria-selected=true]::before,body #contact .audience-tabs button[aria-selected=true]::after{border-color:var(--ink)}
 body :is(.footer :is(a,[data-legal]):not(.footer-identity a),.faq-item summary)::before{background:var(--corner)}
@@ -573,7 +572,7 @@ body .faq-intro .faq-watermark{opacity:.45}
 body .reviews .reviews-panel,body main>#contact.contact{background:var(--mist)}
 
 /* Services: the whole photograph, words in white over it. The white veil is gone; a dark foot under the words keeps
-   them readable (4.5:1). The yellow corners are always there. Hover as in the dark site: the card under the pointer keeps its photograph,
+   them readable (4.5:1). Hover as in the dark site: the card under the pointer keeps its photograph,
    the others sink to 15% over the dark ground (.4s), the outer cards' words step 24px aside, the icon turns to gold. */
 #top#top .conviction-card{background:#14202b}
 #top#top .conviction-card .conviction-image{opacity:1;transition:opacity .4s ease}
@@ -589,4 +588,9 @@ body .reviews .reviews-panel,body main>#contact.contact{background:var(--mist)}
 @media(hover:hover) and (min-width:1101px){
  #top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.15}
 }
-#top#top .conviction-card::after{clip-path:var(--card-corners);transition:clip-path .35s ease;--a:14px;--card-corners:polygon(0% 0%,0% 100%,var(--a) 100%,var(--a) calc(100% - var(--a)),0px calc(100% - var(--a)),0px var(--a),var(--a) var(--a),var(--a) 0px,calc(100% - var(--a)) 0px,calc(100% - var(--a)) var(--a),100% var(--a),100% calc(100% - var(--a)),calc(100% - var(--a)) calc(100% - var(--a)),calc(100% - var(--a)) 100%,var(--a) 100%,var(--a) calc(100% - var(--a)),var(--a) 100%,100% 100%,100% 0%)}
+/* Yellow corners exactly as on the dark site: hidden at rest, on hover they draw in along the card's own edge
+   (1px, 12px long, .3s; shapes in hover-consistency.css). Touch screens have no hover, so there they stay drawn. */
+#top#top .conviction-card::after{inset:0;width:auto;height:auto;border:1px solid var(--sun);border-radius:0;clip-path:var(--hover-corners-rest);transition:clip-path .3s}
+#top#top .conviction-card:is(:hover,:focus-visible,:focus-within)::after{clip-path:var(--hover-corners-open)}
+@media(hover:none){#top#top .conviction-card::after{clip-path:var(--hover-corners-open)}}
+@media(prefers-reduced-motion:reduce){#top#top .conviction-card::after{transition:none}}

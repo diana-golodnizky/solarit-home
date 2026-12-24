@@ -57,13 +57,9 @@
  #top#top .hero .callback-field::before{display:none}
  #top#top .hero .callback-field input{padding-inline:14px 10px}
 }
-/* The formal card: square, a gold bar on top, navy words, icons and button */
-#top#top#top .hero~.callback,#top#top#top .callback{--navy-deep:#0d2b40;border:1px solid #d3dbe1;border-top:4px solid var(--sun);border-radius:0;box-shadow:0 14px 34px -18px rgb(13 43 64/.4)}
+/* The formal card: square, a gold bar on top, plain arrow; colours are the site's own (sky button, ink words, gold icons) */
+#top#top#top .callback{border:1px solid #d3dbe1;border-top:4px solid var(--sun);border-radius:0;box-shadow:0 14px 34px -18px rgb(17 38 56/.4)}
 #top#top#top .callback::before,#top#top#top .callback::after{content:none}
-#top#top#top .callback :is(h2,h2 *){font-weight:500;color:var(--navy-deep)}
-#top#top#top .callback-phone :is(a,a *){color:var(--navy-deep)}
-#top#top#top .callback-field::before{background:var(--navy-deep)}
-#top#top#top .callback-form .cta{background:var(--navy-deep);color:#fff;box-shadow:none;transition:background-color .25s ease}
-#top#top#top .callback-form .cta:is(:hover,:focus-visible){background:#1b4a69}
-#top#top#top .callback-form .cta :is(span,svg){color:#fff}
+#top#top#top .callback :is(h2,h2 *){font-weight:500}
+#top#top#top .callback-form .cta{box-shadow:none}
 #top#top#top .callback-form .cta .cta-circle{background:none;border:0;box-shadow:none}

@@ -35,3 +35,5 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top .reviews-panel :is([class*=count],[class*=count] *,.review-controls>span,.review-controls>span *){color:#fff}
 /* The blue between the steam wisps is a little deeper, so the words on it are too */
 #top#top .hero-subtitle{color:#2b4254}
+/* The sun drawing of the questions: clearer on the blue, and mirrored left to right */
+#top#top .faq-intro .faq-watermark{opacity:.85;scale:-1 1;translate:-51% 0}

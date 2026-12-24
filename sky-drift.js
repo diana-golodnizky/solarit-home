@@ -7,6 +7,7 @@
  if(!window.IntersectionObserver)return;
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const STEAM=.74;    // how white the thickest steam gets
+ const PACE=.65;     // speed of the steam
  const DEPTH=.13;    // how much deeper the blue is between the wisps
  const VERTEX=`#version 300 es
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
@@ -90,7 +91,7 @@ void main(){
  function frame(now){
   requestAnimationFrame(frame);
   if(document.hidden||now-last<30)return;
-  const step=Math.min((now-last)/1000,.1);last=now;clock+=step;
+  const step=Math.min((now-last)/1000,.1);last=now;clock+=step*PACE;
   for(const s of scenes)if(s.visible)s.draw();
  }
  if(!calm)requestAnimationFrame(frame);

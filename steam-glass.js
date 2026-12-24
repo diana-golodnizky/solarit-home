@@ -82,6 +82,9 @@ void main(){
  // The charcoal of solarit.co.il (#323232), with the clouds a breath lighter and darker around it
  float grey=dot(c,vec3(.25,.60,.15));// the drops keep their shading on it
  c=vec3(mix(.172,.212,smoothstep(.66,1.,ground))+(grey-ground)*.5+(m>.002?m*.035:0.));
+ // The lines get their own light on the dark ground: each rod has a bright edge and a dark one, and the wandering light runs along them
+ float rod=exp(-pow((cell+.12)*7.,2.)),shade=exp(-pow((cell-.2)*7.,2.));
+ c+=(rod*(.022+.15*light)-shade*(.018+.03*light))*(1.-.5*k)*(1.-m*.8);
  o=vec4(c+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];let clock=0;

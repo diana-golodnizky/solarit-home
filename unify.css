@@ -38,3 +38,5 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top .hero-subtitle{color:#2b4254}
 /* The sun drawing of the questions: clearer on the blue, and mirrored left to right */
 #top#top .faq-intro .faq-watermark{opacity:.55;scale:-1 1;translate:-51% 0}
+/* Field frames: the same thin line as everywhere on the page, no shadow */
+#top#top .newsletter-row .field-surface input:not(:focus,[aria-invalid=true]){border-color:var(--rule);box-shadow:none}

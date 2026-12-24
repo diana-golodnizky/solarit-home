@@ -38,6 +38,13 @@
 #top#top .newsletter-row .field-surface input::placeholder{font-size:17px;color:var(--ink-2)}
 #top#top .newsletter-row .field-surface input:focus{border-color:var(--focus);outline:0;box-shadow:inset 0 0 0 1px var(--focus),0 0 0 4px rgb(99 183 233/.4)}
 @media(prefers-reduced-motion:reduce){#top#top :is(.form-field,.callback-field),#top#top :is(.form-field,.callback-field)::before,#top#top :is(.form-field,.callback-field)>span:first-child,#top#top :is(.form-field,.callback-field) :is(input,textarea,select){transition:none}}
+/* Contact form: lower cards, 58px */
+#top#top #contact .form-field :is(input,select){height:58px;padding-top:26px;padding-bottom:6px;line-height:24px;font-size:17px}
+#top#top #contact .form-field textarea{height:96px;min-height:96px;padding-top:30px;font-size:17px;line-height:24px}
+#top#top #contact .form-field::before{top:16px;width:26px;height:26px}
+#top#top #contact .form-field>span:first-child{top:8px}
+#top#top #contact .form-field>span:first-child:has(+.field-surface-area){top:2px;padding:7px 0 3px}
+#top#top #contact .form-field:has(input:placeholder-shown):not(:has(:focus,:autofill))>span:first-child{top:19px}
 /* Call-back form under the hero: a low row, 48px fields with the name above them */
 #top#top .hero .callback-field{display:grid;gap:5px}
 #top#top .hero .callback-field::before{top:auto;bottom:13px;inset-inline-start:14px;width:22px;height:22px}

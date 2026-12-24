@@ -2,7 +2,8 @@
    1. The sky picture, whose clouds drift exactly as in sky-drift.js (same speed, same two-copy blend, no seam).
    2. Fine upright lines, one every 9px. Like glass rods they bend the clouds that pass behind them, and a broad
       soft light wanders along them.
-   3. Drops of water running slowly down; only white and sky blue, very faint (DROPS, PACE).
+   3. Drops of water running slowly down; very faint (DROPS, PACE).
+   All of it in light grey: the page has three grounds, white, sky blue and this grey.
    Runs on its own, never with the pointer. Reduced motion gets one still frame; without WebGL2 the picture stays. */
 (()=>{
  'use strict';
@@ -77,6 +78,8 @@ void main(){
   lens=mix(lens,vec3(1.),smoothstep(.10,.03,length(n-vec2(-.34,-.40)))*.8);
   c=mix(c,min(lens,1.),m*(.85-.4*k));
  }
+ // Light grey: the same picture without its blue, a touch cool
+ float grey=dot(c,vec3(.25,.60,.15));c=mix(vec3(.835,.852,.867),vec3(.942,.950,.957),smoothstep(.66,1.,grey));
  o=vec4(c+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];let clock=0;

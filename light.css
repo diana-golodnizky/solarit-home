@@ -573,8 +573,10 @@ body .faq-intro .faq-watermark{opacity:.45}
 body .reviews .reviews-panel,body main>#contact.contact{background:var(--mist)}
 
 /* Services: the whole photograph, words in white over it. The white veil is gone; a dark foot under the words keeps
-   them readable (4.5:1). The yellow corners are always there and open wider under the pointer. */
-#top#top .conviction-card .conviction-image{opacity:1}
+   them readable (4.5:1). The yellow corners are always there. Hover as in the dark site: the card under the pointer keeps its photograph,
+   the others sink to 15% over the dark ground (.4s), the outer cards' words step 24px aside, the icon turns to gold. */
+#top#top .conviction-card{background:#14202b}
+#top#top .conviction-card .conviction-image{opacity:1;transition:opacity .4s ease}
 #top#top .conviction-card{overflow:clip}
 #top#top .conviction-card::before{content:none}
 /* The words travel up and down the photograph while scrolling, and their dark ground travels with them */
@@ -582,6 +584,9 @@ body .reviews .reviews-panel,body main>#contact.contact{background:var(--mist)}
 #top#top .conviction-image::after{opacity:0}
 #top#top :is(.conviction-title,.conviction-description){color:#fff}
 #top#top .conviction-title::after{background:rgb(255 255 255/.55)}
-#top#top .conviction-icon{color:var(--sun);filter:none}
+#top#top .conviction-icon{color:#aedcf8;filter:none;transition:color .4s ease}
+#top#top .conviction-card:is(:hover,:focus-within) .conviction-icon{color:var(--sun)}
+@media(hover:hover) and (min-width:1101px){
+ #top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.15}
+}
 #top#top .conviction-card::after{clip-path:var(--card-corners);transition:clip-path .35s ease;--a:14px;--card-corners:polygon(0% 0%,0% 100%,var(--a) 100%,var(--a) calc(100% - var(--a)),0px calc(100% - var(--a)),0px var(--a),var(--a) var(--a),var(--a) 0px,calc(100% - var(--a)) 0px,calc(100% - var(--a)) var(--a),100% var(--a),100% calc(100% - var(--a)),calc(100% - var(--a)) calc(100% - var(--a)),calc(100% - var(--a)) 100%,var(--a) 100%,var(--a) calc(100% - var(--a)),var(--a) 100%,100% 100%,100% 0%)}
-#top#top .conviction-card:is(:hover,:focus-within)::after{--a:30px}

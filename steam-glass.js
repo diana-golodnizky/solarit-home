@@ -8,7 +8,7 @@
 (()=>{
  'use strict';
  if(!window.IntersectionObserver)return;
- const DROPS=.12,PACE=.38,LINES=.6,SPEED=36,TRAVEL=.30;
+ const DROPS=.24,PACE=.38,LINES=.6,SPEED=36,TRAVEL=.30;
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const VERTEX=`#version 300 es
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
@@ -71,6 +71,7 @@ void main(){
  vec2 n=A.xy;float m=A.z;if(B.z>m){n=B.xy;m=B.z;}float wipe=max(A.w,B.w*.8);
  if(C.z>m&&wipe<.4){n=C.xy;m=C.z;}if(D.z>m&&wipe<.4){n=D.xy;m=D.z;}
  c*=mix(vec3(1.),vec3(.955,.982,1.),wipe*.45*(1.-k));
+ float ground=dot(c,vec3(.25,.60,.15));
  if(m>.002){ // a drop is a small lens: the sky upside down, a blue rim above, light below
   float r2=clamp(dot(n,n),0.,1.);vec3 lens=clouds(px-n*(60.+90.*r2));
   vec3 rim=mix(vec3(.90,.965,1.),vec3(.40,.72,.94),smoothstep(.25,1.,r2)*smoothstep(.5,-.8,n.y));
@@ -79,7 +80,8 @@ void main(){
   c=mix(c,min(lens,1.),m*(.85-.4*k));
  }
  // Light grey: the same picture without its blue, a touch cool
- float grey=dot(c,vec3(.25,.60,.15));c=mix(vec3(.835,.852,.867),vec3(.942,.950,.957),smoothstep(.66,1.,grey));
+ float grey=dot(c,vec3(.25,.60,.15));// the drops keep their full shading on it
+ c=mix(vec3(.835,.852,.867),vec3(.942,.950,.957),smoothstep(.66,1.,ground))+(grey-ground)*vec3(1.04,1.,.96)*.55;
  o=vec4(c+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];let clock=0;

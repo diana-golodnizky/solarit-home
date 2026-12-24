@@ -1,0 +1,6 @@
+/* One rounding for the whole page: 2px on everything small and on photographs, 4px on boxes that float.
+   Adjoining panels and full-width sections stay square. */
+:root{--r:2px;--r-box:4px}
+#top#top :is(.cta,.cta-circle,.circle-button,button,select,textarea,input:not([type=radio]),.field-surface,.newsletter-row,.header-phone-icon,.hero-partner,.hero-experience,figcaption,.skip-link,.audience-tabs,.sticky-contact-link,.sticky-contact-label,.to-top-label,.to-top>span,.field-panel-number,.field-viewport,.footer-social a,.footer-social a>span),
+#top#top :is(button,.sticky-contact-link,.field-surface,.audience-tabs button,.conviction-card)::before,#top#top :is(button,.sticky-contact-link,.field-surface,.audience-tabs button,.conviction-card)::after{border-radius:var(--r)!important}
+#top#top :is(.contact-form,.sticky-contact,.to-top,.photo-navigation),#top#top dialog:not(#site-menu),#top#top dialog figure{border-radius:var(--r-box)!important}

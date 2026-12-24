@@ -1,26 +1,26 @@
 /* Reviews and contact: a steamed shower glass across the whole section. Drops run down and wipe the steam,
-   and behind the glass the About section's ring breathes at its own pace, as wide as the section.
+   and over it the About section's ring of fine lines breathes at its own pace (LINES: its strength), without the sun rays.
    Only white and sky blue, no gold. Colours are deliberately very faint (WASH: glass and light, DROPS: the drops themselves).
    Runs on its own, never with the pointer. Reduced motion gets one still frame; without WebGL2 the picture stays. */
 (()=>{
  'use strict';
  if(!window.IntersectionObserver)return;
- const WASH=.065,DROPS=.17,PACE=.38; // PACE slows the drops only, not the ring
+ const WASH=.065,DROPS=.17,PACE=.38,LINES=.46; // PACE slows the drops only, not the ring
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const VERTEX=`#version 300 es
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
  const FRAGMENT=`#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform vec2 res;uniform float T,contact,phone,wash,dropWash,pace;
+uniform vec2 res;uniform float T,contact,phone,wash,dropWash,pace,lines;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 float fbm(vec2 p){return noise(p)*.5+noise(p*2.03+7.)*.27+noise(p*4.1+3.)*.15+noise(p*8.3)*.08;}
 // Distance to the ring: same uneven edge and same breath as in About (32% either way, 11.6 s).
+float mean(){return phone>.5?.66*res.x/res.y:contact>.5?.58:.62;}
 float ringD(vec2 p){
  float a=atan(p.y,p.x)+T*.013,e=sin(a*11.+T*.54)*.010+sin(a*7.-T*.81)*.009+sin(a*3.+T*.27)*.010;
- float base=phone>.5?.72*res.x/res.y:contact>.5?.62:.86;
- return (length(p)-base*(1.+.316*sin(T*.54)+e*1.2))*(phone>.5?.6*res.y/res.x:1.);
+ return length(p)-mean()*(1.+.316*sin(T*.54)+e*1.2);
 }
 // The light behind the glass; b is how blurred the steam makes it.
 vec3 scene(vec2 p,float b){
@@ -66,6 +66,14 @@ void main(){
   lens=mix(lens,vec3(1.),smoothstep(.10,.03,length(n-vec2(-.34,-.40)))*.9);
   c=mix(c,lens,m*(1.-.6*k));
  }
+ // Over the drops: the About ring itself, in sky blue. Still upright filaments, one every 9px, bend the ring
+ // into short slanted strokes and fill with light where it passes.
+ float cell=fract((px.x-.5*res.x)/9.)-.5,thread=exp(-cell*cell*26.),core=exp(-cell*cell*90.);
+ float d=abs(ringD(p+vec2(cell*2.6*9./res.y,0.)))/mean()*.68,light=.055/(d+.055),wide=exp(-d*4.2);
+ float show=lines*(1.-.55*k);
+ c=mix(c,vec3(.42,.72,.95),core*.10*(1.-wide)*show);
+ c=mix(c,vec3(.45,.76,.97),thread*light*smoothstep(.10,.55,wide)*.34*show);
+ c=mix(c,vec3(.26,.62,.92),exp(-d*d*1900.)*thread*.42*show);
  o=vec4(c+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];let clock=0;
@@ -79,7 +87,7 @@ void main(){
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
   const at=name=>gl.getUniformLocation(program,name),uRes=at('res'),uT=at('T'),uPhone=at('phone');
-  gl.uniform1f(at('contact'),contact?1:0);gl.uniform1f(at('wash'),WASH);gl.uniform1f(at('dropWash'),DROPS);gl.uniform1f(at('pace'),PACE);
+  gl.uniform1f(at('contact'),contact?1:0);gl.uniform1f(at('wash'),WASH);gl.uniform1f(at('dropWash'),DROPS);gl.uniform1f(at('pace'),PACE);gl.uniform1f(at('lines'),LINES);
   const scene={visible:false,lost:false,size(){
    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
    const scale=Math.min(devicePixelRatio||1,1.25);

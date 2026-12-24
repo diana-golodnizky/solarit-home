@@ -32,20 +32,21 @@
 #top#top :is(.form-field,.callback-field) :is(input,textarea,select):autofill{-webkit-text-fill-color:var(--ink);box-shadow:inset 0 0 0 99px #fff}
 #top#top :is(.form-field,.callback-field) :is(input,textarea,select):autofill:focus{box-shadow:inset 0 0 0 1px var(--focus),inset 0 0 0 99px var(--sky)}
 #top#top :is(.form-field,.callback-field) [aria-invalid=true]:not(:focus){border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
-#top#top .hero .callback-form{align-items:center}
-#top#top .hero .callback-form .cta{height:74px;margin:0}
-@media(max-width:900px){#top#top .hero .callback-form .cta{height:56px}}
-/* Two cards side by side would cut the name on a phone */
-@media(max-width:600px){#top#top .hero .callback-form{grid-template-columns:minmax(0,1fr)}}
 /* Newsletter: same card, its name is the example text */
 #top#top .newsletter-row .field-surface::before{content:"";position:absolute;z-index:3;top:50%;inset-inline-start:18px;width:28px;height:28px;margin-top:-14px;background:var(--gold);-webkit-mask:var(--icon) center/100% no-repeat;mask:var(--icon) center/100% no-repeat;pointer-events:none;--icon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M28,6H4A2,2,0,0,0,2,8V24a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V8A2,2,0,0,0,28,6ZM25.8,8,16,14.78,6.2,8ZM4,24V8.91l11.43,7.91a1,1,0,0,0,1.14,0L28,8.91V24Z%22/%3E%3C/svg%3E")}
 #top#top .newsletter-row .field-surface input{padding-inline-start:62px;background:#fff;font-size:18px}
 #top#top .newsletter-row .field-surface input::placeholder{font-size:17px;color:var(--ink-2)}
 #top#top .newsletter-row .field-surface input:focus{border-color:var(--focus);outline:0;box-shadow:inset 0 0 0 1px var(--focus),0 0 0 4px rgb(99 183 233/.4)}
 @media(prefers-reduced-motion:reduce){#top#top :is(.form-field,.callback-field),#top#top :is(.form-field,.callback-field)::before,#top#top :is(.form-field,.callback-field)>span:first-child,#top#top :is(.form-field,.callback-field) :is(input,textarea,select){transition:none}}
-/* Small laptops: the row is narrow, so the call-back cards give the icon's room to the answer */
-@media(min-width:601px) and (max-width:1180px){
- #top#top .callback-field::before{display:none}
- #top#top .callback-field>span:first-child{inset-inline-start:14px;white-space:nowrap}
- #top#top .callback-field input{padding-inline:14px 10px}
+/* Call-back form under the hero: a low row, 48px fields with the name above them */
+#top#top .hero .callback-field{display:grid;gap:5px}
+#top#top .hero .callback-field::before{top:auto;bottom:13px;inset-inline-start:14px;width:22px;height:22px}
+#top#top .hero .callback-field>span:first-child,#top#top .hero .callback-field:has(input:placeholder-shown):not(:has(:focus,:autofill))>span:first-child{position:static;font-size:14px;line-height:20px;color:var(--ink)}
+#top#top .hero .callback-field input{height:48px;padding:10px 46px 10px 14px;font-size:16px;box-shadow:none}
+#top#top .hero .callback-field input:focus{box-shadow:inset 0 0 0 1px var(--focus)}
+#top#top .hero .callback-field input[aria-invalid=true]:not(:focus){box-shadow:inset 0 0 0 1px #b3261e}
+/* Narrow rows give the icon's room to the answer */
+@media(max-width:1180px){
+ #top#top .hero .callback-field::before{display:none}
+ #top#top .hero .callback-field input{padding-inline:14px 10px}
 }

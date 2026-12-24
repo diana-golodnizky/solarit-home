@@ -7,7 +7,7 @@
  if(!window.IntersectionObserver)return;
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const STEAM=.74;    // how white the thickest steam gets
- const PACE=.65;     // speed of the steam
+ const PACE=.19;     // the steam rises about 13px a second, as the drops in steam-glass.js run down
  const DEPTH=.13;    // how much deeper the blue is between the wisps
  const VERTEX=`#version 300 es
 in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;

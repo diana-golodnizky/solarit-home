@@ -42,7 +42,7 @@
  }
  function wake(){if(!raf&&visible&&!document.hidden&&!dialog.open)raf=requestAnimationFrame(frame);}
  function go(next,announce=true){target=next;section.dataset.sliderTarget=String(target);announcePending=announce;if(reduce.matches){position=thumbPosition=target;paint(0);updateSelection(announce);announcePending=false;if(rail.contains(document.activeElement))thumbs[active].focus({preventScroll:true});}else wake();}
- async function initGL(){if(webgl||loading||failed||reduce.matches)return;loading=true;try{const{createFieldSlider}=await import('./field-slider-webgl.js?v=a8245462');const instance=await createFieldSlider(viewport,selected,()=>{webgl=null;failed=true;paint(0);});if(reduce.matches){instance.dispose();}else{webgl=instance;paint(0);}}catch{failed=true;viewport.classList.remove('has-webgl');}finally{loading=false;}}
+ async function initGL(){if(webgl||loading||failed||reduce.matches)return;loading=true;try{const{createFieldSlider}=await import('./field-slider-webgl.js?v=8906bd4f');const instance=await createFieldSlider(viewport,selected,()=>{webgl=null;failed=true;paint(0);});if(reduce.matches){instance.dispose();}else{webgl=instance;paint(0);}}catch{failed=true;viewport.classList.remove('has-webgl');}finally{loading=false;}}
  const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){initGL();wake();}else{cancelAnimationFrame(raf);raf=0;lastTime=0;}},{rootMargin:'150px'});observer.observe(section);
  const resizeObserver=new ResizeObserver(measure);resizeObserver.observe(viewport);resizeObserver.observe(section);
  section.querySelector('[data-field-next]').addEventListener('click',()=>go(Math.round(target)+1));

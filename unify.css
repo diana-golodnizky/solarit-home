@@ -21,12 +21,9 @@
 #top#top#top :is(.hero-experience bdi,.callback-phone a){color:var(--ink)}
 #top#top#top .hero-experience bdi{font-weight:400}
 #top#top#top .inquiry-summary{color:var(--ink-2)}
-/* Yellow lines of the hero and the top menu (headline corners, hover corners, progress line): one deeper sun colour,
-   because the light yellow disappears on sky blue and on white. The logo keeps its own colours. */
-:root{--sun-line:#e07000}
-body :is(.site-header,.menu-topbar){--corner:var(--sun-line)}
-#top#top .live-progress{background:var(--sun-line)}
-#top#top .hero-corner{border-color:var(--sun-line)}
+/* Top menu: the hover corners have the yellow of the progress line under it. Headline corners: the ink of the headline */
+body :is(.site-header,.menu-topbar){--corner:var(--sun)}
+#top#top .hero-corner{border-color:var(--ink)}
 /* Charcoal ground of reviews and contact, as on solarit.co.il: light words, sky icons as in the services */
 :root{--mist:#323232}
 #top#top .reviews .reviews-panel{border-color:#323232}

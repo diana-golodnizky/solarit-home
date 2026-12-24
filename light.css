@@ -402,12 +402,12 @@ body #work .field-panel-ui::before{background:var(--number-shade),linear-gradien
 body #work .field-panel-ui .field-panel-number{color:var(--ink)}
 
 /* The last three sections, each on its own ground: photographs on white, the form on a sky-blue
-   field, a white footer under a sun line. */
+   field, a white footer. */
 body main>#work.field-stream{background:#fff}
 body main>#contact.contact.section{position:relative;isolation:isolate;overflow:hidden;background:#fff;border-top:1px solid var(--rule)}
 #contact .contact-form{position:relative;border-color:transparent;box-shadow:0 18px 44px rgb(17 38 56 / .10)}
 body main>#contact.contact.section::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('assets/light/contact.jpg') center/cover no-repeat;transform:scaleX(-1)}
-body main>.footer.section,body .footer.section{background:#fff;border-top:3px solid var(--sun)}
+body main>.footer.section,body .footer.section{background:#fff;border-top:0}
 .footer-clean .newsletter-row .field-surface input{background:#fff}
 .footer-clean .newsletter-row .field-surface input::placeholder{color:#6b7f8d}
 

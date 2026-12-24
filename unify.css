@@ -46,3 +46,8 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 /* Footer: group titles stand out from their links; the hover square is the page's sun yellow */
 #top#top .footer-directory h3{color:var(--ink);font-weight:600}
 #top#top .footer :is(a,[data-legal]):not(.footer-identity a)::before{background:var(--sun)}
+/* Hover corners: one look on the whole page, as on the services: 1px, sun yellow */
+#top#top :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.menu-close,.audience-tabs button,.sticky-contact-link,.field-surface,.contact-extra summary,.service,.field-thumb,.conviction-card)::after,
+#top#top .partner::before,#top#top#top #contact .audience-tabs button::after{border-width:1px;border-color:var(--sun)}
+#top#top .faq-item summary::before{background:var(--sun)}
+#top#top#top #contact .audience-tabs button::before{content:none}

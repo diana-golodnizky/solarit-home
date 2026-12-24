@@ -370,9 +370,9 @@ body #services .conviction-description{color:var(--ink)}
 @media(hover:hover) and (min-width:601px){.conviction-card:hover::before{opacity:0}}
 @media(max-width:600px){.conviction-card[data-show]::before{opacity:0}}
 
-/* Livelier colour: the same sky blue and sun gold at a fuller strength. Icons #d58000 (3:1 on white),
+/* Livelier colour: the same sky blue and sun gold at a fuller strength. Icons #a35600 (3:1 also on the sky blue, 5:1 on white),
    gold text #b35f00, blue numbers. */
-:root{--gold:#d58000;--gold-text:#b35f00;--blue:#1273b5}
+:root{--gold:#a35600;--gold-text:#b35f00;--blue:#1273b5}
 body :is(.about-heading>.eyebrow,.conviction-kicker,.review-intro>.eyebrow,.faq-intro>.eyebrow,#contact .contact-intro>.eyebrow){color:var(--ink)}
 body :is(.about-heading>.eyebrow,.conviction-kicker,.review-intro>.eyebrow,.faq-intro>.eyebrow,#contact .contact-intro>.eyebrow)::before{width:8px;height:8px;margin-top:-4px;background:var(--sun)}
 .hero-corner{border-color:var(--sun)}
@@ -493,7 +493,7 @@ body .sticky-contact.sticky-contact,body .to-top{background:rgb(255 255 255/.78)
 body .sticky-contact.sticky-contact{left:24px;top:50%;transform:translateY(-38%)}
 body .sticky-contact .sticky-contact-link.sticky-contact-link,body .to-top>span:first-child{display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:6px;background:transparent;box-shadow:none;transition:background-color .25s ease,color .25s ease}
 body .sticky-contact .sticky-contact-link.sticky-contact-link::after{display:none}
-body .sticky-contact .sticky-contact-link.sticky-contact-link>.ph-icon,body .to-top .ph-icon{width:26px;height:26px;color:#d58000;transition:color .25s ease}
+body .sticky-contact .sticky-contact-link.sticky-contact-link>.ph-icon,body .to-top .ph-icon{width:26px;height:26px;color:var(--gold);transition:color .25s ease}
 body .sticky-contact .sticky-contact-link.sticky-contact-link:last-child{margin-top:4px;background:var(--sun)}
 body .sticky-contact .sticky-contact-link.sticky-contact-link:last-child>.ph-icon{color:var(--ink)}
 body .sticky-contact .sticky-contact-link.sticky-contact-link:is(:hover,:focus-visible),body .to-top:is(:hover,:focus-visible)>span:first-child{background:var(--sky)}
@@ -533,3 +533,34 @@ body a.to-top.to-top .ph-icon{width:22px;height:22px}
 .live body .site-header .header-contact.cta{border-color:transparent}
 .live body .site-header.site-header{background:rgb(255 255 255/calc(var(--veil) + var(--head,1)*(.97 - var(--veil))));--veil:.16}
 .live body .site-header .brand img{filter:hue-rotate(calc(var(--top)*-9deg)) saturate(calc(1 + var(--top)*.25)) brightness(calc(1 - var(--top)*.06))}
+
+/* The About introduction, one thought to a line */
+body .about .about-lead .line{display:block}
+
+/* Contrast (WCAG 2.2 AA): text 4.5:1, large text, icons, field frames and focus marks 3:1,
+   measured on the real backgrounds, sky pictures and photographs included. */
+:root{--corner:#b86a00;--frame:#7f929f;--focus:#0f5a8f}
+.site-header{--corner:var(--gold)}
+/* Hover corners: deep gold and a firmer 2px. Over the darkened service photographs they stay light. */
+body :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.site-header .header-contact,.menu-close,.audience-tabs button,.sticky-contact-link,.field-surface,.contact-extra summary,.service,.field-thumb)::after,
+body .partner::before{border-width:2px;border-color:var(--corner)}
+body #services .conviction-card::after{inset:12px;width:auto;height:auto;border:2px solid var(--sun)}
+.live #contact .audience-tabs button::before{border-color:var(--corner)}
+.live #contact .audience-tabs button[aria-selected=true]::before,body #contact .audience-tabs button[aria-selected=true]::after{border-color:var(--ink)}
+body :is(.footer :is(a,[data-legal]):not(.footer-identity a),.faq-item summary)::before{background:var(--corner)}
+.review-intro .quote-symbol{color:var(--corner)}
+/* Fields */
+body .hero .callback-form input,body .hero .callback-form input:placeholder-shown,body #contact .form-field :is(input,textarea,select),body #contact .field-surface,body .footer-clean .newsletter-row .field-surface input,body .footer-clean .newsletter-consent input[type=checkbox]{border-color:var(--frame)}
+body :is(.hero .callback-form,#contact,.footer-clean .newsletter-row .field-surface) :is(input,textarea)::placeholder{color:#566b7a;opacity:1}
+/* Photo numbers keep a light ground of their own on any photograph */
+#work .field-panel-ui .field-panel-number{background:rgb(255 255 255/.88);border-radius:6px;padding-inline:6px}
+body #work .field-panel-ui .field-panel-number{opacity:calc(3 - 3*var(--panel-focus))}
+/* Gallery progress marks */
+#work .field-thumb::before{height:4px;background:var(--frame)}
+#work .field-thumb:hover::before,#work .field-thumb[aria-current]::before{background:var(--corner)}
+/* Keyboard focus */
+body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:var(--focus)}
+body .conviction-card :is(a,button):focus-visible,body #work .field-viewport :focus-visible{outline-color:#fff}
+/* Photo captions: a deeper foot under the white words. Service icons: a soft light ground on the faded photographs. */
+body #work .field-panel-ui::before{background:var(--number-shade),linear-gradient(transparent 38%,rgb(11 17 22/.62) 72%,rgb(11 17 22/.78))}
+.conviction-card:not(:hover,:focus-within,[data-show]) .conviction-icon{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #fff)}

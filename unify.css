@@ -104,6 +104,5 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top .to-top>span:first-child{background:var(--sky)}
 #top#top#top .to-top .ph-icon{color:var(--ink)}
 #top#top#top .to-top:is(:hover,:focus-visible)>span:first-child{background:color-mix(in srgb,var(--sun),var(--sky) 16%)}
-/* Services: the charcoal over the photographs is a little more see-through (was .74/.82, and .15 beside a pointed card) */
-#top#top#top .conviction-content::before{background:linear-gradient(180deg,rgb(50 50 50/0),rgb(50 50 50/.62) 150px,rgb(50 50 50/.7) 330px)}
-@media(hover:hover) and (min-width:1101px){#top#top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.25}}
+/* Services: while one card is pointed at, the others keep half of their photograph (was 15%) */
+@media(hover:hover) and (min-width:1101px){#top#top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.5}}

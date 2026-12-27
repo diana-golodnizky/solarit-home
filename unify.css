@@ -106,14 +106,8 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top .to-top:is(:hover,:focus-visible)>span:first-child{background:color-mix(in srgb,var(--sun),var(--sky) 16%)}
 /* Services: while one card is pointed at, the others keep 38% of their photograph */
 @media(hover:hover) and (min-width:1101px){#top#top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.38}}
-/* Top of the page, before scrolling (Diana, 2026-12-27): the yellow logo sank into the sky, so the whole header is the
-   page's charcoal there, with white words and sky icons as in the other charcoal parts. Scrolled, it is white as before. */
-#top#top#top .site-header.site-header{transition:background-color .3s ease,border-color .3s ease}
-#top#top#top .site-header.site-header:not(.is-scrolled){background:#323232;--head-line:rgb(255 255 255/.18)}
-#top#top#top .site-header.is-scrolled{background:rgb(255 255 255/.97);--head-line:var(--rule)}
-#top#top#top .site-header .brand img{filter:none}
-#top#top#top .site-header :is(.menu-button,.header-phone,.header-phone *){transition:color .3s ease}
-#top#top#top .site-header:not(.is-scrolled) :is(.menu-button,.header-phone,.header-phone bdi){color:#fff}
-#top#top#top .site-header:not(.is-scrolled) :is(.menu-button,.header-phone) :is(svg,.ph-icon,.menu-lines,.menu-lines i){color:var(--sky)}
+/* Top of the page, before scrolling (Diana, 2026-12-27): the header keeps its faint white veil (light.css);
+   the logo is a clearly deeper gold there and eases back to its own yellow with the scroll. */
+.live #top#top#top .site-header .brand img{filter:hue-rotate(calc(var(--top)*-13deg)) saturate(calc(1 + var(--top)*.6)) brightness(calc(1 - var(--top)*.21))}
 /* The chosen photo's bar under the gallery: the site's own yellow */
 #top#top#top #work .field-thumb{--corner:var(--sun)}

@@ -192,20 +192,10 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
    they stand just outside it, so its own frame does not hide them */
 #top#top#top#top :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.menu-topbar .brand,.menu-close,.menu-topbar .header-phone,.footer-social a,.footer-brand,button.circle-button,.field-zoom,.photo-close)::after{border-width:2px}
 #top#top#top#top :is(button.circle-button,.field-zoom,.photo-close)::after,#top#top#top#top .footer-social a::after{inset:-5px}
-/* Open menu, the three service requests: one charcoal block of joined rows with thin lines between them, as the service cards
-   and the contact form, as tall as the photograph across from it. On hover, as on the service cards: sun corners, sun icon. */
-#top#top#top#top .menu-secondary{gap:0;background:#272727;border-radius:var(--r);align-self:start}
-@media(max-width:600px){#top#top#top#top .menu-secondary{align-self:stretch}}
-#top#top#top#top .menu-secondary a{position:relative;gap:18px;min-height:66px;padding:12px 20px;background:none;color:#fff;font-size:18px;font-weight:400;line-height:1.35;border-radius:0;transition:background-color .3s ease}
-#top#top#top#top .menu-secondary a+a{border-top:1px solid rgb(255 255 255/.24)}
-#top#top#top#top .menu-service-name{flex:1}
-#top#top#top#top .menu-service-icon{flex:0 0 30px;width:30px;height:30px;color:#aedcf8;transition:color .3s ease}
-#top#top#top#top .menu-secondary .cta-circle{background:#f3f7fa;border-color:transparent;color:var(--ink);transform:none}
-#top#top#top#top .menu-secondary .cta-circle .ph-icon{color:var(--ink)}
-#top#top#top#top .menu-secondary a::after{content:"";position:absolute;inset:0;border:2px solid var(--sun);pointer-events:none;clip-path:var(--hover-corners-rest);transition:clip-path .3s ease}
-#top#top#top#top .menu-secondary a:is(:hover,:focus-visible){background:#343434;color:#fff}
-#top#top#top#top .menu-secondary a:is(:hover,:focus-visible) .menu-service-icon{color:var(--sun)}
+/* Open menu, the three service requests: their look stays; under the pointer only the sun corners appear, just outside them */
+#top#top#top#top .menu-secondary a{position:relative}
+#top#top#top#top .menu-secondary a::after{content:"";position:absolute;inset:-5px;border:2px solid var(--sun);pointer-events:none;clip-path:var(--hover-corners-rest);transition:clip-path .3s ease}
+#top#top#top#top .menu-secondary a:is(:hover,:focus-visible,:active){background:#82caf21a;color:var(--sky-ink)}
 #top#top#top#top .menu-secondary a:is(:hover,:focus-visible)::after{clip-path:var(--hover-corners-open)}
-#top#top#top#top .menu-secondary a:focus-visible{outline:2px solid #fff;outline-offset:-6px}
-@media(min-width:901px){#top#top#top#top .menu-secondary{height:330px}#top#top#top#top .menu-secondary a{flex:1;padding:0 26px;font-size:20px;font-weight:300}#top#top#top#top .menu-service-icon{flex-basis:34px;width:34px;height:34px}}
-@media(prefers-reduced-motion:reduce){#top#top#top#top :is(.menu-secondary a,.menu-secondary a::after,.menu-service-icon){transition:none}}
+#top#top#top#top .menu-secondary a:is(:hover,:focus-visible,:active) .cta-circle{color:var(--arrow-ink);background:var(--arrow-surface);border-color:var(--arrow-border);transform:none}
+@media(prefers-reduced-motion:reduce){#top#top#top#top .menu-secondary a::after{transition:none}}

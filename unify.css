@@ -142,3 +142,15 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top#top .conviction-grid .conviction-card:has(:focus-visible) .conviction-image,#top#top#top#top .conviction-card:has(:focus-visible) .conviction-content::before{opacity:1}
 @media(hover:none),(max-width:600px){#top#top#top#top .conviction-grid .conviction-card[data-show] .conviction-image,#top#top#top#top .conviction-card[data-show] .conviction-content::before{opacity:1}}
 @media(hover:hover){#top#top#top#top .conviction-grid .conviction-card:hover .conviction-image,#top#top#top#top .conviction-card:hover .conviction-content::before{opacity:1}}
+/* Service cards, the words: a large light title at the top with its icon across from it, the sentence and the button
+   at the foot under a thin line, and the middle of the photograph left free. */
+#top#top#top#top .conviction-content{position:relative;bottom:auto;flex:1;display:flex;flex-direction:column;align-items:stretch;width:auto;max-width:none;margin:0;padding:36px 0;translate:none!important}
+#top#top#top#top .conviction-content::before{inset:0 -32px;background:linear-gradient(180deg,rgb(39 39 39/.76),rgb(39 39 39/.58) 26%,rgb(39 39 39/.1) 48%,rgb(39 39 39/.66) 70%,rgb(39 39 39/.8))}
+#top#top#top#top #services .conviction-title{width:auto;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:24px}
+#top#top#top#top #services .conviction-title span{max-width:300px;font-size:32px;line-height:39px;font-weight:300;text-wrap:balance}
+#top#top#top#top #services .conviction-icon{flex:0 0 34px;width:34px;height:34px;margin-top:3px}
+#top#top#top#top #services .conviction-title::after{content:none}
+#top#top#top#top #services .conviction-description{position:relative;max-width:none;text-wrap:balance;margin:auto 0 20px;padding:22px 0 0 max(0px,100% - 360px)}
+#top#top#top#top #services .conviction-description::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:rgb(255 255 255/.28)}
+#top#top#top#top #services .conviction-action{align-self:flex-start}
+@media(max-width:600px){#top#top#top#top .conviction-content{padding:30px 0 32px}#top#top#top#top #services .conviction-title span{font-size:29px;line-height:36px}#top#top#top#top :is(.conviction-card,.conviction-card:last-child){height:450px}}

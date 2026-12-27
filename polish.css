@@ -6,8 +6,8 @@
 /* 1. Thin lines draw themselves from right to left when they come into view (polish.js) */
 .polish #top#top#top .pl-line{--draw:0%;border-image:linear-gradient(to left,var(--pl-ink) var(--draw),transparent var(--draw)) 1}
 .polish #top#top#top .pl-line.pl-in{--draw:100%;transition:--draw 1.1s cubic-bezier(.22,1,.36,1) var(--pl-wait,0ms)}
-.polish #top#top#top #services .conviction-title.pl-rule::after{scale:0 1;transform-origin:right}
-.polish #top#top#top #services .conviction-title.pl-rule.pl-in::after{scale:1 1;transition:scale 1s cubic-bezier(.22,1,.36,1) calc(var(--pl-wait,0ms) + 150ms),background-color .3s ease}
+.polish #top#top#top#top#top #services .conviction-title.pl-rule+.conviction-description::before{scale:0 1;transform-origin:right}
+.polish #top#top#top#top#top #services .conviction-title.pl-rule.pl-in+.conviction-description::before{scale:1 1;transition:scale 1s cubic-bezier(.22,1,.36,1) calc(var(--pl-wait,0ms) + 150ms),background-color .3s ease}
 
 /* 2. The little sun square beside a section name arrives just before the words */
 .polish #top#top#top .pl-dot::before{scale:0}

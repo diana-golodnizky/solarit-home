@@ -4,7 +4,7 @@
    a seam. Two wide sheets of slanted light slide over each other, very slowly. Strength: --warm.
    With much more yellow, and a little sky: saved-sections/brand-field-rich.css.
    Added by brand-field.js. Earlier versions: saved-sections/brand-light-yellow.*, brand-flow.*, brand-light.* */
-:root{--warm:.2}
+:root{--warm:.125}
 .brand-field{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#fff}
 /* Each sheet repeats itself every --turn and is wide enough to cover the window at any point of its way */
 .brand-field>i{position:absolute;inset:0 auto 0 -60vh;width:calc(100% + 120vh + var(--turn));will-change:transform;animation:brand-slide linear infinite}

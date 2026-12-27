@@ -34,7 +34,7 @@ vec4 panel(vec2 px){
  float bus=abs(fract(f.x/cellSize*buses+.5*mod(buses+1.,2.))-.5)*cellSize/buses;
  float thin=1.-smoothstep(.35,1.15,bus);
  vec2 e=.5*cellSize-abs(f);float gap=1.-smoothstep(.6,1.5,min(e.x,e.y));
- float cut=1.-smoothstep(-.7,.7,e.x+e.y-cellSize*.062);
+ float cut=1.-smoothstep(-.7,.7,e.x+e.y-cellSize*.034);
  return vec4(thin*(1.-max(gap,cut)),gap,cut,hash(id+3.7)-.5);
 }
 void main(){
@@ -54,11 +54,11 @@ void main(){
  vec4 cell=panel(px);
  float sheen=smoothstep(.34,.80,noise(vec2((px.x+px.y*.55)/620.-T*.30,(px.y-px.x*.2)/1700.)));
  vec2 in01=fract((px-vec2(.5*res.x,0.))/cellSize);
- c-=(.5+cell.w+.35*(in01.y-.5))*vec3(.085,.038,.014)*blue;
+ c-=(.5+.5*cell.w+.2*(in01.y-.5))*vec3(.085,.038,.014)*blue;
  c+=sheen*vec3(.055,.035,.02)*blue;
  float ink=1.-smoothstep(.80,1.,c.r); // on the white steam the lines turn from silver to pale blue
  vec3 silver=mix(c-vec3(.17,.075,.025),min(c+vec3(.20,.12,.07),1.),smoothstep(.15,.7,ink));
- c=mix(c,silver,clamp(cell.x*(.48+.4*sheen)+cell.y*.62+cell.z*.62,0.,1.)*blue);
+ c=mix(c,silver,clamp(cell.x*(.20+.22*sheen)+cell.y*.34+cell.z*.30,0.,1.)*blue);
  o=vec4(clamp(c,0.,1.)+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];
@@ -98,7 +98,7 @@ void main(){
    const scale=Math.min(devicePixelRatio||1,1.25);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
    const cover=Math.max(w/iw,h/ih);gl.uniform2f(uFit,w/(iw*cover),h/(ih*cover));
-   gl.uniform2f(uRes,w,h);gl.uniform1f(at('cellSize'),w<600?76:120);gl.uniform1f(at('buses'),w<600?6:8);scene.draw();
+   gl.uniform2f(uRes,w,h);gl.uniform1f(at('cellSize'),w<600?150:264);gl.uniform1f(at('buses'),w<600?6:11);scene.draw();
   },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+20);gl.drawArrays(gl.TRIANGLES,0,3);}};
   canvas.addEventListener('webglcontextlost',()=>{scene.lost=true;canvas.remove();});
   host.prepend(canvas);scene.size();

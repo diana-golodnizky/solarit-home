@@ -66,7 +66,7 @@ vec4 panel(vec2 px){
  float bus=abs(fract(f.x/cellSize*buses+.5*mod(buses+1.,2.))-.5)*cellSize/buses;
  float thin=1.-smoothstep(.35,1.15,bus);
  vec2 e=.5*cellSize-abs(f);float gap=1.-smoothstep(.6,1.5,min(e.x,e.y));
- float cut=1.-smoothstep(-.7,.7,e.x+e.y-cellSize*.062);
+ float cut=1.-smoothstep(-.7,.7,e.x+e.y-cellSize*.034);
  return vec4(thin*(1.-max(gap,cut)),gap,cut,hash(id+3.7)-.5);
 }
 void main(){
@@ -100,8 +100,8 @@ void main(){
  vec2 bend=vec2(noise(g*1.3+vec2(T*.021,3.)),noise(g*1.3+vec2(8.,-T*.026)));
  float glow=noise(g*vec2(1.6,.8)+bend*1.3+vec2(-T*.034,T*.012));
  glow=smoothstep(.40,.86,glow)*(1.-.3*k);
- c+=glow*.13*vec3(.93,1.,1.07)+face.w*(.022+.035*glow);
- c+=(face.x*(.040+.12*glow)+face.y*(.055+.13*glow)+face.z*(.055+.12*glow))*vec3(.95,1.,1.05)*(1.-.35*k)*(1.-m*.75);
+ c+=glow*.13*vec3(.93,1.,1.07)+face.w*(.011+.018*glow);
+ c+=(face.x*(.018+.055*glow)+face.y*(.030+.070*glow)+face.z*(.028+.060*glow))*vec3(.95,1.,1.05)*(1.-.35*k)*(1.-m*.75);
  o=vec4(c+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];let clock=0;
@@ -142,7 +142,7 @@ void main(){
    const scale=Math.min(devicePixelRatio||1,1.5);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
    const cover=Math.max(w/iw,h/ih);gl.uniform2f(at('fit'),w/(iw*cover),h/(ih*cover));
-   gl.uniform2f(at('res'),w,h);gl.uniform1f(at('phone'),w<=900?1:0);gl.uniform1f(at('pitch'),w<600?7:9);gl.uniform1f(at('cellSize'),w<600?76:120);gl.uniform1f(at('buses'),w<600?6:8);
+   gl.uniform2f(at('res'),w,h);gl.uniform1f(at('phone'),w<=900?1:0);gl.uniform1f(at('pitch'),w<600?7:9);gl.uniform1f(at('cellSize'),w<600?150:264);gl.uniform1f(at('buses'),w<600?6:11);
    scene.cycle=iw*cover*TRAVEL/(w<700?SPEED*.75:SPEED);scene.draw();
   },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+(contact?5:0));gl.uniform1f(uMoment,scene.moment);gl.drawArrays(gl.TRIANGLES,0,3);}};
   canvas.addEventListener('webglcontextlost',()=>{scene.lost=true;canvas.remove();host.classList.remove('has-steam');});

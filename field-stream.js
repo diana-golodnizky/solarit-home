@@ -31,7 +31,7 @@
  function paint(velocity){if(!layout)return;layout.panels=slides.map((slide,i)=>{let d=wrap(i-position);if(d>count/2)d-=count;
   // Interpolate both neighbouring layouts so changing the crop never snaps the strip.
   const lo=Math.floor(d),t=d-lo,s0=slot(lo,i-lo),s1=slot(lo+1,i-lo-1),w=s0.w+(s1.w-s0.w)*t,x=layout.width-(s0.x+(s1.x-s0.x)*t)-w,focus=1-Math.min(1,Math.abs(d)),shown=x+w>0&&x<layout.width;
-  for(const node of [slide,labels[i]]){node.style.width=w+'px';node.style.transform=`translateX(${x}px)`;node.style.visibility=shown?'visible':'hidden';node.style.setProperty('--panel-focus',focus);node.classList.toggle('is-current',i===wrap(Math.round(position)));}slide.style.opacity='1';slide.style.setProperty('--photo-opacity','1');return {left:x,width:w,height:layout.height,top:0,focus};});updateSelection();
+  for(const node of [slide,labels[i]]){node.style.width=w+'px';node.style.transform=`translateX(${x}px)`;node.style.visibility=shown?'visible':'hidden';node.style.setProperty('--panel-focus',focus);node.classList.toggle('is-current',i===wrap(Math.round(position)));}const photo=slide.firstElementChild,wide=Math.max(w,layout.frames[i].wide);photo.style.maxWidth='none';photo.style.width=wide+'px';photo.style.marginLeft=-(wide-w)*selected[i].focusX+'px';slide.style.opacity='1';slide.style.setProperty('--photo-opacity','1');return {left:x,width:w,height:layout.height,top:0,focus};});updateSelection();
   const current=layout.panels[active];zoom.style.left=(current.left+(layout.mobile?10:18))+'px';zoom.style.opacity=String(Math.max(0,(current.focus-.65)/.35));zoom.style.pointerEvents=current.focus>.9?'auto':'none';
   try{webgl?.render(layout,position,reduce.matches?0:Math.max(-1,Math.min(1,velocity)));}catch{webgl?.dispose();webgl=null;failed=true;}
   section.dataset.slide=String(active);section.dataset.sliderPosition=position.toFixed(4);
@@ -42,7 +42,7 @@
  }
  function wake(){if(!raf&&visible&&!document.hidden&&!dialog.open)raf=requestAnimationFrame(frame);}
  function go(next,announce=true){target=next;section.dataset.sliderTarget=String(target);announcePending=announce;if(reduce.matches){position=thumbPosition=target;paint(0);updateSelection(announce);announcePending=false;if(rail.contains(document.activeElement))thumbs[active].focus({preventScroll:true});}else wake();}
- async function initGL(){if(webgl||loading||failed||reduce.matches)return;loading=true;try{const{createFieldSlider}=await import('./field-slider-webgl.js?v=8c6e7a0f');const instance=await createFieldSlider(viewport,selected,()=>{webgl=null;failed=true;paint(0);});if(reduce.matches){instance.dispose();}else{webgl=instance;paint(0);}}catch{failed=true;viewport.classList.remove('has-webgl');}finally{loading=false;}}
+ async function initGL(){if(webgl||loading||failed||reduce.matches)return;loading=true;try{const{createFieldSlider}=await import('./field-slider-webgl.js?v=04c9d3a9');const instance=await createFieldSlider(viewport,selected,()=>{webgl=null;failed=true;paint(0);});if(reduce.matches){instance.dispose();}else{webgl=instance;paint(0);}}catch{failed=true;viewport.classList.remove('has-webgl');}finally{loading=false;}}
  const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){initGL();wake();}else{cancelAnimationFrame(raf);raf=0;lastTime=0;}},{rootMargin:'150px'});observer.observe(section);
  const resizeObserver=new ResizeObserver(measure);resizeObserver.observe(viewport);resizeObserver.observe(section);
  section.querySelector('[data-field-next]').addEventListener('click',()=>go(Math.round(target)+1));

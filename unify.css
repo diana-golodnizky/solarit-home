@@ -213,13 +213,14 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 
 /* Heat pumps: tank and pump stay whole above the words. */
 #top .conviction-image img[src*="heat-pump"]{object-position:50% 100%}
-/* Shared buildings: most of the building in view, as wide as the card; below it the photograph fades into the dark. */
-#top .conviction-image img[src*="shared-building"]{height:auto;aspect-ratio:1280/970;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-/* Back to top (Diana, 2026-12-27 14:43): one plain colour, a deeper blue than the buttons so that it is seen on white, sky and
-   dark alike, with a white arrow; under the pointer exactly what the call-to-action buttons do. Same place and size. */
-#top#top#top#top .to-top{padding:0;border:0;background:#2f7fb3;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 6px 18px rgb(17 38 56/.2);transition:background-color .3s,opacity .3s ease,transform .3s ease,visibility .3s}
+/* Shared buildings: the whole building in view, as wide as the card (the sky above it is extended a little in the file);
+   below it the photograph fades into the dark. */
+#top .conviction-image img[src*="shared-building"]{height:auto;aspect-ratio:1400/1067;max-height:78%;object-position:50% 100%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+/* Back to top: the same surface, rounding and hover as the call-to-action buttons, the arrow straight on it (Diana, 2026-12-27 14:48).
+   Not a white square inside, not another colour: both were tried and turned down. */
+#top#top#top#top .to-top{padding:0;border:0;border-radius:var(--r)!important;background:var(--glass-sheen),rgb(92 182 236/.92);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 6px 18px rgb(43 106 148/.18);transition:background-color .3s,opacity .3s ease,transform .3s ease,visibility .3s}
 #top#top#top#top .to-top>span:first-child{width:54px;height:54px;background:none}
-#top#top#top#top .to-top .ph-icon{color:#fff;transition:color .3s}
+#top#top#top#top .to-top .ph-icon{color:rgb(1 33 72)}
 #top#top#top#top .to-top:is(:hover,:focus-visible){background:color-mix(in srgb,var(--sun),var(--sky) 16%);box-shadow:none}
 #top#top#top#top .to-top:is(:hover,:focus-visible) .ph-icon{color:var(--ink)}
 @media(max-width:1100px){#top#top#top#top .to-top>span:first-child{width:50px;height:50px}}

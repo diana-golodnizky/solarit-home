@@ -19,7 +19,8 @@ in vec2 v;out vec4 o;
 uniform sampler2D broad;uniform vec2 fit,broadSize,res;uniform float T,mirror,steam,depth,cellSize,buses;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){s+=a*noise(p);p=m*p*2.03+3.1;a*=.5;}return s;}
+// The hero (mirror 0) keeps its first, finely curled steam; the questions panel has a softer one.
+float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){if(i>2&&mirror>.5)break;s+=a*noise(p);p=m*p*2.03+3.1;a*=.5;}return s;}
 // Smooth (B-spline) reading of the tiny broad-colour picture.
 vec3 base(vec2 uv){
  vec2 st=uv*broadSize-.5,i=floor(st),f=st-i,f2=f*f,f3=f2*f;
@@ -42,20 +43,20 @@ void main(){
  vec3 still=base(uv);
  float blue=smoothstep(.02,.22,1.-still.r); // where the sky fades to white there is nothing to draw on
  vec2 px=v*res;
- vec2 p=px/760.+mirror*vec2(3.7,1.9),q=vec2(p.x,p.y+T*.13);
+ vec2 p=px/(mirror>.5?760.:520.)+mirror*vec2(3.7,1.9),q=vec2(p.x,p.y+T*.13);
  // The steam folds into itself as it rises
  vec2 w=vec2(fbm(q*1.2+vec2(0.,T*.05)),fbm(q*1.2+vec2(5.2,1.3-T*.04)));
  vec2 w2=vec2(fbm(q*1.5+w*2.1+vec2(1.7,9.2+T*.06)),fbm(q*1.5+w*2.1+vec2(8.3,2.8)));
  float s=fbm(vec2(q.x*1.5,q.y*.85)+w2*1.9);
- float wisp=smoothstep(.26,.70,s),edge=pow(1.-abs(2.*fract(s*3.2+.1)-1.),5.)*smoothstep(.32,.5,s);
+ float wisp=(mirror>.5?smoothstep(.26,.70,s):smoothstep(.36,.78,s)),edge=pow(1.-abs(2.*fract(s*3.2+.1)-1.),5.)*(mirror>.5?smoothstep(.32,.5,s):smoothstep(.36,.6,s));
  vec3 c=still*(1.-depth*blue*vec3(1.35,.62,.18));
- c=mix(c,vec3(1.),clamp(wisp*steam+edge*.06,0.,1.));
+ c=mix(c,vec3(1.),clamp(wisp*steam+edge*(mirror>.5?.06:.13),0.,1.));
  // The panel: each cell in its own shade, silver lines, and a broad reflection sliding slowly across the glass
  vec4 cell=panel(px);
  float sheen=smoothstep(.34,.80,noise(vec2((px.x+px.y*.55)/620.-T*.30,(px.y-px.x*.2)/1700.)));
  vec2 in01=fract((px-vec2(.5*res.x,0.))/cellSize);
- c-=(.5+.5*cell.w+.2*(in01.y-.5))*vec3(.085,.038,.014)*blue;
- c+=sheen*vec3(.055,.035,.02)*blue;
+ if(mirror>.5){c-=(.5+.5*cell.w+.2*(in01.y-.5))*vec3(.085,.038,.014)*blue;
+ c+=sheen*vec3(.055,.035,.02)*blue;} // in the hero the panel is lines only, laid over the steam
  float ink=1.-smoothstep(.80,1.,c.r); // on the white steam the lines turn from silver to pale blue
  vec3 silver=mix(c-vec3(.17,.075,.025),min(c+vec3(.20,.12,.07),1.),smoothstep(.15,.7,ink));
  c=mix(c,silver,clamp(cell.x*(.20+.22*sheen)+cell.y*.34+cell.z*.30,0.,1.)*blue);

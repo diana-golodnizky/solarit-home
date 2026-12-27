@@ -199,3 +199,6 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top#top .menu-secondary a:is(:hover,:focus-visible)::after{clip-path:var(--hover-corners-open)}
 #top#top#top#top .menu-secondary a:is(:hover,:focus-visible,:active) .cta-circle{color:var(--arrow-ink);background:var(--arrow-surface);border-color:var(--arrow-border);transform:none}
 @media(prefers-reduced-motion:reduce){#top#top#top#top .menu-secondary a::after{transition:none}}
+
+/* Footer column titles: the same size and weight as the contact form's own title ("למי מיועדת הפנייה?") */
+#top#top#top .footer-directory h3{font-size:var(--fs-title);line-height:1.25;font-weight:400}

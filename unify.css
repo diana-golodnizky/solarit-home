@@ -188,3 +188,7 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top :is(button.circle-button,.field-zoom,.photo-close)::after{content:"";position:absolute;inset:-1px;border:1px solid var(--sun);border-radius:0;pointer-events:none;clip-path:var(--hover-corners-rest);transition:clip-path .3s ease}
 #top#top#top :is(button.circle-button,.field-zoom,.photo-close):is(:hover,:focus-visible):not(:disabled)::after{clip-path:var(--hover-corners-open)}
 @media(prefers-reduced-motion:reduce){#top#top#top :is(button.circle-button,.field-zoom,.photo-close)::after{transition:none}}
+/* On light grounds and on small buttons one pixel of yellow gets lost: there the corners are 2px, and around a button
+   they stand just outside it, so its own frame does not hide them */
+#top#top#top#top :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.menu-topbar .brand,.menu-close,.menu-topbar .header-phone,.footer-social a,.footer-brand,button.circle-button,.field-zoom,.photo-close)::after{border-width:2px}
+#top#top#top#top :is(button.circle-button,.field-zoom,.photo-close)::after,#top#top#top#top .footer-social a::after{inset:-5px}

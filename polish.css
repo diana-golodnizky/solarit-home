@@ -1,0 +1,54 @@
+/* Small finishing touches laid over the finished design (after unify.css). Nothing here changes
+   a layout, a colour at rest or an existing motion: every touch plays once and then leaves the
+   element exactly as the other sheets draw it. Remove one block to remove one touch. */
+@property --draw{syntax:'<percentage>';inherits:false;initial-value:100%}
+
+/* 1. Thin lines draw themselves from right to left when they come into view (polish.js) */
+.polish #top#top#top .pl-line{--draw:0%;border-image:linear-gradient(to left,var(--pl-ink) var(--draw),transparent var(--draw)) 1}
+.polish #top#top#top .pl-line.pl-in{--draw:100%;transition:--draw 1.1s cubic-bezier(.22,1,.36,1) var(--pl-wait,0ms)}
+.polish #top#top#top #services .conviction-title.pl-rule::after{scale:0 1;transform-origin:right}
+.polish #top#top#top #services .conviction-title.pl-rule.pl-in::after{scale:1 1;transition:scale 1s cubic-bezier(.22,1,.36,1) calc(var(--pl-wait,0ms) + 150ms),background-color .3s ease}
+
+/* 2. The little sun square beside a section name arrives just before the words */
+.polish #top#top#top .pl-dot::before{scale:0}
+.polish #top#top#top .pl-dot.pl-in::before{scale:1;transition:scale .6s cubic-bezier(.34,1.4,.5,1) .1s}
+
+/* 3. Service photos settle into their frames once */
+.polish #top#top#top .conviction-image.pl-photo img{scale:1.1}
+.polish #top#top#top .conviction-image.pl-photo.pl-in img{scale:1;transition:scale 1.6s cubic-bezier(.22,1,.36,1) var(--pl-wait,0ms)}
+
+@media(prefers-reduced-motion:no-preference){
+ /* 4. The marker under the gallery and the chosen audience fill up instead of switching */
+ #top#top#top #work .field-thumb[aria-current]::before{animation:pl-fill .8s cubic-bezier(.22,1,.36,1)}
+ @keyframes pl-fill{from,to{background-color:var(--frame);background-image:linear-gradient(var(--corner),var(--corner));background-repeat:no-repeat;background-position:right}from{background-size:0 100%}to{background-size:100% 100%}}
+ #top#top#top .audience-tabs.pl-ready button[aria-selected=true]{animation:pl-rise .45s cubic-bezier(.22,1,.36,1)}
+ @keyframes pl-rise{from,to{background-color:#343434;background-image:linear-gradient(var(--sky),var(--sky));background-repeat:no-repeat;background-position:bottom}from{background-size:100% 30%}to{background-size:100% 100%}}
+
+ /* 5. Menu: the links come in one after the other and the photo settles */
+ #site-menu.is-open .menu-primary a{animation:pl-link .6s cubic-bezier(.22,1,.36,1) calc(300ms + var(--i,0)*55ms) both}
+ #site-menu.is-open .menu-photo img{animation:pl-settle 1.6s cubic-bezier(.22,1,.36,1) .15s both}
+ @keyframes pl-link{from{opacity:0;translate:0 16px}}
+ @keyframes pl-settle{from{scale:1.1}}
+
+}
+/* 6. Buttons give way a little when pressed: polish.js */
+
+/* 7. A thin line runs under the phone numbers on hover */
+#top#top#top :is(.phone-note bdi,.callback-phone a,.footer address a bdi){background:linear-gradient(var(--sun),var(--sun)) right 100%/0 1px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
+#top#top#top :is(.phone-note:is(:hover,:focus-visible) bdi,.callback-phone a:is(:hover,:focus-visible),.footer address a:is(:hover,:focus-visible) bdi){background-size:100% 1px}
+
+/* 8. Browser details in the site's own colours */
+::selection{background:var(--sun);color:var(--ink)}
+html{scrollbar-color:#8b979f #f1f4f6}
+:is(.callback-form,.contact-form,.newsletter) :is(input,textarea){caret-color:var(--sun)}
+.newsletter :is(input){caret-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){#top#top#top :is(.phone-note bdi,.callback-phone a,.footer address a bdi){transition:none}}
+
+/* 9. Answers open and close smoothly instead of jumping (browsers without this keep the plain toggle) */
+@media(prefers-reduced-motion:no-preference){
+ @supports selector(::details-content){
+  :is(.faq-item,.contact-extra){interpolate-size:allow-keywords}
+  :is(.faq-item,.contact-extra)::details-content{block-size:0;overflow:clip;overflow-clip-margin:4px;opacity:0;transition:block-size .45s cubic-bezier(.22,1,.36,1),opacity .35s ease,content-visibility .45s allow-discrete}
+  :is(.faq-item,.contact-extra)[open]::details-content{block-size:auto;opacity:1}
+ }
+}

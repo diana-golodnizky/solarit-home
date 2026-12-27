@@ -104,5 +104,5 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top .to-top>span:first-child{background:var(--sky)}
 #top#top#top .to-top .ph-icon{color:var(--ink)}
 #top#top#top .to-top:is(:hover,:focus-visible)>span:first-child{background:color-mix(in srgb,var(--sun),var(--sky) 16%)}
-/* Services: while one card is pointed at, the others keep half of their photograph (was 15%) */
-@media(hover:hover) and (min-width:1101px){#top#top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.5}}
+/* Services: while one card is pointed at, the others keep 38% of their photograph */
+@media(hover:hover) and (min-width:1101px){#top#top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.38}}

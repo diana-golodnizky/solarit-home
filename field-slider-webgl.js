@@ -26,10 +26,10 @@ export async function createFieldSlider(host, images, onFailure) {
    vec2 q=abs((vUv-.5)*uSize)-(uSize*.5-6.);float dist=length(max(q,0.))+min(max(q.x,q.y),0.)-6.;
    gl_FragColor=vec4(colour,1.);
    #include <colorspace_fragment>
-   // The colour layer of the services (charcoal #323232), lighter here (0, .46, .52 going down), lies on every photograph but the chosen one.
-   float down=1.-vUv.y;float layer=down<.57?.46*clamp((down-.3)/.27,0.,1.):.46+.06*clamp((down-.57)/.32,0.,1.);
+   // The colour layer of the services (charcoal #323232), lighter here (0, .56, .63 going down), lies on every photograph but the chosen one.
+   float down=1.-vUv.y;float layer=down<.57?.56*clamp((down-.3)/.27,0.,1.):.56+.07*clamp((down-.57)/.32,0.,1.);
    // As with the services: a photograph that is not the chosen one sinks a little into the dark ground (#323232).
-   gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(50.)/255.,.35*(1.-clamp(uFocus,0.,1.)));
+   gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(50.)/255.,.45*(1.-clamp(uFocus,0.,1.)));
    gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(50.)/255.,layer*(1.-clamp(uFocus,0.,1.)));
  }`;
  let meshes=[];

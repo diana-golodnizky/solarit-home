@@ -213,15 +213,13 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 
 /* Heat pumps: tank and pump stay whole above the words. */
 #top .conviction-image img[src*="heat-pump"]{object-position:50% 100%}
-/* Shared buildings: the rows of collectors stand above the words. The photograph ends there, so it fills the upper part
-   of the card and fades into the dark. */
-#top .conviction-image img[src*="shared-collectors"]{height:84%;object-position:80% 50%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-/* Back to top, of the same family as the page's buttons (Diana, 2026-12-27 14:39): sky glass with the white arrow square,
-   no line around it; under the pointer sun yellow, with the sun corners just outside. Same place and size. */
-#top#top#top#top .to-top{padding:10px;border:0;background:var(--glass-sheen),rgb(92 182 236/.92);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 8px 22px rgb(17 38 56/.24)}
-#top#top#top#top .to-top>span:first-child{width:34px;height:34px;background:#fff}
-#top#top#top#top .to-top:is(:hover,:focus-visible){background:var(--sun)}
-#top#top#top#top .to-top:is(:hover,:focus-visible)>span:first-child{background:#fff}
-#top#top#top#top .to-top::after{content:"";position:absolute;inset:-5px;border:2px solid var(--sun);pointer-events:none;clip-path:var(--hover-corners-rest);transition:clip-path .3s ease}
-#top#top#top#top .to-top:is(:hover,:focus-visible)::after{clip-path:var(--hover-corners-open)}
-@media(max-width:1100px){#top#top#top#top .to-top{padding:9px}#top#top#top#top .to-top>span:first-child{width:32px;height:32px}}
+/* Shared buildings: most of the building in view, as wide as the card; below it the photograph fades into the dark. */
+#top .conviction-image img[src*="shared-building"]{height:auto;aspect-ratio:1280/970;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+/* Back to top (Diana, 2026-12-27 14:43): one plain colour, a deeper blue than the buttons so that it is seen on white, sky and
+   dark alike, with a white arrow; under the pointer exactly what the call-to-action buttons do. Same place and size. */
+#top#top#top#top .to-top{padding:0;border:0;background:#2f7fb3;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 6px 18px rgb(17 38 56/.2);transition:background-color .3s,opacity .3s ease,transform .3s ease,visibility .3s}
+#top#top#top#top .to-top>span:first-child{width:54px;height:54px;background:none}
+#top#top#top#top .to-top .ph-icon{color:#fff;transition:color .3s}
+#top#top#top#top .to-top:is(:hover,:focus-visible){background:color-mix(in srgb,var(--sun),var(--sky) 16%);box-shadow:none}
+#top#top#top#top .to-top:is(:hover,:focus-visible) .ph-icon{color:var(--ink)}
+@media(max-width:1100px){#top#top#top#top .to-top>span:first-child{width:50px;height:50px}}

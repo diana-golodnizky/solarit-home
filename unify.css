@@ -210,3 +210,6 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 
 /* The newsletter's title at the size of the sections' main headlines (Diana, 2026-12-27) */
 #top#top#top .newsletter-copy h2{font-size:var(--fs-section);line-height:var(--lh-section);font-weight:300;letter-spacing:normal}
+
+/* Heat pumps: tank and pump stay whole above the words. */
+#top .conviction-image img[src*="heat-pump"]{object-position:50% 100%}

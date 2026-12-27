@@ -202,3 +202,8 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 
 /* Footer column titles: the same size and weight as the contact form's own title ("למי מיועדת הפנייה?") */
 #top#top#top .footer-directory h3{font-size:var(--fs-title);line-height:1.25;font-weight:400}
+
+/* The three hero boxes: clear glass with a fine white frame, in their same places (Diana's choice, 2026-12-27) */
+#top#top#top#top :is(.hero-partner,.hero-strip figcaption,.hero-experience){background:rgb(255 255 255/.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgb(255 255 255/.95);box-shadow:0 10px 30px rgb(17 38 56/.10)}
+#top#top#top#top :is(.hero-strip figcaption,.hero-strip .hero-experience){background:rgb(255 255 255/.82);-webkit-backdrop-filter:blur(16px) saturate(.6);backdrop-filter:blur(16px) saturate(.6)}
+#top#top#top#top .hero-partner span{background-image:linear-gradient(#11263840,#11263840)}

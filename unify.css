@@ -100,3 +100,7 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 }
 /* The hero label stays on one line on the narrowest phones */
 @media(max-width:360px){#top#top#top .hero-strip figcaption{padding:0 8px;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap}}
+/* Back to top: a filled sky button in its white frame, the twin of the form button in the side rail */
+#top#top#top .to-top>span:first-child{background:var(--sky)}
+#top#top#top .to-top .ph-icon{color:var(--ink)}
+#top#top#top .to-top:is(:hover,:focus-visible)>span:first-child{background:color-mix(in srgb,var(--sun),var(--sky) 16%)}

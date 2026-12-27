@@ -76,11 +76,19 @@
   const gl=canvas.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true,powerPreference:'low-power'});if(!gl)return null;
   const vertex='attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
   const fragment=`precision highp float;
-  varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLines,uSpin,uTime;uniform vec2 uCentre;uniform vec4 uText[3];
+  varying vec2 vUv;uniform float uAspect,uPhase,uSpread,uReveal,uLines,uSpin,uTime,uCell,uBuses;uniform vec2 uCentre,uSize;uniform vec4 uText[3];
   const float BREATH=.54;
   float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
   float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
    return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+  // The face of a solar panel, the same as in sky-drift.js (hero and questions). x: thin silver lines inside a cell,
+  // y: gaps between cells, z: the little diamond where four cut corners meet, w: this cell's own shade.
+  vec4 panel(vec2 px){
+   vec2 g=(px-vec2(.5*uSize.x,0.))/uCell,f=(fract(g)-.5)*uCell;
+   float bus=abs(fract(f.x/uCell*uBuses+.5*mod(uBuses+1.,2.))-.5)*uCell/uBuses,thin=1.-smoothstep(.35,1.15,bus);
+   vec2 e=.5*uCell-abs(f);float gap=1.-smoothstep(.6,1.5,min(e.x,e.y)),cut=1.-smoothstep(-.7,.7,e.x+e.y-uCell*.034);
+   return vec4(thin*(1.-max(gap,cut)),gap,cut,hash(floor(g)+3.7)-.5);
+  }
   void main(){
    vec2 q=(vUv-uCentre)*vec2(uAspect,1.);
    // Fine upright filaments that never move. Each one bends the light a little, like a glass rod,
@@ -124,8 +132,14 @@
    float quiet=0.;
    for(int i=0;i<3;i++){vec2 away=max(abs(vUv-uText[i].xy)-uText[i].zw,0.)*vec2(uAspect,1.);quiet=max(quiet,exp(-dot(away,away)*420.));}
    float lamp=1.-.66*quiet;
-   // Threads at rest: barely deeper than the sky. Near the ring they fill with light: white first, then sun gold.
-   colour=mix(colour,vec3(.42,.72,.95),core*.17*(1.-.8*sun)*(1.-wide)*(1.-.75*veil));
+   // The panel: silver lines and a slightly different shade per cell. They step back where the sunlight passes.
+   vec2 px=vec2(vUv.x,1.-vUv.y)*uSize;vec4 face=panel(px);
+   float blue=smoothstep(.02,.22,1.-colour.r),calm=(1.-.6*clamp(veil*1.2+sun*.8,0.,1.))*(1.-.5*wide)*(1.-.35*quiet);
+   float sheen=smoothstep(.34,.80,noise(vec2((px.x+px.y*.55)/620.-uTime*.057,(px.y-px.x*.2)/1700.)));
+   colour-=.5*face.w*vec3(.085,.038,.014)*blue;
+   vec3 silver=mix(colour-vec3(.17,.075,.025),min(colour+vec3(.20,.12,.07),1.),smoothstep(.15,.7,1.-smoothstep(.80,1.,colour.r)));
+   colour=mix(colour,silver,clamp(face.x*(.20+.22*sheen)+face.y*.34+face.z*.30,0.,1.)*blue*calm);
+   // Near the ring the light turns white first, then sun gold.
    colour=mix(colour,vec3(1.),wide*.42*(1.-.9*veil));
    colour=mix(colour,vec3(1.,.965,.86),wide*wide*.10*lamp);
    colour=mix(colour,vec3(1.,.83,.40),thread*clamp(light*1.15,0.,1.)*.08*smoothstep(.10,.55,wide)*lamp);
@@ -139,7 +153,7 @@
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
   gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const p=gl.getAttribLocation(program,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
-  const u=Object.fromEntries(['uAspect','uPhase','uSpread','uReveal','uLines','uSpin','uTime','uCentre','uText'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const u=Object.fromEntries(['uAspect','uPhase','uSpread','uReveal','uLines','uSpin','uTime','uCentre','uText','uCell','uBuses','uSize'].map(n=>[n,gl.getUniformLocation(program,n)]));
   host.prepend(canvas);let lost=false,w=0,h=0,centre=[.5,.5];
   const captions=[...host.querySelectorAll('.callout')].slice(0,3),text=new Float32Array(12).fill(-9).map((v,i)=>i%4>1?0:v);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;canvas.remove();});
@@ -164,6 +178,8 @@
    gl.uniform1f(u.uPhase,progress*8);gl.uniform1f(u.uSpread,ease(progress,.6,.76)*(1-ease(progress,.8,.91)));
    // One filament every 9px, 7px on phones.
    gl.uniform1f(u.uLines,h/(w<600?7:9));
+   // The panel's cells and inner lines, as in sky-drift.js.
+   gl.uniform2f(u.uSize,w,h);gl.uniform1f(u.uCell,w<600?150:264);gl.uniform1f(u.uBuses,w<600?6:11);
    gl.drawArrays(gl.TRIANGLES,0,3);
   }};
  }

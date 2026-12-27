@@ -59,10 +59,10 @@
   rays?.draw();
  }
 
- /* Years of experience count up once. */
- const years=$('.hero-experience bdi');
- if(years){
-  const text=years.textContent,total=parseInt(text,10),start=performance.now()+1300;
+ /* Years of experience count up once, as their box comes in (hero-opening.css). After that the number stays. */
+ const years=$('.hero-experience bdi'),coming=years?.closest('p').getAnimations?.()[0];
+ if(coming){
+  const text=years.textContent,total=parseInt(text,10),start=performance.now()+Math.max(0,coming.effect.getTiming().delay-coming.currentTime);
   years.style.minWidth=years.getBoundingClientRect().width+'px';
   const step=now=>{const t=clamp((now-start)/1300),v=Math.round(total*(1-(1-t)**3));years.textContent=t<1?v+'+':text;if(t<1)requestAnimationFrame(step);};
   requestAnimationFrame(step);

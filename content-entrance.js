@@ -12,9 +12,10 @@
   return r;
  }
  function add(selector,kind,delay=0){document.querySelectorAll(selector).forEach(el=>{if(!records.has(el)&&!el.closest('dialog,[aria-hidden=true]'))register(el,kind,delay);});}
- add('.hero h1,.hero-subtitle,#callback-title,#about-title,#services-title,#reviews-title,#work-title,#faq-title,#contact-title,.newsletter-copy>h2','words');
+ // The hero's own words and button open with the page, in hero-opening.css.
+ add('#callback-title,#about-title,#services-title,#reviews-title,#work-title,#faq-title,#contact-title,.newsletter-copy>h2','words');
  add('.hero-copy>.eyebrow,.about-heading>.eyebrow,.conviction-kicker,.review-intro>.eyebrow,.field-title .eyebrow,.faq-intro>.eyebrow,.contact-intro>.eyebrow','shuffle');
- add('.hero-copy>.cta,.callback-intro>p,.callback-form,.callback-phone,.about-intro>p,.about-intro>.cta,.partners,.conviction-intro,.conviction-title,.callout h3,.callout p,.review-body,.review-controls,.field-title>p,.field-viewport,.field-thumbnails,.field-controls,.field-selection-hint,.faq-help,.faq-intro>.cta,.faq-item','opacity');
+ add('.callback-intro>p,.callback-form,.callback-phone,.about-intro>p,.about-intro>.cta,.partners,.conviction-intro,.conviction-title,.callout h3,.callout p,.review-body,.review-controls,.field-title>p,.field-viewport,.field-thumbnails,.field-controls,.field-selection-hint,.faq-help,.faq-intro>.cta,.faq-item','opacity');
  add('.contact-intro>p,.contact-intro>.phone-note,.audience-label,.audience-tabs,.contact-form .form-grid>.form-field,.contact-extra,.contact-submit','opacity');
  add('.newsletter-copy>p,.newsletter-row,.newsletter-consent,.footer-column h3,.footer-column>a,.footer-column>address,.footer-hours,.footer-policies,.footer-social,.copyright','opacity');
  const cue=document.querySelector('.hero-scroll-cue>span:last-child');

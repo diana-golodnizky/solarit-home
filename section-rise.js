@@ -17,8 +17,7 @@
   wall.classList.add('rise-wall');
   if(before&&!fade&&getComputedStyle(before).position==='static')before.classList.add('rise-stay');
   if(fade)parts.forEach(el=>el.classList.add('rise-stay'));
-  const edge=document.createElement('i');edge.className='rise-edge';edge.setAttribute('aria-hidden','true');wall.append(edge);
-  return[{wall,before,parts,slow,fade,edge,top:0,from:0,last:''}];
+  return[{wall,before,parts,slow,fade,top:0,from:0,last:''}];
  });
  const contact=$('.contact'),foot=$('.footer');
  const inner=foot?[...foot.children].filter(el=>!el.className.includes('brand')):[];
@@ -31,7 +30,6 @@
    const d=Math.max(0,at+vh-w.top),u=soft(lim(d/(vh*.72))),shift=Math.min(Math.max(0,d-w.from),vh*.8)*w.slow*(phone?.6:1);
    const key=u.toFixed(4)+shift.toFixed(1)+(d<vh);if(key===w.last)continue;w.last=key;
    w.wall.style.clipPath=d>0&&u<1?`inset(0 ${((1-u)*side).toFixed(3)}% 0 ${((1-u)*side).toFixed(3)}%)`:'';
-   w.edge.style.transform=`scaleX(${lim(d/(vh*.5)).toFixed(3)})`;w.edge.style.opacity=(1-lim((d/vh-.6)/.25)).toFixed(3);
    for(const el of w.parts){el.style.translate=shift?`0 ${shift.toFixed(1)}px`:'';if(w.fade)el.style.opacity=shift?(1-.75*lim((d-w.from)/(vh*.42))).toFixed(3):'';}
   }
   if(foot){

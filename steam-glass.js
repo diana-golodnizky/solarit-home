@@ -52,7 +52,7 @@ void main(){
  float wisp=smoothstep(.36,.78,s),edge=pow(1.-abs(2.*fract(s*3.2+.1)-1.),5.)*smoothstep(.36,.6,s);
  float thin=1.-.22*quiet(v);
  // On the charcoal of solarit.co.il (#323232): a breath darker between the wisps, soft cool grey where the steam is thick
- vec3 c=vec3(.178)+(wisp*.215+edge*.035)*thin*vec3(.95,1.,1.05);
+ vec3 c=vec3(.178)+(wisp*.115+edge*.012)*thin*vec3(.95,1.,1.05);
  // Drops of water run down in front of the steam: each is a small lens, a dark rim above, light below, a tiny glint
  vec2 u=px/760.;float k=still(v);
  vec4 A=layer(u,6.5,1.),B=layer(u+3.7,11.,7.),C=bead(u,24.,3.),E=bead(u+9.1,44.,5.);

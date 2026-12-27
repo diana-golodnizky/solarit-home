@@ -16,7 +16,7 @@ in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,
  const FRAGMENT=`#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform sampler2D broad;uniform vec2 fit,broadSize,res;uniform float T,mirror,steam,depth,cellSize,buses;
+uniform sampler2D broad;uniform vec2 fit,broadSize,res;uniform float T,mirror,steam,depth,cellSize,buses,time;uniform vec3 sun;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){s+=a*noise(p);p=m*p*2.03+3.1;a*=.5;}return s;}
@@ -37,6 +37,27 @@ vec4 panel(vec2 px){
  float cut=1.-smoothstep(-.7,.7,e.x+e.y-cellSize*.034);
  return vec4(thin*(1.-max(gap,cut)),gap,cut,hash(id+3.7)-.5);
 }
+// Sunlight around the drawn sun of the questions panel, after the light of the About panel (live-motion.js): a wavy ring that
+// breathes just outside the drawing, broken into short strokes by fine upright threads, and uneven beams spreading from it.
+// x: beams, y: ring strokes, z: warmth near the ring.
+vec3 sunlight(vec2 px){
+ const float BREATH=.54;
+ float base=sun.z*.62;vec2 q=(px-sun.xy)*vec2(1.,-1.)/base;
+ float x=(px.x-.5*res.x)/(res.x<340.?7.:9.),cell=fract(x)-.5,thread=exp(-cell*cell*26.),core=exp(-cell*cell*90.);
+ vec2 b=vec2(q.x+cell*23./base,q.y);
+ float spin=time*.0129,radial=length(b),turn=atan(b.y,b.x)+spin;
+ float edge=sin(turn*11.+time*BREATH)*.010+sin(turn*7.-time*BREATH*1.5)*.009+sin(turn*3.+time*BREATH*.5)*.010;
+ float d=abs(radial-.76*(1.+.13*sin(time*BREATH)+edge*1.6));
+ float stroke=exp(-d*d*1500.),light=.055/(d+.055),wide=exp(-d*4.6);
+ float plain=length(q),co=cos(spin),si=sin(spin);vec2 t=mat2(co,si,-si,co)*q;float a=atan(t.y,t.x);
+ float first=max(0.,sin(a*13.+.6)),second=max(0.,sin(a*7.+.8));
+ float rays=pow(first,18.)*.55+pow(second,9.)*.45,soft=pow(first,7.)*.55+pow(second,4.)*.45;
+ float envelope=smoothstep(.52,.95,plain)*exp(-max(plain-.95,0.)*.85);
+ vec2 dir=t/max(plain,.0001);
+ float fibres=.50*noise(dir*13.+3.)+.32*noise(dir*34.+11.)+.18*noise(dir*80.+29.),far=clamp((plain-.8)/1.2,0.,1.);
+ float beam=mix(rays*.72+soft*.34,soft*.62+rays*.22,far)*(.12+1.75*smoothstep(.18,.80,fibres))*(.30+1.4*noise(dir*3.1+7.));
+ return vec3(1.-exp(-beam*envelope*1.9),clamp(stroke*thread*.62+core*light*light*.42+thread*light*.16,0.,1.)*smoothstep(.05,.5,wide),wide);
+}
 void main(){
  vec2 uv=(v-.5)*fit+.5;if(mirror>.5)uv.x=1.-uv.x;
  vec3 still=base(uv);
@@ -50,6 +71,8 @@ void main(){
  float wisp=smoothstep(.26,.70,s),edge=pow(1.-abs(2.*fract(s*3.2+.1)-1.),5.)*smoothstep(.32,.5,s);
  vec3 c=still*(1.-depth*blue*vec3(1.35,.62,.18));
  c=mix(c,vec3(1.),clamp(wisp*steam+edge*.06,0.,1.));
+ // The panel's lines step back where the sunlight passes
+ vec3 ray=sun.z>0.?sunlight(px):vec3(0.);float calm=1.-.8*clamp(ray.x*1.4+ray.z*.8,0.,1.);
  // The panel: each cell in its own shade, silver lines, and a broad reflection sliding slowly across the glass
  vec4 cell=panel(px);
  float sheen=smoothstep(.34,.80,noise(vec2((px.x+px.y*.55)/620.-T*.30,(px.y-px.x*.2)/1700.)));
@@ -58,7 +81,12 @@ void main(){
  c+=sheen*vec3(.055,.035,.02)*blue;
  float ink=1.-smoothstep(.80,1.,c.r); // on the white steam the lines turn from silver to pale blue
  vec3 silver=mix(c-vec3(.17,.075,.025),min(c+vec3(.20,.12,.07),1.),smoothstep(.15,.7,ink));
- c=mix(c,silver,clamp(cell.x*(.20+.22*sheen)+cell.y*.34+cell.z*.30,0.,1.)*blue);
+ c=mix(c,silver,clamp(cell.x*(.20+.22*sheen)+cell.y*.34+cell.z*.30,0.,1.)*blue*calm);
+ if(sun.z>0.){
+  c=mix(c,vec3(1.,.993,.935),ray.x*.95*(.25+.75*blue));
+  c=mix(c,vec3(1.,.965,.85),ray.z*.26*(.4+.6*blue));
+  c=mix(c,vec3(1.,.83,.44),ray.y*.50);
+ }
  o=vec4(clamp(c,0.,1.)+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];
@@ -93,13 +121,20 @@ void main(){
   });
   const at=name=>gl.getUniformLocation(program,name),uFit=at('fit'),uRes=at('res'),uT=at('T');
   gl.uniform2f(at('broadSize'),bw,bh);gl.uniform1f(at('steam'),STEAM);gl.uniform1f(at('depth'),DEPTH);gl.uniform1f(at('mirror'),mirror?1:0);
+  const drawing=host.querySelector('.faq-watermark');
   const scene={canvas,visible:false,lost:false,size(){
    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
    const scale=Math.min(devicePixelRatio||1,1.25);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
    const cover=Math.max(w/iw,h/ih);gl.uniform2f(uFit,w/(iw*cover),h/(ih*cover));
-   gl.uniform2f(uRes,w,h);gl.uniform1f(at('cellSize'),w<600?150:264);gl.uniform1f(at('buses'),w<600?6:11);scene.draw();
-  },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+20);gl.drawArrays(gl.TRIANGLES,0,3);}};
+   gl.uniform2f(uRes,w,h);
+   if(drawing){ // centre and size of the drawn sun, in the panel's own pixels whatever the scroll has scaled it to
+    const grow=host.style.getPropertyValue('--grow');host.style.setProperty('--grow','1');
+    const a=host.getBoundingClientRect(),b=drawing.getBoundingClientRect(),k=a.width?w/a.width:1;
+    gl.uniform3f(at('sun'),(b.left+b.width/2-a.left)*k,(b.top+b.height/2-a.top)*k,b.width*k);
+    if(grow)host.style.setProperty('--grow',grow);else host.style.removeProperty('--grow');
+   }gl.uniform1f(at('cellSize'),w<600?150:264);gl.uniform1f(at('buses'),w<600?6:11);scene.draw();
+  },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+20);gl.uniform1f(at('time'),clock/PACE+4);gl.drawArrays(gl.TRIANGLES,0,3);}};
   canvas.addEventListener('webglcontextlost',()=>{scene.lost=true;canvas.remove();});
   host.prepend(canvas);scene.size();
   new ResizeObserver(()=>scene.size()).observe(canvas);

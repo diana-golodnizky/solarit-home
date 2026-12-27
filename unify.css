@@ -154,3 +154,8 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top#top #services .conviction-description::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:rgb(255 255 255/.28)}
 #top#top#top#top #services .conviction-action{align-self:flex-start}
 @media(max-width:600px){#top#top#top#top .conviction-content{padding:30px 0 32px}#top#top#top#top #services .conviction-title span{font-size:29px;line-height:36px}#top#top#top#top :is(.conviction-card,.conviction-card:last-child){height:450px}}
+/* Services: a clear thin line between the cards, across and down, like the dividers inside them */
+#top#top#top#top :is(.conviction-card,.conviction-card:last-child){border:0 solid rgb(255 255 255/.5);border-inline-end-width:1px;border-bottom-width:1px}
+@media(min-width:1101px){#top#top#top#top .conviction-card:nth-child(3n){border-inline-end-width:0}#top#top#top#top .conviction-card:nth-child(n+4){border-bottom-width:0}}
+@media(min-width:601px) and (max-width:1100px){#top#top#top#top .conviction-card:nth-child(2n){border-inline-end-width:0}#top#top#top#top .conviction-card:nth-child(n+5){border-bottom-width:0}}
+@media(max-width:600px){#top#top#top#top .conviction-card{border-inline-end-width:0}#top#top#top#top .conviction-card:last-child{border-width:0}}

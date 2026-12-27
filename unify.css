@@ -181,3 +181,10 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top :is(.phone-note,.callback-phone a):is(:hover,:focus-visible) bdi::before{opacity:1;scale:1;translate:14px 0}
 #top#top#top#top .footer-brand::after{inset:-9px}
 @media(prefers-reduced-motion:reduce){#top#top#top :is(.menu-topbar .brand,.menu-topbar .header-phone,.footer-social a,.footer-brand)::after,#top#top#top :is(.phone-note,.callback-phone a) bdi,#top#top#top :is(.phone-note,.callback-phone a) bdi::before{transition:none}}
+/* Arrow buttons (reviews, gallery, enlarged photograph), enlarge and close: the same sun corners, their own frame stays as at rest */
+#top#top#top button.circle-button,#top#top#top .photo-close{position:relative}
+#top#top#top#top#top :is(button.circle-button,.field-zoom,.photo-close):is(:hover,:focus-visible){background:#f3f7fa;border-color:rgb(17 38 56/.18)}
+#top#top#top#top .photo-close::after{inset:0}
+#top#top#top :is(button.circle-button,.field-zoom,.photo-close)::after{content:"";position:absolute;inset:-1px;border:1px solid var(--sun);border-radius:0;pointer-events:none;clip-path:var(--hover-corners-rest);transition:clip-path .3s ease}
+#top#top#top :is(button.circle-button,.field-zoom,.photo-close):is(:hover,:focus-visible):not(:disabled)::after{clip-path:var(--hover-corners-open)}
+@media(prefers-reduced-motion:reduce){#top#top#top :is(button.circle-button,.field-zoom,.photo-close)::after{transition:none}}

@@ -8,12 +8,12 @@
  function register(el,kind,delay=0,scene=null){
   const r={el,kind,delay,scene,played:false,visible:false,original:null,animations:[],timers:[]};
   records.set(el,r);
-  if(!scene&&!reduced.matches)el.dataset.enterState='pending';
+  if(!scene&&!reduced.matches&&!el.querySelector('.open-word'))el.dataset.enterState='pending';
   return r;
  }
  function add(selector,kind,delay=0){document.querySelectorAll(selector).forEach(el=>{if(!records.has(el)&&!el.closest('dialog,[aria-hidden=true]'))register(el,kind,delay);});}
- // The hero's own words and button open with the page, in hero-opening.css.
- add('#callback-title,#about-title,#services-title,#reviews-title,#work-title,#faq-title,#contact-title,.newsletter-copy>h2','words');
+ // The hero opens with the page, in hero-opening.css. Its words play here only when someone comes back up to them.
+ add('.hero h1,.hero-subtitle,#callback-title,#about-title,#services-title,#reviews-title,#work-title,#faq-title,#contact-title,.newsletter-copy>h2','words');
  add('.hero-copy>.eyebrow,.about-heading>.eyebrow,.conviction-kicker,.review-intro>.eyebrow,.field-title .eyebrow,.faq-intro>.eyebrow,.contact-intro>.eyebrow','shuffle');
  add('.callback-intro>p,.callback-form,.callback-phone,.about-intro>p,.about-intro>.cta,.partners,.conviction-intro,.conviction-title,.callout h3,.callout p,.review-body,.review-controls,.field-title>p,.field-viewport,.field-thumbnails,.field-controls,.field-selection-hint,.faq-help,.faq-intro>.cta,.faq-item','opacity');
  add('.contact-intro>p,.contact-intro>.phone-note,.audience-label,.audience-tabs,.contact-form .form-grid>.form-field,.contact-extra,.contact-submit','opacity');
@@ -60,7 +60,7 @@
  }
  document.querySelector('.conviction-heading')?.classList.add('entrance-managed');
  document.querySelectorAll('.collector-pair,.hero-model,.sj-viewport,.sj-pages').forEach(el=>el.dataset.entranceOwner='existing-scroll');
- const save=r=>{if(r.original===null){r.original=document.createDocumentFragment();[...r.el.childNodes].forEach(n=>r.original.append(n.cloneNode(true)));}};
+ const save=r=>{if(r.original===null){if(r.el.querySelector('.open-word'))r.el.textContent=r.el.textContent;r.original=document.createDocumentFragment();[...r.el.childNodes].forEach(n=>r.original.append(n.cloneNode(true)));}};
  function finish(r,restore=true){
   r.timers.forEach(clearTimeout);r.timers=[];
   r.animations.forEach(a=>{a.onfinish=null;a.cancel();});r.animations=[];
@@ -130,7 +130,7 @@
    const r=records.get(e.target);r.visible=true;sync(r);source.unobserve(e.target);
   }),{rootMargin:'0% 0% -25% 0%'});
   records.forEach(r=>{
-   r.played=false;r.visible=false;
+   r.played=!!r.el.querySelector('.open-word');r.visible=false;
    if(!r.scene)(r.el.closest('#about,#reviews,#faq,#work,#contact')?lateObserver:observer).observe(r.el);
   });
   document.documentElement.dataset.contentEntrances='flexis';

@@ -106,3 +106,9 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top .to-top:is(:hover,:focus-visible)>span:first-child{background:color-mix(in srgb,var(--sun),var(--sky) 16%)}
 /* Services: while one card is pointed at, the others keep 38% of their photograph */
 @media(hover:hover) and (min-width:1101px){#top#top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.38}}
+/* Top of the page, before scrolling (Diana, 2026-12-27): a lighter, sunnier logo. The whole header gets a breath of
+   deeper sky instead of the white veil, which had paled the sky behind the logo. Both ease away with the scroll. */
+.live #top#top#top .site-header.site-header{background:linear-gradient(rgb(70 160 219/calc(var(--top)*.32)),rgb(70 160 219/calc(var(--top)*.16))),rgb(255 255 255/calc(var(--head,1)*.97))}
+.live #top#top#top .site-header .brand img{filter:hue-rotate(calc(var(--top)*3deg)) saturate(calc(1 + var(--top)*.3)) brightness(calc(1 + var(--top)*.07))}
+/* The chosen photo's bar under the gallery: the site's own yellow */
+#top#top#top #work .field-thumb{--corner:var(--sun)}

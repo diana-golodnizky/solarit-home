@@ -1,13 +1,14 @@
-/* One light over all the white of the page, edge to edge: warm sun yellow that passes softly through white into a
-   little sky and back (Diana, 2026-12-27, after the public backgrounds page of 21st.dev; our own drawing).
+/* One light over all the white of the page, edge to edge: clean white with faint touches of sun yellow
+   passing through it (Diana, 2026-12-27, after the public backgrounds page of 21st.dev; our own drawing).
    The sheet is fixed to the window and the white sections are clear, so it runs on through every one of them without
-   a seam. Two wide sheets of slanted light slide over each other, very slowly. Strength: --warm and --cool.
+   a seam. Two wide sheets of slanted light slide over each other, very slowly. Strength: --warm.
+   With much more yellow, and a little sky: saved-sections/brand-field-rich.css.
    Added by brand-field.js. Earlier versions: saved-sections/brand-light-yellow.*, brand-flow.*, brand-light.* */
-:root{--warm:.36;--cool:.23}
-.brand-field{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#fffaf0}
+:root{--warm:.2}
+.brand-field{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:#fff}
 /* Each sheet repeats itself every --turn and is wide enough to cover the window at any point of its way */
 .brand-field>i{position:absolute;inset:0 auto 0 -60vh;width:calc(100% + 120vh + var(--turn));will-change:transform;animation:brand-slide linear infinite}
-.brand-field>.tone{--turn:max(150vw,1000px);--lean:-24deg;background:linear-gradient(90deg,rgb(255 205 88/var(--warm)),rgb(255 206 92/calc(var(--warm)*.94)) 4%,rgb(255 214 118/calc(var(--warm)*.62)) 16%,rgb(255 226 160/calc(var(--warm)*.3)) 32%,rgb(255 255 255/0) 44%,rgb(130 202 242/var(--cool)) 60%,rgb(255 255 255/0) 75%,rgb(255 214 118/calc(var(--warm)*.62)) 86%,rgb(255 206 92/calc(var(--warm)*.94)) 96%,rgb(255 205 88/var(--warm))) 0 0/var(--turn) 100%;animation-duration:80s}
+.brand-field>.tone{--turn:max(150vw,1000px);--lean:-24deg;background:linear-gradient(90deg,rgb(255 205 88/var(--warm)),rgb(255 206 92/calc(var(--warm)*.93)) 4%,rgb(255 214 118/calc(var(--warm)*.5)) 12%,rgb(255 222 145/calc(var(--warm)*.12)) 21%,rgb(255 226 160/0) 28%,rgb(255 226 160/0) 44%,rgb(255 210 104/calc(var(--warm)*.55)) 57%,rgb(255 226 160/0) 70%,rgb(255 226 160/0) 74%,rgb(255 222 145/calc(var(--warm)*.12)) 80%,rgb(255 214 118/calc(var(--warm)*.5)) 88%,rgb(255 206 92/calc(var(--warm)*.93)) 96%,rgb(255 205 88/var(--warm))) 0 0/var(--turn) 100%;animation-duration:80s}
 .brand-field>.veil{--turn:max(115vw,820px);--lean:32deg;background:linear-gradient(90deg,rgb(255 255 255/0),rgb(255 255 255/.5) 34%,rgb(255 255 255/0) 62%,rgb(255 255 255/.25) 80%,rgb(255 255 255/0)) 0 0/var(--turn) 100%;animation-duration:64s;animation-direction:reverse}
 @keyframes brand-slide{from{transform:skewX(var(--lean))}to{transform:translateX(calc(var(--turn)*-1)) skewX(var(--lean))}}
 /* The white grounds let it through */

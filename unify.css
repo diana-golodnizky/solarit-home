@@ -213,5 +213,15 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 
 /* Heat pumps: tank and pump stay whole above the words. */
 #top .conviction-image img[src*="heat-pump"]{object-position:50% 100%}
-/* Shared buildings: the roof with its rows of collectors, above the words. */
-#top .conviction-image img[src*="shared-roofs"]{object-position:0 50%}
+/* Shared buildings: the rows of collectors stand above the words. The photograph ends there, so it fills the upper part
+   of the card and fades into the dark. */
+#top .conviction-image img[src*="shared-collectors"]{height:84%;object-position:80% 50%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+/* Back to top, of the same family as the page's buttons (Diana, 2026-12-27 14:39): sky glass with the white arrow square,
+   no line around it; under the pointer sun yellow, with the sun corners just outside. Same place and size. */
+#top#top#top#top .to-top{padding:10px;border:0;background:var(--glass-sheen),rgb(92 182 236/.92);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 8px 22px rgb(17 38 56/.24)}
+#top#top#top#top .to-top>span:first-child{width:34px;height:34px;background:#fff}
+#top#top#top#top .to-top:is(:hover,:focus-visible){background:var(--sun)}
+#top#top#top#top .to-top:is(:hover,:focus-visible)>span:first-child{background:#fff}
+#top#top#top#top .to-top::after{content:"";position:absolute;inset:-5px;border:2px solid var(--sun);pointer-events:none;clip-path:var(--hover-corners-rest);transition:clip-path .3s ease}
+#top#top#top#top .to-top:is(:hover,:focus-visible)::after{clip-path:var(--hover-corners-open)}
+@media(max-width:1100px){#top#top#top#top .to-top{padding:9px}#top#top#top#top .to-top>span:first-child{width:32px;height:32px}}

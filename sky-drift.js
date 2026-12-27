@@ -1,4 +1,5 @@
-/* The light-blue backgrounds (hero, questions): warm steam rising slowly, as from hot water, seen through reeded glass.
+/* The light-blue backgrounds (hero, questions): warm steam rising slowly, as from hot water, seen in the face of a solar panel:
+   square cells with cut corners and thin silver lines. (Reeded glass instead: saved-sections/sky-drift-reeded-glass.js.)
    (Before the glass: saved-sections/sky-drift-steam-flat.js.)
    The section's own picture gives the broad colour, which stays where it is, so every fade keeps its place;
    the steam is white over it. Runs on its own, never with the pointer. Reduced motion gets one still frame;
@@ -15,8 +16,7 @@ in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,
  const FRAGMENT=`#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform sampler2D broad;uniform vec2 fit,broadSize,res;uniform float T,mirror,steam,depth,reed;
-const float LENS=1.5;
+uniform sampler2D broad;uniform vec2 fit,broadSize,res;uniform float T,mirror,steam,depth,cellSize,buses;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){s+=a*noise(p);p=m*p*2.03+3.1;a*=.5;}return s;}
@@ -27,14 +27,22 @@ vec3 base(vec2 uv){
  vec2 g0=w0+w1,g1=w2+w3,a=(i-.5+w1/g0)/broadSize,b=(i+1.5+w3/g1)/broadSize;
  return (texture(broad,a).rgb*g0.x+texture(broad,vec2(b.x,a.y)).rgb*g1.x)*g0.y+(texture(broad,vec2(a.x,b.y)).rgb*g0.x+texture(broad,b).rgb*g1.x)*g1.y;
 }
+// The face of a solar panel. x: thin silver lines inside a cell, y: gaps between cells, z: the little diamond where four
+// cut corners meet, w: this cell's own shade (every cell catches the light a little differently).
+vec4 panel(vec2 px){
+ vec2 g=(px-vec2(.5*res.x,0.))/cellSize,f=(fract(g)-.5)*cellSize,id=floor(g);
+ float bus=abs(fract(f.x/cellSize*buses+.5*mod(buses+1.,2.))-.5)*cellSize/buses;
+ float thin=1.-smoothstep(.35,1.15,bus);
+ vec2 e=.5*cellSize-abs(f);float gap=1.-smoothstep(.6,1.5,min(e.x,e.y));
+ float cut=1.-smoothstep(-.7,.7,e.x+e.y-cellSize*.062);
+ return vec4(thin*(1.-max(gap,cut)),gap,cut,hash(id+3.7)-.5);
+}
 void main(){
  vec2 uv=(v-.5)*fit+.5;if(mirror>.5)uv.x=1.-uv.x;
  vec3 still=base(uv);
  float blue=smoothstep(.02,.22,1.-still.r); // where the sky fades to white there is nothing to draw on
  vec2 px=v*res;
- // Reeded glass: every pleat is a shallow lens that gathers the steam behind it, so the wisps break softly from pleat to pleat
- float pleat=fract((px.x-.5*res.x)/reed)-.5;
- vec2 p=vec2(px.x+pleat*reed*LENS,px.y+pleat*pleat*reed*1.2)/900.+mirror*vec2(3.7,1.9),q=vec2(p.x,p.y+T*.13);
+ vec2 p=px/760.+mirror*vec2(3.7,1.9),q=vec2(p.x,p.y+T*.13);
  // The steam folds into itself as it rises
  vec2 w=vec2(fbm(q*1.2+vec2(0.,T*.05)),fbm(q*1.2+vec2(5.2,1.3-T*.04)));
  vec2 w2=vec2(fbm(q*1.5+w*2.1+vec2(1.7,9.2+T*.06)),fbm(q*1.5+w*2.1+vec2(8.3,2.8)));
@@ -42,14 +50,15 @@ void main(){
  float wisp=smoothstep(.26,.70,s),edge=pow(1.-abs(2.*fract(s*3.2+.1)-1.),5.)*smoothstep(.32,.5,s);
  vec3 c=still*(1.-depth*blue*vec3(1.35,.62,.18));
  c=mix(c,vec3(1.),clamp(wisp*steam+edge*.06,0.,1.));
- // Fine upright lines, lit where the steam passes them
- float cell=fract((px.x-.5*res.x)/9.)-.5;
- c+=(exp(-pow((cell+.12)*7.,2.))*(.012+.028*wisp)-exp(-pow((cell-.2)*7.,2.))*vec3(.026,.015,.008))*blue;
- // The pleats' own relief: a lit shoulder, a cool fold, and a broad light travelling slowly across them
- float sweep=smoothstep(.30,.80,noise(vec2(px.x/760.-T*.22,px.y/1500.+T*.05)));
- float fold=smoothstep(.34,.5,abs(pleat)),shoulder=exp(-pow((pleat+.27)*6.5,2.));
- c-=(fold*.42+max(pleat,0.)*.95)*vec3(.115,.053,.02)*(1.15-.5*sweep)*blue;
- c+=shoulder*vec3(.05,.036,.025)*(.4+1.1*sweep)*blue;
+ // The panel: each cell in its own shade, silver lines, and a broad reflection sliding slowly across the glass
+ vec4 cell=panel(px);
+ float sheen=smoothstep(.34,.80,noise(vec2((px.x+px.y*.55)/620.-T*.30,(px.y-px.x*.2)/1700.)));
+ vec2 in01=fract((px-vec2(.5*res.x,0.))/cellSize);
+ c-=(.5+cell.w+.35*(in01.y-.5))*vec3(.085,.038,.014)*blue;
+ c+=sheen*vec3(.055,.035,.02)*blue;
+ float ink=1.-smoothstep(.80,1.,c.r); // on the white steam the lines turn from silver to pale blue
+ vec3 silver=mix(c-vec3(.17,.075,.025),min(c+vec3(.20,.12,.07),1.),smoothstep(.15,.7,ink));
+ c=mix(c,silver,clamp(cell.x*(.48+.4*sheen)+cell.y*.62+cell.z*.62,0.,1.)*blue);
  o=vec4(clamp(c,0.,1.)+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];
@@ -89,7 +98,7 @@ void main(){
    const scale=Math.min(devicePixelRatio||1,1.25);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
    const cover=Math.max(w/iw,h/ih);gl.uniform2f(uFit,w/(iw*cover),h/(ih*cover));
-   gl.uniform2f(uRes,w,h);gl.uniform1f(at('reed'),w<600?42:63);scene.draw();
+   gl.uniform2f(uRes,w,h);gl.uniform1f(at('cellSize'),w<600?76:120);gl.uniform1f(at('buses'),w<600?6:8);scene.draw();
   },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+20);gl.drawArrays(gl.TRIANGLES,0,3);}};
   canvas.addEventListener('webglcontextlost',()=>{scene.lost=true;canvas.remove();});
   host.prepend(canvas);scene.size();

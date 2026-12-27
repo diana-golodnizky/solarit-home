@@ -3,7 +3,8 @@
    2. Fine upright lines, one every 9px. Like glass rods they bend the clouds that pass behind them, and a broad
       soft light wanders along them.
    3. Drops of water running slowly down; very faint (DROPS, PACE).
-   4. Broad pleats of reeded glass with a soft cool light drifting behind them (without it: saved-sections/steam-glass-drops-flat.js).
+   4. The face of a solar panel: cells with cut corners, thin silver lines and a sliding reflection (reeded glass instead:
+      saved-sections/steam-glass-reeded-glass.js; neither: saved-sections/steam-glass-drops-flat.js).
    All of it in the charcoal grey of solarit.co.il (#323232).
    Runs on its own, never with the pointer. Reduced motion gets one still frame; without WebGL2 the picture stays. */
 (()=>{
@@ -16,7 +17,7 @@ in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,
  const FRAGMENT=`#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform vec2 res,fit,broadSize;uniform float T,contact,phone,dropWash,pace,lines,moment,travel,pitch,reed;uniform sampler2D sky,broad;
+uniform vec2 res,fit,broadSize;uniform float T,contact,phone,dropWash,pace,lines,moment,travel,pitch,cellSize,buses;uniform sampler2D sky,broad;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 float fbm(vec2 p){return noise(p)*.5+noise(p*2.03+7.)*.27+noise(p*4.1+3.)*.15+noise(p*8.3)*.08;}
@@ -58,6 +59,16 @@ float quiet(vec2 w){
  float q=smoothstep(.0,.26,w.x)*smoothstep(.84,.58,w.x)*smoothstep(-.02,.34,w.y)*smoothstep(.86,.48,w.y);
  return max(q*.65,smoothstep(.78,.84,w.x)*smoothstep(.75,.6,w.y)*.5);
 }
+// The face of a solar panel. x: thin silver lines inside a cell, y: gaps between cells, z: the little diamond where four
+// cut corners meet, w: this cell's own shade (every cell catches the light a little differently).
+vec4 panel(vec2 px){
+ vec2 g=(px-vec2(.5*res.x,0.))/cellSize,f=(fract(g)-.5)*cellSize,id=floor(g);
+ float bus=abs(fract(f.x/cellSize*buses+.5*mod(buses+1.,2.))-.5)*cellSize/buses;
+ float thin=1.-smoothstep(.35,1.15,bus);
+ vec2 e=.5*cellSize-abs(f);float gap=1.-smoothstep(.6,1.5,min(e.x,e.y));
+ float cut=1.-smoothstep(-.7,.7,e.x+e.y-cellSize*.062);
+ return vec4(thin*(1.-max(gap,cut)),gap,cut,hash(id+3.7)-.5);
+}
 void main(){
  vec2 px=v*res,q=px/760.;float k=quiet(v);
  // Lines
@@ -83,18 +94,14 @@ void main(){
  // The charcoal of solarit.co.il (#323232), with the clouds a breath lighter and darker around it
  float grey=dot(c,vec3(.25,.60,.15));// the drops keep their shading on it
  c=vec3(mix(.172,.212,smoothstep(.66,1.,ground))+(grey-ground)*.5+(m>.002?m*.035:0.));
- // The lines get their own light on the dark ground: each rod has a bright edge and a dark one, and the wandering light runs along them
- float rod=exp(-pow((cell+.12)*7.,2.)),shade=exp(-pow((cell-.2)*7.,2.));
- c+=.65*(rod*(.022+.15*light)-shade*(.018+.03*light))*(1.-.5*k)*(1.-m*.8);
- // Reeded glass: soft light drifts behind broad pleats, each one a shallow lens, so the light breaks from pleat to pleat
- float pleat=fract((px.x-.5*res.x)/reed)-.5;
- vec2 g=vec2(px.x+pleat*reed*1.6,px.y+pleat*pleat*reed*1.2)/900.+contact*vec2(2.35,.6);
+ // The face of a solar panel: each cell in its own shade, silver lines lit by a soft cool reflection that slides slowly over the glass
+ vec4 face=panel(px);
+ vec2 g=vec2(px.x+px.y*.45,px.y-px.x*.12)/900.+contact*vec2(2.35,.6);
  vec2 bend=vec2(noise(g*1.3+vec2(T*.021,3.)),noise(g*1.3+vec2(8.,-T*.026)));
- float glow=noise(g*vec2(1.5,1.1)+bend*1.7+vec2(-T*.034,T*.012));
+ float glow=noise(g*vec2(1.6,.8)+bend*1.3+vec2(-T*.034,T*.012));
  glow=smoothstep(.40,.86,glow)*(1.-.3*k);
- float fold=smoothstep(.34,.5,abs(pleat)),shoulder=exp(-pow((pleat+.27)*6.5,2.));
- c+=(glow*.19+shoulder*(.012+.06*glow))*vec3(.93,1.,1.07);
- c-=(fold*.42+max(pleat,0.)*.95)*(.030+.085*glow);
+ c+=glow*.13*vec3(.93,1.,1.07)+face.w*(.022+.035*glow);
+ c+=(face.x*(.040+.12*glow)+face.y*(.055+.13*glow)+face.z*(.055+.12*glow))*vec3(.95,1.,1.05)*(1.-.35*k)*(1.-m*.75);
  o=vec4(c+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];let clock=0;
@@ -135,7 +142,7 @@ void main(){
    const scale=Math.min(devicePixelRatio||1,1.5);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
    const cover=Math.max(w/iw,h/ih);gl.uniform2f(at('fit'),w/(iw*cover),h/(ih*cover));
-   gl.uniform2f(at('res'),w,h);gl.uniform1f(at('phone'),w<=900?1:0);gl.uniform1f(at('pitch'),w<600?7:9);gl.uniform1f(at('reed'),w<600?42:63);
+   gl.uniform2f(at('res'),w,h);gl.uniform1f(at('phone'),w<=900?1:0);gl.uniform1f(at('pitch'),w<600?7:9);gl.uniform1f(at('cellSize'),w<600?76:120);gl.uniform1f(at('buses'),w<600?6:8);
    scene.cycle=iw*cover*TRAVEL/(w<700?SPEED*.75:SPEED);scene.draw();
   },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+(contact?5:0));gl.uniform1f(uMoment,scene.moment);gl.drawArrays(gl.TRIANGLES,0,3);}};
   canvas.addEventListener('webglcontextlost',()=>{scene.lost=true;canvas.remove();host.classList.remove('has-steam');});

@@ -1,0 +1,7 @@
+/* Passing from one section to the next: the dark walls rise over the white part before them, and the contact wall
+   lifts off the footer. section-rise.js sets the values from the scroll; without it the page is simply at rest. */
+.rise-wall{z-index:3}
+.contact.rise-wall{z-index:4}
+.rise-stay{position:relative;z-index:0}
+.rise-edge{position:absolute;inset:0 0 auto;height:2px;background:var(--sun,#ffb943);transform:scaleX(0);z-index:30;pointer-events:none}
+.footer.rise-under{z-index:0}

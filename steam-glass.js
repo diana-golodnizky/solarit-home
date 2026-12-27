@@ -3,6 +3,7 @@
    2. Fine upright lines, one every 9px. Like glass rods they bend the clouds that pass behind them, and a broad
       soft light wanders along them.
    3. Drops of water running slowly down; very faint (DROPS, PACE).
+   4. Broad pleats of reeded glass with a soft cool light drifting behind them (without it: saved-sections/steam-glass-drops-flat.js).
    All of it in the charcoal grey of solarit.co.il (#323232).
    Runs on its own, never with the pointer. Reduced motion gets one still frame; without WebGL2 the picture stays. */
 (()=>{
@@ -15,7 +16,7 @@ in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,
  const FRAGMENT=`#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform vec2 res,fit,broadSize;uniform float T,contact,phone,dropWash,pace,lines,moment,travel,pitch;uniform sampler2D sky,broad;
+uniform vec2 res,fit,broadSize;uniform float T,contact,phone,dropWash,pace,lines,moment,travel,pitch,reed;uniform sampler2D sky,broad;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 float fbm(vec2 p){return noise(p)*.5+noise(p*2.03+7.)*.27+noise(p*4.1+3.)*.15+noise(p*8.3)*.08;}
@@ -85,6 +86,15 @@ void main(){
  // The lines get their own light on the dark ground: each rod has a bright edge and a dark one, and the wandering light runs along them
  float rod=exp(-pow((cell+.12)*7.,2.)),shade=exp(-pow((cell-.2)*7.,2.));
  c+=.65*(rod*(.022+.15*light)-shade*(.018+.03*light))*(1.-.5*k)*(1.-m*.8);
+ // Reeded glass: soft light drifts behind broad pleats, each one a shallow lens, so the light breaks from pleat to pleat
+ float pleat=fract((px.x-.5*res.x)/reed)-.5;
+ vec2 g=vec2(px.x+pleat*reed*1.6,px.y+pleat*pleat*reed*1.2)/900.+contact*vec2(2.35,.6);
+ vec2 bend=vec2(noise(g*1.3+vec2(T*.021,3.)),noise(g*1.3+vec2(8.,-T*.026)));
+ float glow=noise(g*vec2(1.5,1.1)+bend*1.7+vec2(-T*.034,T*.012));
+ glow=smoothstep(.40,.86,glow)*(1.-.3*k);
+ float fold=smoothstep(.34,.5,abs(pleat)),shoulder=exp(-pow((pleat+.27)*6.5,2.));
+ c+=(glow*.19+shoulder*(.012+.06*glow))*vec3(.93,1.,1.07);
+ c-=(fold*.42+max(pleat,0.)*.95)*(.030+.085*glow);
  o=vec4(c+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];let clock=0;
@@ -125,7 +135,7 @@ void main(){
    const scale=Math.min(devicePixelRatio||1,1.5);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
    const cover=Math.max(w/iw,h/ih);gl.uniform2f(at('fit'),w/(iw*cover),h/(ih*cover));
-   gl.uniform2f(at('res'),w,h);gl.uniform1f(at('phone'),w<=900?1:0);gl.uniform1f(at('pitch'),w<600?7:9);
+   gl.uniform2f(at('res'),w,h);gl.uniform1f(at('phone'),w<=900?1:0);gl.uniform1f(at('pitch'),w<600?7:9);gl.uniform1f(at('reed'),w<600?42:63);
    scene.cycle=iw*cover*TRAVEL/(w<700?SPEED*.75:SPEED);scene.draw();
   },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+(contact?5:0));gl.uniform1f(uMoment,scene.moment);gl.drawArrays(gl.TRIANGLES,0,3);}};
   canvas.addEventListener('webglcontextlost',()=>{scene.lost=true;canvas.remove();host.classList.remove('has-steam');});

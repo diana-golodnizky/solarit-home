@@ -1,4 +1,5 @@
-/* The light-blue backgrounds (hero, questions): warm steam rising slowly, as from hot water, with fine upright lines.
+/* The light-blue backgrounds (hero, questions): warm steam rising slowly, as from hot water, seen through reeded glass.
+   (Before the glass: saved-sections/sky-drift-steam-flat.js.)
    The section's own picture gives the broad colour, which stays where it is, so every fade keeps its place;
    the steam is white over it. Runs on its own, never with the pointer. Reduced motion gets one still frame;
    without WebGL2 the still picture remains. (The earlier drifting clouds: saved-sections/sky-drift-clouds.js.) */
@@ -14,10 +15,11 @@ in vec2 p;out vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,
  const FRAGMENT=`#version 300 es
 precision highp float;
 in vec2 v;out vec4 o;
-uniform sampler2D broad;uniform vec2 fit,broadSize,res;uniform float T,mirror,steam,depth;
+uniform sampler2D broad;uniform vec2 fit,broadSize,res;uniform float T,mirror,steam,depth,reed;
+const float LENS=1.5;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
-float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){s+=a*noise(p);p=m*p*2.03+3.1;a*=.5;}return s;}
+float fbm(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<3;i++){s+=a*noise(p);p=m*p*2.03+3.1;a*=.5;}return s;}
 // Smooth (B-spline) reading of the tiny broad-colour picture.
 vec3 base(vec2 uv){
  vec2 st=uv*broadSize-.5,i=floor(st),f=st-i,f2=f*f,f3=f2*f;
@@ -29,17 +31,25 @@ void main(){
  vec2 uv=(v-.5)*fit+.5;if(mirror>.5)uv.x=1.-uv.x;
  vec3 still=base(uv);
  float blue=smoothstep(.02,.22,1.-still.r); // where the sky fades to white there is nothing to draw on
- vec2 px=v*res,p=px/520.+mirror*vec2(3.7,1.9),q=vec2(p.x,p.y+T*.13);
+ vec2 px=v*res;
+ // Reeded glass: every pleat is a shallow lens that gathers the steam behind it, so the wisps break softly from pleat to pleat
+ float pleat=fract((px.x-.5*res.x)/reed)-.5;
+ vec2 p=vec2(px.x+pleat*reed*LENS,px.y+pleat*pleat*reed*1.2)/900.+mirror*vec2(3.7,1.9),q=vec2(p.x,p.y+T*.13);
  // The steam folds into itself as it rises
  vec2 w=vec2(fbm(q*1.2+vec2(0.,T*.05)),fbm(q*1.2+vec2(5.2,1.3-T*.04)));
  vec2 w2=vec2(fbm(q*1.5+w*2.1+vec2(1.7,9.2+T*.06)),fbm(q*1.5+w*2.1+vec2(8.3,2.8)));
  float s=fbm(vec2(q.x*1.5,q.y*.85)+w2*1.9);
- float wisp=smoothstep(.36,.78,s),edge=pow(1.-abs(2.*fract(s*3.2+.1)-1.),5.)*smoothstep(.36,.6,s);
+ float wisp=smoothstep(.26,.70,s),edge=pow(1.-abs(2.*fract(s*3.2+.1)-1.),5.)*smoothstep(.32,.5,s);
  vec3 c=still*(1.-depth*blue*vec3(1.35,.62,.18));
- c=mix(c,vec3(1.),clamp(wisp*steam+edge*.13,0.,1.));
+ c=mix(c,vec3(1.),clamp(wisp*steam+edge*.06,0.,1.));
  // Fine upright lines, lit where the steam passes them
  float cell=fract((px.x-.5*res.x)/9.)-.5;
- c+=(exp(-pow((cell+.12)*7.,2.))*(.02+.05*wisp)-exp(-pow((cell-.2)*7.,2.))*vec3(.05,.03,.015))*blue;
+ c+=(exp(-pow((cell+.12)*7.,2.))*(.012+.028*wisp)-exp(-pow((cell-.2)*7.,2.))*vec3(.026,.015,.008))*blue;
+ // The pleats' own relief: a lit shoulder, a cool fold, and a broad light travelling slowly across them
+ float sweep=smoothstep(.30,.80,noise(vec2(px.x/760.-T*.22,px.y/1500.+T*.05)));
+ float fold=smoothstep(.34,.5,abs(pleat)),shoulder=exp(-pow((pleat+.27)*6.5,2.));
+ c-=(fold*.42+max(pleat,0.)*.95)*vec3(.115,.053,.02)*(1.15-.5*sweep)*blue;
+ c+=shoulder*vec3(.05,.036,.025)*(.4+1.1*sweep)*blue;
  o=vec4(clamp(c,0.,1.)+(hash(px)-.5)/255.,1.);
 }`;
  const scenes=[];
@@ -79,7 +89,7 @@ void main(){
    const scale=Math.min(devicePixelRatio||1,1.25);
    canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);gl.viewport(0,0,canvas.width,canvas.height);
    const cover=Math.max(w/iw,h/ih);gl.uniform2f(uFit,w/(iw*cover),h/(ih*cover));
-   gl.uniform2f(uRes,w,h);scene.draw();
+   gl.uniform2f(uRes,w,h);gl.uniform1f(at('reed'),w<600?42:63);scene.draw();
   },draw(){if(scene.lost)return;gl.uniform1f(uT,clock+20);gl.drawArrays(gl.TRIANGLES,0,3);}};
   canvas.addEventListener('webglcontextlost',()=>{scene.lost=true;canvas.remove();});
   host.prepend(canvas);scene.size();

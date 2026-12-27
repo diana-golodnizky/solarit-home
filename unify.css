@@ -213,3 +213,5 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 
 /* Heat pumps: tank and pump stay whole above the words. */
 #top .conviction-image img[src*="heat-pump"]{object-position:50% 100%}
+/* Shared buildings: the roof with its rows of collectors, above the words. */
+#top .conviction-image img[src*="shared-roofs"]{object-position:0 50%}

@@ -1,7 +1,7 @@
 /* A barely visible light behind the white parts of the page: the warm glow of the sun crosses each of them on its
    daily arc, and the cool blue of the water drifts the other way. Every layer fades out at its top and bottom, so no
    edge shows where two parts meet. Strength: --sun-glow and --water-glow. Layers are added by brand-light.js. */
-:root{--sun-glow:.075;--water-glow:.09}
+:root{--sun-glow:.115;--water-glow:.135}
 .brand-light{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
 /* Parts whose rows are white themselves (they slide over one another) take the light from above; it only tints white. */
 .brand-light.is-over{z-index:20;mix-blend-mode:multiply}

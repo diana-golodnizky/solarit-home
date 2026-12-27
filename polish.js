@@ -15,7 +15,6 @@
   // Afterwards the plain border takes over again.
   el.addEventListener('transitionend',e=>{if(e.target===el&&e.propertyName==='--draw')el.classList.remove('pl-line');});
  }
- all('.conviction-title').forEach((el,i)=>watch(el,'pl-rule',i%columns*110));
  all('.conviction-image').forEach((el,i)=>watch(el,'pl-photo',i%columns*110));
  all('.about-heading>.eyebrow,.conviction-kicker,.review-intro>.eyebrow,.faq-intro>.eyebrow,.contact-intro>.eyebrow').forEach(el=>watch(el,'pl-dot'));
 

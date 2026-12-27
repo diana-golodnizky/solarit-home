@@ -1,0 +1,17 @@
+/* The warm light of the sun behind the white parts of the page, crossing each of them slowly on its daily arc
+   (Diana, 2026-12-27: yellow only, a little more visible). Every layer fades out at its top and bottom, so no edge
+   shows where two parts meet. Strength: --sun-glow. Layers are added by brand-light.js.
+   The earlier version, fainter and with a blue light too: saved-sections/brand-light.* */
+:root{--sun-glow:.27}
+.brand-light{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
+/* Parts whose rows are white themselves (they slide over one another) take the light from above; it only tints white. */
+.brand-light.is-over{z-index:20;mix-blend-mode:multiply}
+.brand-light>i{position:absolute;top:50%;left:50%;width:var(--size);height:var(--size);margin:calc(var(--size)/-2);border-radius:50%;animation:18s ease-in-out infinite alternate paused}
+.brand-light.is-on>i{animation-play-state:running}
+.brand-light{--size:clamp(460px,62vw,1100px);--reach:clamp(150px,36vw,640px)}
+.brand-light>.sun{background:radial-gradient(closest-side,rgb(255 198 74/var(--sun-glow)),rgb(255 198 74/calc(var(--sun-glow)*.55)) 38%,rgb(255 198 74/calc(var(--sun-glow)*.16)) 72%,transparent);animation-name:brand-sun;animation-duration:44s;animation-delay:var(--from,0s)}
+@keyframes brand-sun{0%{transform:translate(var(--reach),16%)}50%{transform:translate(0,-16%)}100%{transform:translate(calc(var(--reach)*-1),16%)}}
+.services .conviction-heading{position:relative;isolation:isolate}
+.conviction-heading>.brand-light{inset:-80px 0 -48px}
+@media(prefers-reduced-motion:reduce){.brand-light>i{animation-play-state:paused!important}}
+@media print{.brand-light{display:none}}

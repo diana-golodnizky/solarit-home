@@ -192,27 +192,6 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
    they stand just outside it, so its own frame does not hide them */
 #top#top#top#top :is(.site-header>.brand,.site-header>.menu-button,.site-header .header-phone,.menu-topbar .brand,.menu-close,.menu-topbar .header-phone,.footer-social a,.footer-brand,button.circle-button,.field-zoom,.photo-close)::after{border-width:2px}
 #top#top#top#top :is(button.circle-button,.field-zoom,.photo-close)::after,#top#top#top#top .footer-social a::after{inset:-5px}
-/* The contact buttons at the side: joined cells with thin lines between them, as the cells of the menu bar, against the edge
-   of the window. The cell under the pointer fills with sky blue and its name slides out as part of it; the filled one turns sun yellow. */
-#top#top#top#top .sticky-contact{gap:0;padding:0;border:1px solid var(--line-box);border-radius:var(--r)!important;background:#fff;box-shadow:none}
-#top#top#top#top .sticky-contact .sticky-contact-link{width:62px;height:62px;margin:0;border-radius:0!important}
-#top#top#top#top .sticky-contact .sticky-contact-link+.sticky-contact-link{border-top:1px solid var(--line-box)}
-#top#top#top#top .sticky-contact .sticky-contact-label{z-index:-1;left:100%;top:0;bottom:auto;display:flex;align-items:center;height:100%;margin:0;padding:0 20px 0 18px;border-radius:0 var(--r) var(--r) 0!important;background:var(--sky);color:var(--ink);font-weight:500;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path .3s cubic-bezier(.22,1,.36,1),visibility .3s}
-#top#top#top#top .sticky-contact .sticky-contact-link:is(:hover,:focus-visible) .sticky-contact-label{clip-path:inset(0)}
-#top#top#top#top .sticky-contact .sticky-contact-link:last-child .sticky-contact-label{background:color-mix(in srgb,var(--sun),var(--sky) 16%)}
-#top#top#top#top .sticky-contact .sticky-contact-link:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
-@media(min-width:1101px){#top#top#top#top .sticky-contact{left:0;border-left:0;border-radius:0 var(--r) var(--r) 0!important}}
-@media(max-width:1100px){
- #top#top#top#top .sticky-contact .sticky-contact-link{width:52px;height:52px}
- #top#top#top#top .sticky-contact .sticky-contact-link+.sticky-contact-link{border-top:0;border-left:1px solid var(--line-box)}
- #top#top#top#top .sticky-contact .sticky-contact-label{left:-1px;top:auto;bottom:calc(100% + 1px);height:40px;border-radius:var(--r)!important}
-}
-/* Back to top goes with them: one plain cell */
-#top#top#top#top .to-top{padding:0;border:0;border-radius:var(--r)!important;background:none;box-shadow:none}
-#top#top#top#top .to-top>span:first-child{width:52px;height:52px;border-radius:var(--r)!important}
-#top#top#top#top .to-top-label{border-radius:var(--r)!important;background:color-mix(in srgb,var(--sun),var(--sky) 16%);color:var(--ink)}
-@media(max-width:1100px){#top#top#top#top .to-top>span:first-child{width:50px;height:50px}}
-@media(prefers-reduced-motion:reduce){#top#top#top#top .sticky-contact .sticky-contact-label{transition:none}}
 /* Open menu, the three service requests: one charcoal block of joined rows with thin lines between them, as the service cards
    and the contact form, as tall as the photograph across from it. On hover, as on the service cards: sun corners, sun icon. */
 #top#top#top#top .menu-secondary{gap:0;background:#272727;border-radius:var(--r);align-self:start}

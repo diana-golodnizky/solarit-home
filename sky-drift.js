@@ -37,26 +37,18 @@ vec4 panel(vec2 px){
  float cut=1.-smoothstep(-.7,.7,e.x+e.y-cellSize*.034);
  return vec4(thin*(1.-max(gap,cut)),gap,cut,hash(id+3.7)-.5);
 }
-// Sunlight around the drawn sun of the questions panel, after the light of the About panel (live-motion.js): a wavy ring that
-// breathes just outside the drawing, broken into short strokes by fine upright threads, and uneven beams spreading from it.
-// x: beams, y: ring strokes, z: warmth near the ring.
+// Soft sunlight spreading from the drawn sun of the questions panel, after the beams of the About panel (live-motion.js).
+// x: beams, z: warmth around the drawing.
 vec3 sunlight(vec2 px){
- const float BREATH=.54;
- float base=sun.z*.62;vec2 q=(px-sun.xy)*vec2(1.,-1.)/base;
- float x=(px.x-.5*res.x)/(res.x<340.?7.:9.),cell=fract(x)-.5,thread=exp(-cell*cell*26.),core=exp(-cell*cell*90.);
- vec2 b=vec2(q.x+cell*23./base,q.y);
- float spin=time*.0129,radial=length(b),turn=atan(b.y,b.x)+spin;
- float edge=sin(turn*11.+time*BREATH)*.010+sin(turn*7.-time*BREATH*1.5)*.009+sin(turn*3.+time*BREATH*.5)*.010;
- float d=abs(radial-.76*(1.+.13*sin(time*BREATH)+edge*1.6));
- float stroke=exp(-d*d*1500.),light=.055/(d+.055),wide=exp(-d*4.6);
+ float base=sun.z*.62,spin=time*.0129;vec2 q=(px-sun.xy)*vec2(1.,-1.)/base;
  float plain=length(q),co=cos(spin),si=sin(spin);vec2 t=mat2(co,si,-si,co)*q;float a=atan(t.y,t.x);
  float first=max(0.,sin(a*13.+.6)),second=max(0.,sin(a*7.+.8));
- float rays=pow(first,18.)*.55+pow(second,9.)*.45,soft=pow(first,7.)*.55+pow(second,4.)*.45;
- float envelope=smoothstep(.52,.95,plain)*exp(-max(plain-.95,0.)*.85);
+ float rays=pow(first,12.)*.55+pow(second,7.)*.45,soft=pow(first,5.)*.55+pow(second,3.)*.45;
+ float envelope=smoothstep(.25,1.15,plain)*exp(-max(plain-.95,0.)*.85); // fades in slowly, so no circle shows
  vec2 dir=t/max(plain,.0001);
  float fibres=.50*noise(dir*13.+3.)+.32*noise(dir*34.+11.)+.18*noise(dir*80.+29.),far=clamp((plain-.8)/1.2,0.,1.);
  float beam=mix(rays*.72+soft*.34,soft*.62+rays*.22,far)*(.12+1.75*smoothstep(.18,.80,fibres))*(.30+1.4*noise(dir*3.1+7.));
- return vec3(1.-exp(-beam*envelope*1.9),clamp(stroke*thread*.62+core*light*light*.42+thread*light*.16,0.,1.)*smoothstep(.05,.5,wide),wide);
+ return vec3(1.-exp(-beam*envelope*1.9),0.,exp(-plain*plain*.9));
 }
 void main(){
  vec2 uv=(v-.5)*fit+.5;if(mirror>.5)uv.x=1.-uv.x;
@@ -72,7 +64,7 @@ void main(){
  vec3 c=still*(1.-depth*blue*vec3(1.35,.62,.18));
  c=mix(c,vec3(1.),clamp(wisp*steam+edge*.06,0.,1.));
  // The panel's lines step back where the sunlight passes
- vec3 ray=sun.z>0.?sunlight(px):vec3(0.);float calm=1.-.8*clamp(ray.x*1.4+ray.z*.8,0.,1.);
+ vec3 ray=sun.z>0.?sunlight(px):vec3(0.);float calm=1.-.6*clamp(ray.x*1.2+ray.z*.6,0.,1.);
  // The panel: each cell in its own shade, silver lines, and a broad reflection sliding slowly across the glass
  vec4 cell=panel(px);
  float sheen=smoothstep(.34,.80,noise(vec2((px.x+px.y*.55)/620.-T*.30,(px.y-px.x*.2)/1700.)));
@@ -83,9 +75,8 @@ void main(){
  vec3 silver=mix(c-vec3(.17,.075,.025),min(c+vec3(.20,.12,.07),1.),smoothstep(.15,.7,ink));
  c=mix(c,silver,clamp(cell.x*(.20+.22*sheen)+cell.y*.34+cell.z*.30,0.,1.)*blue*calm);
  if(sun.z>0.){
-  c=mix(c,vec3(1.,.993,.935),ray.x*.95*(.25+.75*blue));
-  c=mix(c,vec3(1.,.965,.85),ray.z*.26*(.4+.6*blue));
-  c=mix(c,vec3(1.,.83,.44),ray.y*.50);
+  c=mix(c,vec3(1.,.993,.935),ray.x*.52*(.25+.75*blue));
+  c=mix(c,vec3(1.,.965,.85),ray.z*.16*(.4+.6*blue));
  }
  o=vec4(clamp(c,0.,1.)+(hash(px)-.5)/255.,1.);
 }`;

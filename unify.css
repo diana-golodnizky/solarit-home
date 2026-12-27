@@ -179,5 +179,5 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top :is(.phone-note,.callback-phone a) bdi::before{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--sun);opacity:0;translate:0;scale:.4;pointer-events:none;transition:opacity .3s ease,scale .3s ease,translate .3s ease}
 #top#top#top :is(.phone-note,.callback-phone a):is(:hover,:focus-visible) bdi{translate:-14px 0}
 #top#top#top :is(.phone-note,.callback-phone a):is(:hover,:focus-visible) bdi::before{opacity:1;scale:1;translate:14px 0}
-#top#top#top .footer-brand::after{inset:-9px}
+#top#top#top#top .footer-brand::after{inset:-9px}
 @media(prefers-reduced-motion:reduce){#top#top#top :is(.menu-topbar .brand,.menu-topbar .header-phone,.footer-social a,.footer-brand)::after,#top#top#top :is(.phone-note,.callback-phone a) bdi,#top#top#top :is(.phone-note,.callback-phone a) bdi::before{transition:none}}

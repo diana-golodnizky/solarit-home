@@ -143,9 +143,10 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 @media(hover:none),(max-width:600px){#top#top#top#top .conviction-grid .conviction-card[data-show] .conviction-image,#top#top#top#top .conviction-card[data-show] .conviction-content::before{opacity:1}}
 @media(hover:hover){#top#top#top#top .conviction-grid .conviction-card:hover .conviction-image,#top#top#top#top .conviction-card:hover .conviction-content::before{opacity:1}}
 /* Service cards, the words: at rest only the icon and a large light title at the foot. The sentence and the button open
-   under it on hover and on keyboard focus; on touch screens and phones they are always there. */
-#top#top#top#top .conviction-content{position:relative;bottom:auto;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;width:auto;max-width:none;margin:0;padding:36px 0;translate:none!important}
-#top#top#top#top .conviction-content::before{inset:0 -32px;background:linear-gradient(180deg,rgb(39 39 39/0) 20%,rgb(39 39 39/.66) 48%,rgb(39 39 39/.82))}
+   under it on hover and on keyboard focus; on touch screens and phones they are always there. The words stay at the
+   foot of the window while a card scrolls in, and settle at the foot of the card (sticky). */
+#top#top#top#top .conviction-content{width:auto;max-width:none;margin:auto 0 0;padding:36px 0;bottom:54px;translate:none!important}
+#top#top#top#top .conviction-content::before{inset:-150px -90px -640px;background:linear-gradient(180deg,rgb(39 39 39/0),rgb(39 39 39/.66) 170px,rgb(39 39 39/.82) 330px)}
 #top#top#top#top #services .conviction-title{width:auto;flex-direction:column;align-items:flex-start;gap:18px}
 #top#top#top#top #services .conviction-title span{max-width:340px;font-size:32px;line-height:39px;font-weight:300;text-wrap:balance}
 #top#top#top#top #services .conviction-icon{flex:0 0 36px;width:36px;height:36px;margin:0}
@@ -159,7 +160,7 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 @media(hover:hover){#top#top#top#top #services .conviction-card:hover .conviction-more{grid-template-rows:1fr;opacity:1}}
 @media(hover:none),(max-width:600px){#top#top#top#top #services .conviction-more{grid-template-rows:1fr;opacity:1;transition:none}}
 @media(prefers-reduced-motion:reduce){#top#top#top#top #services .conviction-more{transition:none}}
-@media(max-width:600px){#top#top#top#top .conviction-content{padding:30px 0 34px}#top#top#top#top .conviction-content::before{background:linear-gradient(180deg,rgb(39 39 39/0) 6%,rgb(39 39 39/.7) 42%,rgb(39 39 39/.84))}#top#top#top#top #services .conviction-title span{font-size:29px;line-height:36px}#top#top#top#top :is(.conviction-card,.conviction-card:last-child){height:430px}}
+@media(max-width:600px){#top#top#top#top .conviction-content{padding:30px 0 34px;bottom:56px}#top#top#top#top #services .conviction-title span{font-size:29px;line-height:36px}#top#top#top#top :is(.conviction-card,.conviction-card:last-child){height:430px}}
 /* Services: a clear thin line between the cards, across and down, like the dividers inside them */
 #top#top#top#top :is(.conviction-card,.conviction-card:last-child){border:0 solid rgb(255 255 255/.5);border-inline-end-width:1px;border-bottom-width:1px}
 @media(min-width:1101px){#top#top#top#top .conviction-card:nth-child(3n){border-inline-end-width:0}#top#top#top#top .conviction-card:nth-child(n+4){border-bottom-width:0}}

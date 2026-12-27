@@ -104,8 +104,6 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 #top#top#top .to-top>span:first-child{background:var(--sky)}
 #top#top#top .to-top .ph-icon{color:var(--ink)}
 #top#top#top .to-top:is(:hover,:focus-visible)>span:first-child{background:color-mix(in srgb,var(--sun),var(--sky) 16%)}
-/* Services: while one card is pointed at, the others keep 38% of their photograph */
-@media(hover:hover) and (min-width:1101px){#top#top#top .conviction-grid:hover .conviction-card:not(:hover) .conviction-image{opacity:.38}}
 /* Top of the page, before scrolling (Diana, 2026-12-27): the header keeps its faint white veil (light.css);
    the logo is a clearly deeper gold there and eases back to its own yellow with the scroll. */
 .live #top#top#top .site-header .brand img{filter:hue-rotate(calc(var(--top)*-13deg)) saturate(calc(1 + var(--top)*.6)) brightness(calc(1 - var(--top)*.21))}
@@ -136,3 +134,11 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
  #top#top#top#top .contact-form{padding:40px 24px 44px}
 }
 #top#top#top#top .contact-form :is(.extra-fields,#audience-extra){gap:12px}
+/* Services: one even dark wall. Every photograph is sunk to the same depth, so no layer shows on its own;
+   the one pointed at (on touch screens, the one in view) lights up fully, with a soft shade only under its words. */
+#top#top#top#top .conviction-card{background:#272727;border-color:rgb(255 255 255/.12)}
+#top#top#top#top .conviction-grid .conviction-card .conviction-image{opacity:.2;transition:opacity .5s ease}
+#top#top#top#top .conviction-content::before{opacity:0;transition:opacity .5s ease;background:linear-gradient(180deg,rgb(39 39 39/0),rgb(39 39 39/.64) 150px,rgb(39 39 39/.76) 330px)}
+#top#top#top#top .conviction-grid .conviction-card:has(:focus-visible) .conviction-image,#top#top#top#top .conviction-card:has(:focus-visible) .conviction-content::before{opacity:1}
+@media(hover:none),(max-width:600px){#top#top#top#top .conviction-grid .conviction-card[data-show] .conviction-image,#top#top#top#top .conviction-card[data-show] .conviction-content::before{opacity:1}}
+@media(hover:hover){#top#top#top#top .conviction-grid .conviction-card:hover .conviction-image,#top#top#top#top .conviction-card:hover .conviction-content::before{opacity:1}}

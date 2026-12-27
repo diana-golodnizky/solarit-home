@@ -31,16 +31,11 @@
 }
 /* 6. Buttons give way a little when pressed: polish.js */
 
-/* 7. A thin line runs under the phone numbers on hover */
-#top#top#top :is(.phone-note bdi,.callback-phone a,.footer address a bdi){background:linear-gradient(var(--sun),var(--sun)) right 100%/0 1px no-repeat;transition:background-size .4s cubic-bezier(.22,1,.36,1)}
-#top#top#top :is(.phone-note:is(:hover,:focus-visible) bdi,.callback-phone a:is(:hover,:focus-visible),.footer address a:is(:hover,:focus-visible) bdi){background-size:100% 1px}
-
 /* 8. Browser details in the site's own colours */
 ::selection{background:var(--sun);color:var(--ink)}
 html{scrollbar-color:#8b979f #f1f4f6}
 :is(.callback-form,.contact-form,.newsletter) :is(input,textarea){caret-color:var(--sun)}
 .newsletter :is(input){caret-color:var(--ink)}
-@media(prefers-reduced-motion:reduce){#top#top#top :is(.phone-note bdi,.callback-phone a,.footer address a bdi){transition:none}}
 
 /* 9. Answers open and close smoothly instead of jumping (browsers without this keep the plain toggle) */
 @media(prefers-reduced-motion:no-preference){

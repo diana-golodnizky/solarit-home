@@ -166,3 +166,18 @@ body :is(.site-header,.menu-topbar){--corner:var(--sun)}
 @media(min-width:1101px){#top#top#top#top .conviction-card:nth-child(3n){border-inline-end-width:0}#top#top#top#top .conviction-card:nth-child(n+4){border-bottom-width:0}}
 @media(min-width:601px) and (max-width:1100px){#top#top#top#top .conviction-card:nth-child(2n){border-inline-end-width:0}#top#top#top#top .conviction-card:nth-child(n+5){border-bottom-width:0}}
 @media(max-width:600px){#top#top#top#top .conviction-card{border-inline-end-width:0}#top#top#top#top .conviction-card:last-child{border-width:0}}
+/* One hover language on the whole page. Boxes (menu bar, menu, footer icons and logo): the thin sun corners.
+   Words (footer links, phone numbers): the small sun square, and the words step 14px aside for it, as in the menu. */
+#top#top#top :is(.header-phone,.header-contact:not(.cta),.footer-social a):is(:hover,:focus-visible){background:none}
+#top#top#top .footer-social a>span,#top#top#top .footer-social a:is(:hover,:focus-visible)>span{border-color:#1126382e;background:none;translate:none}
+#top#top#top .footer-social a::before{content:none}
+#top#top#top :is(.menu-topbar .brand,.menu-topbar .header-phone,.footer-social a,.footer-brand){position:relative}
+#top#top#top :is(.menu-topbar .brand,.menu-topbar .header-phone,.footer-social a,.footer-brand)::after{content:"";position:absolute;inset:0;width:auto;height:auto;border:1px solid var(--sun);border-radius:0;background:none;opacity:1;pointer-events:none;clip-path:var(--hover-corners-rest);transition:clip-path .3s ease}
+#top#top#top :is(.menu-topbar .brand,.menu-topbar .header-phone,.footer-social a,.footer-brand):is(:hover,:focus-visible)::after{clip-path:var(--hover-corners-open)}
+#top#top#top :is(.phone-note,.callback-phone a){text-decoration:none}
+#top#top#top :is(.phone-note,.callback-phone a) bdi{position:relative;display:inline-block;translate:0;transition:translate .3s ease}
+#top#top#top :is(.phone-note,.callback-phone a) bdi::before{content:"";position:absolute;right:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--sun);opacity:0;translate:0;scale:.4;pointer-events:none;transition:opacity .3s ease,scale .3s ease,translate .3s ease}
+#top#top#top :is(.phone-note,.callback-phone a):is(:hover,:focus-visible) bdi{translate:-14px 0}
+#top#top#top :is(.phone-note,.callback-phone a):is(:hover,:focus-visible) bdi::before{opacity:1;scale:1;translate:14px 0}
+#top#top#top .footer-brand::after{inset:-9px}
+@media(prefers-reduced-motion:reduce){#top#top#top :is(.menu-topbar .brand,.menu-topbar .header-phone,.footer-social a,.footer-brand)::after,#top#top#top :is(.phone-note,.callback-phone a) bdi,#top#top#top :is(.phone-note,.callback-phone a) bdi::before{transition:none}}
